@@ -1094,7 +1094,8 @@ class MapView extends ItemView {
     const ctx = this.canvas.getContext("2d");
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    const base = "rgba(128,128,128,0.35)", dim = "rgba(128,128,128,0.22)";
+    const faint = toRgb(p.cssColor("--text-faint", "#808080")).map((v) => Math.round(v * 255)).join(",");
+    const base = `rgba(${faint},0.35)`, dim = `rgba(${faint},0.22)`;
     for (const [x, ry, rw, rh, k] of rects) {
       ctx.fillStyle = k ? p.colorOf(order[k - 1]) : this.solo ? dim : base;
       ctx.fillRect(x, ry, rw, rh);
@@ -1309,14 +1310,23 @@ class SyntaxLens extends Plugin {
     this.refreshPanel();
   }
   theme() { return document.body.classList.contains("theme-light") ? "light" : "dark"; }
+  // An Obsidian color variable as #rrggbb, read from the active theme. The fallback is for a variable the theme leaves undefined.
+  cssColor(name, fallback) {
+    const probe = document.body.createDiv();
+    probe.style.color = `var(${name}, ${fallback})`;
+    const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
+    probe.remove();
+    if (!m || m.length < 3) return fallback;
+    return "#" + m.slice(0, 3).map((v) => Math.round(Number(v)).toString(16).padStart(2, "0")).join("");
+  }
   canvasColor() {
-    if (!this.opts.bgOn) return this.theme() === "light" ? "#ffffff" : "#1e1e1e"; // the theme's own background, roughly
+    if (!this.opts.bgOn) return this.cssColor("--background-primary", this.theme() === "light" ? "#ffffff" : "#1e1e1e");
     return (this.opts.canvas || {})[this.theme()] || CANVAS[this.theme()];
   }
   colorOf(cls) {
     if (this.opts.colors[cls]) return this.opts.colors[cls];
     for (const [, rows] of ITEMS) for (const [c, , def] of rows) if (c === cls) return fitColor(def, this.canvasColor());
-    return "#9aa0a6";
+    return this.cssColor("--text-faint", "#9aa0a6");
   }
   applyAllColors() {
     const b = document.body;
