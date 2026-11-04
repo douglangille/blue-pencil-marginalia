@@ -11,7 +11,7 @@ A mark is a signal, not a verdict. One instance means little. A pattern that rep
 - **At the cursor.** Click a word or sentence and the panel lists everything flagged there.
 - **Essay or Story.** Auto-detected from the note (past tense, pronouns, dialogue, reading level) or set by hand. Some checks only appear for one.
 - **Your usual range.** In Setup, point it at folders of your own finished essays and stories. It measures them once, then shows the open note against your usual range (▲ above, ▼ below).
-- **Readable marks.** While anything is switched on, the editor gets a neutral dark or light background and every color is nudged to stay readable on it. Turn that off in Setup.
+- **Readable marks.** Every color is nudged to stay readable on your theme's own editor background.
 
 The ribbon icon (a notebook and pen) shows or hides the panel and the map together. The Help tab explains each check with an example.
 

@@ -535,8 +535,6 @@ function fitColor(hex, bg, min = 4.5) {
   }
   return out;
 }
-const CANVAS = { dark: "#25272b", light: "#f6f5f2" };
-const INK = { dark: "#e6e8eb", light: "#1f2328" };
 
 const refresh = StateEffect.define();
 const VIEW_TYPE = "syntax-lens-panel"; // old name kept so a saved layout still finds the panel
@@ -782,14 +780,6 @@ class LensView extends ItemView {
   }
   buildProfileTab(page) {
     page.createEl("p", { cls: "sl-status", text: "A profile is your usual range for each number, measured from finished pieces. The Stats tab and the counts compare the open note against it." });
-    new Setting(page).setName("Neutral editor background while marks are on")
-      .setDesc("Your theme's background can hide the colors, so the editor switches to a plain dark or light neutral (following the theme) only while something is switched on.")
-      .addToggle((t) => t.setValue(this.plugin.opts.bgOn).onChange(async (v) => { this.plugin.opts.bgOn = v; await this.plugin.saveData(this.plugin.opts); this.plugin.repaint(); this.plugin.applyAllColors(); }));
-    for (const th of ["dark", "light"]) {
-      new Setting(page).setName("Background in " + th + " themes")
-        .addColorPicker((c) => c.setValue(this.plugin.opts.canvas[th] || CANVAS[th]).onChange(async (v) => {
-          if ((this.plugin.opts.canvas[th] || CANVAS[th]) === v) return; this.plugin.opts.canvas[th] = v; await this.plugin.saveData(this.plugin.opts); this.plugin.applyAllColors(); }));
-    }
     this.profRows = {};
     for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
       this.profRows[kind] = new Setting(page).setName(label + " samples folder").setClass("sl-folder")
@@ -1107,7 +1097,7 @@ class MapView extends ItemView {
 class SyntaxLens extends Plugin {
   async onload() {
     const saved = (await this.loadData()) || {};
-    this.opts = { on: saved.on || {}, colors: saved.colors || {}, tab: saved.tab, hidden: saved.hidden, mapOpened: saved.mapOpened, bgOn: saved.bgOn !== false, canvas: saved.canvas || {}, mode: saved.modeVersion === 2 ? saved.mode || "auto" : "auto", modeVersion: 2, folders: Object.assign({}, DEFAULT_FOLDERS, saved.folders) };
+    this.opts = { on: saved.on || {}, colors: saved.colors || {}, tab: saved.tab, hidden: saved.hidden, mapOpened: saved.mapOpened, mode: saved.modeVersion === 2 ? saved.mode || "auto" : "auto", modeVersion: 2, folders: Object.assign({}, DEFAULT_FOLDERS, saved.folders) };
     this.profiles = { story: null, essay: null };
     for (const k of Object.keys(this.profiles)) {
       try {
@@ -1187,7 +1177,6 @@ class SyntaxLens extends Plugin {
     this.registerEvent(this.app.workspace.on("editor-change", () => this.queueRefresh()));
     this.registerEvent(this.app.workspace.on("css-change", () => this.applyAllColors()));
     this.applyAllColors();
-    this.syncCanvas();
     this.app.workspace.onLayoutReady(async () => {
       this.md = this.app.workspace.getActiveViewOfType(MarkdownView) || null;
       const ws = this.app.workspace;
@@ -1210,9 +1199,6 @@ class SyntaxLens extends Plugin {
   onunload() {
     for (const d of [this.queueRefresh, this.queueAt]) if (d && d.cancel) d.cancel();
     for (const [, rows] of ITEMS) for (const [cls] of rows) document.body.style.removeProperty("--" + cls);
-    document.body.classList.remove("marginalia-on");
-    document.body.style.removeProperty("--sl-canvas");
-    document.body.style.removeProperty("--sl-ink");
   }
   // Errors go to console and to error.log in the plugin folder, so they can be read without devtools.
   logError(where, e) {
@@ -1319,9 +1305,9 @@ class SyntaxLens extends Plugin {
     if (!m || m.length < 3) return fallback;
     return "#" + m.slice(0, 3).map((v) => Math.round(Number(v)).toString(16).padStart(2, "0")).join("");
   }
+  // The colour every mark has to read against: the theme's own editor background.
   canvasColor() {
-    if (!this.opts.bgOn) return this.cssColor("--background-primary", this.theme() === "light" ? "#ffffff" : "#1e1e1e");
-    return (this.opts.canvas || {})[this.theme()] || CANVAS[this.theme()];
+    return this.cssColor("--background-primary", this.theme() === "light" ? "#ffffff" : "#1e1e1e");
   }
   colorOf(cls) {
     if (this.opts.colors[cls]) return this.opts.colors[cls];
@@ -1329,17 +1315,9 @@ class SyntaxLens extends Plugin {
     return this.cssColor("--text-faint", "#9aa0a6");
   }
   applyAllColors() {
-    const b = document.body;
-    b.style.setProperty("--sl-canvas", this.canvasColor());
-    b.style.setProperty("--sl-ink", INK[this.theme()]);
     for (const [, rows] of ITEMS) for (const [cls] of rows) this.applyColor(cls, this.colorOf(cls));
     for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.refreshColors) l.view.refreshColors();
     this.queueRefresh();
-  }
-  // The neutral editor background only shows while at least one mark is on.
-  syncCanvas() {
-    const on = this.opts.bgOn && Object.keys(this.opts.on).some((c) => this.opts.on[c] && this.inMode(c));
-    document.body.classList.toggle("marginalia-on", !!on);
   }
   updateAt(text, from, to) {
     try { this.lastAt = describeAt(analyzeDoc(this.nlp, text), from, to); } catch (e) { this.logError("updateAt", e); return; }
@@ -1360,7 +1338,6 @@ class SyntaxLens extends Plugin {
     this.queueRefresh();
   }
   repaint() {
-    this.syncCanvas();
     this.app.workspace.iterateAllLeaves((l) => {
       const cm = l.view && l.view.editor && l.view.editor.cm;
       if (cm) cm.dispatch({ effects: refresh.of(null) });

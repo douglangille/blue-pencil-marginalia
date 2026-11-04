@@ -114,13 +114,6 @@
 .sl-map { display: block; cursor: pointer; }
 .sl-vp { position: absolute; left: 0; right: 0; pointer-events: none; background: color-mix(in srgb, var(--interactive-accent) 12%, transparent); border-top: 1px solid var(--interactive-accent); border-bottom: 1px solid var(--interactive-accent); display: none; }
 
-/* Neutral canvas while any mark is on, so the colors have something predictable to sit on. */
-body.marginalia-on .workspace-leaf-content[data-type="markdown"] .view-content,
-body.marginalia-on .markdown-source-view.mod-cm6,
-body.marginalia-on .markdown-source-view.mod-cm6 .cm-editor,
-body.marginalia-on .markdown-source-view.mod-cm6 .cm-scroller { background-color: var(--sl-canvas) !important; }
-body.marginalia-on .markdown-source-view.mod-cm6 .cm-content { color: var(--sl-ink) !important; caret-color: var(--sl-ink); }
-
 /* Help and header rows */
 .sl-helph { margin: 1.2em 0 0.3em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .sl-help { font-size: var(--font-ui-small); color: var(--text-normal); margin: 0 0 0.6em; }
