@@ -60,7 +60,7 @@ function buildReport(text, opts = {}) {
     for (const [c, hs] of cats) {
       if (!hs.length) continue;
       out.push("", `**${LINT_LABEL[hs[0].cls]}**`);
-      for (const h of hs.slice(0, Math.max(examples, 8))) out.push(`- L${lineOf(h.from)}: "${text.slice(h.from, h.to).slice(0, 40)}"${h.suggestions[0] ? ` → ${h.suggestions[0]}` : ""} (${h.message.replace(/\s+/g, " ").slice(0, 90)})`);
+      for (const h of hs.slice(0, Math.max(examples, 8))) out.push(`- L${lineOf(h.from)}: "${text.slice(h.from, h.to).slice(0, 40)}"${h.suggestions[0] ? ` → ${h.suggestions[0].kind === "remove" ? "(delete)" : h.suggestions[0].text}` : ""} (${h.message.replace(/\s+/g, " ").slice(0, 90)})`);
       if (hs.length > Math.max(examples, 8)) out.push(`- …and ${hs.length - Math.max(examples, 8)} more`);
     }
   }

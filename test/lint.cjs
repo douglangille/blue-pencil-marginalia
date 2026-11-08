@@ -12,7 +12,7 @@ const test = async (name, fn) => { try { await fn(); passed++; } catch (e) { fai
   const words = (t, hs) => hs.map((h) => t.slice(h.from, h.to));
   await test("a misspelling is a spelling hit with a suggestion", async () => {
     const t = "She recieved the letter."; const hs = (await run(t)).filter((h) => h.category === "spelling");
-    assert(words(t, hs).includes("recieved")); assert(hs[0].suggestions.includes("received"));
+    assert(words(t, hs).includes("recieved")); assert(hs[0].suggestions.some((s) => s.kind === "replace" && s.text === "received"));
   });
   await test("American spelling is the default", async () => {
     assert.strictEqual((await run("The color of the center was gray.")).filter((h) => h.category === "spelling").length, 0);

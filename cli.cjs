@@ -3,7 +3,7 @@
 //   node cli.cjs <file> [--mode=essay|story|auto] [--examples=4] [--strict] [--json]
 //   node cli.cjs --build-profile=essay|story <folder>     writes profile-<kind>.json beside this file
 // Spelling and grammar (Harper, offline):
-//   node cli.cjs <file> --lint                            adds a spelling and grammar section (reads dictionary.txt beside this file)
+//   node cli.cjs <file> --lint                            adds a spelling and grammar section (reads the word list, see below)
 //   node cli.cjs --build-dictionary <folder> [<folder>…]  saves words flagged in 2+ of your finished files to dictionary.txt
 // Compares against profile-essay.json / profile-story.json beside this file, when they exist.
 "use strict";
@@ -29,7 +29,10 @@ if (kind) {
   process.exit(0);
 }
 
-const dictPath = path.join(__dirname, "dictionary.txt");
+// The personal word list is one file. It lives in the vault so every device shares it (assets/blue-pencil/dictionary.txt under the folder you run from),
+// else beside this file. --words=<file> or BLUE_PENCIL_DICTIONARY overrides both.
+const vaultDict = path.join(process.cwd(), "assets", "blue-pencil", "dictionary.txt");
+const dictPath = opt("words") || process.env.BLUE_PENCIL_DICTIONARY || (fs.existsSync(path.dirname(vaultDict)) ? vaultDict : path.join(__dirname, "dictionary.txt"));
 const readWords = () => { try { return fs.readFileSync(dictPath, "utf8").split("\n").map((w) => w.trim()).filter(Boolean); } catch (e) { return []; } };
 
 if (args.includes("--build-dictionary")) {
@@ -46,7 +49,7 @@ if (args.includes("--build-dictionary")) {
     }
     const words = [...seen].filter(([, s]) => s.size >= 2).map(([w]) => w.replace(/’/g, "'")).sort((a, b) => a.localeCompare(b));
     fs.writeFileSync(dictPath, words.join("\n") + "\n");
-    console.log(`${words.length} words saved to dictionary.txt (flagged in 2+ files, so likely names and your own usage). Delete any that are real typos.`);
+    console.log(`${words.length} words saved to ${dictPath} (flagged in 2+ files, so likely names and your own usage). Delete any that are real typos.`);
   })();
   return;
 }

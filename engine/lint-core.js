@@ -11,6 +11,8 @@ const KIND = {
   BoundaryError: ["sl-gram", "grammar"], Capitalization: ["sl-gram", "grammar"], Repetition: ["sl-gram", "grammar"], WordOrder: ["sl-gram", "grammar"],
   Eggcorn: ["sl-gram", "grammar"], Malapropism: ["sl-gram", "grammar"], Nonstandard: ["sl-gram", "grammar"],
 };
+// What a suggestion does to the flagged span: replace it, delete it, or insert text after it. Harper's SuggestionKind order.
+const SUGGEST = ["replace", "remove", "insert"];
 const STYLE = ["sl-lint", "style"]; // anything else Harper reports: style, readability, redundancy, word choice, formatting
 const LINT_LABEL = { "sl-spell": "Spelling", "sl-gram": "Grammar", "sl-lint": "Proofreading style" };
 
@@ -45,7 +47,7 @@ async function lintProse(linter, text, opts = {}) {
       const sp = l.span(), from = sp.start, to = sp.end; // Harper reports UTF-16 offsets, like JavaScript strings
       // A capitalized unknown word in mid-sentence is almost always a name, not a typo.
       if (cls === "sl-spell" && opts.skipNames !== false && /^\p{Lu}/u.test(t.slice(from, to)) && /[a-z,;:)]\s+$/.test(t.slice(Math.max(0, from - 3), from))) continue;
-      out.push({ cls, category, kind: l.lint_kind(), rule, from, to, message: l.message(), suggestions: l.suggestions().map((s) => s.get_replacement_text()) });
+      out.push({ cls, category, kind: l.lint_kind(), rule, from, to, message: l.message(), suggestions: l.suggestions().map((s) => ({ kind: SUGGEST[s.kind()] || "replace", text: s.get_replacement_text() })) });
     }
   }
   return out.sort((a, b) => a.from - b.from || a.to - b.to);
