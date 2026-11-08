@@ -4,6 +4,7 @@ const nlp = require("./nlp");
 const A = require("./analyze");
 const R = require("./registry");
 const P = require("./profile");
+const G = require("./signals");
 const { SYNTAX } = R;
 
 // What covers the caret or selection: flags, sentence, paragraph.
@@ -20,4 +21,4 @@ function describeAt(a, from, to) {
 
 const analyze = (text) => A.analyzeDoc(nlp, text);
 
-module.exports = { nlp, analyze, describeAt, ...A, ...R, ...P };
+module.exports = { nlp, analyze, describeAt, ...A, ...R, ...P, ...G };

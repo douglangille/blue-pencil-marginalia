@@ -13,5 +13,6 @@
   "license": "MIT",
   "optionalDependencies": {
     "harper.js": "^3.0.0"
-  }
+  },
+  "main": "engine/index.js"
 }
