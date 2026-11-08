@@ -28,7 +28,9 @@ The ribbon icon (a notebook and pen) shows or hides the panel and the map togeth
 
 ## Command line
 
-`node cli.cjs <file> [--mode=essay|story|auto]` prints the same analysis as a markdown report: hard rules (em dashes, semicolons), numbers outside your usual range, and signals above your usual rate with line-numbered examples. It needs `main.js` and your `profile-*.json` files beside it. No network, no AI.
+`node cli.cjs <file> [--mode=essay|story|auto] [--examples=4] [--strict] [--json]` prints the engine's analysis as a markdown report: em dash and semicolon rate, numbers outside your usual range, and signals above your usual rate with line-numbered examples. `--strict` turns the dash and semicolon rate into a pass/fail check, for drafts you want held to a no-dash, no-semicolon rule. `--json` prints the same data, with every flagged span, for other tools.
+
+`node cli.cjs --build-profile=essay|story <folder>` measures a folder of your finished writing and saves `profile-<kind>.json` beside the CLI, so the report can show your usual range. The CLI needs no build step. No network, no AI.
 
 ## Install
 
@@ -49,7 +51,9 @@ Desktop only for now. English only.
 
 ## Develop
 
-`main.js` is generated. After editing `plugin.js` or `rules.js`, run `sh build.sh`, which joins `vendor/compromise.js`, `rules.js` and `plugin.js`. `node test/run.cjs` runs the analysis tests against `main.js` with Obsidian stubbed out.
+The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `profile.js` (usual ranges), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `src/plugin.js` is the Obsidian panel, map and editor marks only.
+
+`main.js` is generated: `sh build.sh` bundles `src/plugin.js`, `engine/` and `vendor/compromise.js` with esbuild (installed on first run). `node test/run.cjs` runs the engine tests directly, with nothing stubbed.
 
 ## Credits and license
 

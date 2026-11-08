@@ -1,18 +1,10 @@
-// Node tests for the analysis code. Obsidian and CodeMirror are stubbed; compromise is real.
-// Run: node test/run.cjs   (after sh build.sh)
-const Module = require("module"), fs = require("fs"), path = require("path"), assert = require("assert");
-const orig = Module._load;
-global.document = { body: { classList: { contains: () => false, toggle() {}, remove() {} }, style: { setProperty() {}, removeProperty() {} } } };
-Module._load = function (r, ...a) {
-  if (r === "obsidian") return { Plugin: class {}, ItemView: class {}, Setting: class {}, MarkdownView: class {}, Notice: class {}, debounce: (f) => f };
-  if (r === "@codemirror/view") return { ViewPlugin: { fromClass() {} }, Decoration: {} };
-  if (r === "@codemirror/state") return { StateEffect: { define() {} } };
-  return orig.call(this, r, ...a);
-};
-const src = fs.readFileSync(path.join(__dirname, "..", "main.js"), "utf8") + "\n;module.exports._nlp = nlpMod.exports.default || nlpMod.exports;";
-const m = { exports: {} };
-new Function("require", "module", "exports", src)(require, m, m.exports);
-const { _analyzeDoc, _classify, _describeAt, _fitColor, _contrastOf, _lumpiness, _dfaExponent, _nlp } = m.exports;
+// Node tests for the engine. Pure: no Obsidian, no editor. compromise is real.
+// Run: node test/run.cjs
+const assert = require("assert"), path = require("path");
+const E = require("../engine");
+const { fitColor: _fitColor, contrastOf: _contrastOf } = require("../src/color");
+const { describeAt: _describeAt, classify: _classify, lumpiness: _lumpiness, dfaExponent: _dfaExponent, nlp: _nlp } = E;
+const _analyzeDoc = E.analyzeDoc;
 
 const an = (t) => _analyzeDoc(_nlp, t);
 const hits = (t, cls) => an(t).hits.filter((h) => h.cls === cls).map((h) => t.slice(h.from, h.to));

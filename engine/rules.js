@@ -1,3 +1,4 @@
+"use strict";
 // Phrase rules. Each regex runs over one sentence's text; every match becomes a hit.
 // Signals, not verdicts. Common craft and plain-language guidance, mechanically checkable. Tune freely.
 const A = "['’]";
@@ -98,3 +99,4 @@ const CONTRACTION = /\b(?:\w+n['\u2019]t|\w+['\u2019](?:re|ve|ll|d|m)|(?:it|that
 const NOM_RE = /(?:tion|sion|ment|ness|ity|ance|ence|ism)s?$/;
 const NOM_STOP = new Set(`question questions nation nations station stations section sections moment moments document documents comment comments element elements government department apartment environment equipment instrument experiment experiments tournament monument garment argument arguments community city cities university family business witness darkness kindness fitness sadness happiness weakness loneliness silence presence absence audience science conscience evidence sentence sentences difference pretence residence distance instance`.split(/\s+/));
 const SPEC_TAGS = new Set(["ProperNoun", "Place", "Organization", "Person", "Month", "Weekday", "Acronym"]);
+module.exports = { A, PHRASE_RULES, FILLER, FILLER_PHRASES, PUNCT, DIALOGUE, VAGUE, RADAR_STOP, FANCY_TAGS, NEUTRAL_TAG, LINKERS, CONTRACTION, NOM_RE, NOM_STOP, SPEC_TAGS };
