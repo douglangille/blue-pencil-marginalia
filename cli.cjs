@@ -2,10 +2,15 @@
 // Headless Blue Pencil: the engine's analysis on a file, as a markdown report or JSON. No AI, no network, no build step.
 //   node cli.cjs <file> [--mode=essay|story|auto] [--examples=4] [--strict] [--json]
 //   node cli.cjs --build-profile=essay|story <folder>     writes profile-<kind>.json beside this file
+// Spelling and grammar (Harper, offline):
+//   node cli.cjs <file> --lint                            adds a spelling and grammar section (reads dictionary.txt beside this file)
+//   node cli.cjs --build-dictionary <folder> [<folder>…]  saves words flagged in 2+ of your finished files to dictionary.txt
 // Compares against profile-essay.json / profile-story.json beside this file, when they exist.
+"use strict";
 const fs = require("fs"), path = require("path");
 const { analyze, buildProfile } = require("./engine");
 const { buildReport } = require("./engine/report");
+const { createLinter, lintProse } = require("./engine/lint");
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const a = args.find((x) => x.startsWith("--" + k + "=")); return a ? a.split("=")[1] : d; };
@@ -24,9 +29,36 @@ if (kind) {
   process.exit(0);
 }
 
+const dictPath = path.join(__dirname, "dictionary.txt");
+const readWords = () => { try { return fs.readFileSync(dictPath, "utf8").split("\n").map((w) => w.trim()).filter(Boolean); } catch (e) { return []; } };
+
+if (args.includes("--build-dictionary")) {
+  if (!pos.length) { console.error("Usage: node cli.cjs --build-dictionary <folder> [<folder>…]"); process.exit(1); }
+  (async () => {
+    const linter = await createLinter();
+    const seen = new Map();
+    for (const f of pos.flatMap(walk)) for (const h of await lintProse(linter, fs.readFileSync(f, "utf8"), { skipNames: false })) {
+      if (h.cls !== "sl-spell") continue;
+      const w = fs.readFileSync(f, "utf8").slice(h.from, h.to);
+      if (!/^[\p{L}][\p{L}'’-]*$/u.test(w)) continue;
+      if (!seen.has(w)) seen.set(w, new Set());
+      seen.get(w).add(f);
+    }
+    const words = [...seen].filter(([, s]) => s.size >= 2).map(([w]) => w.replace(/’/g, "'")).sort((a, b) => a.localeCompare(b));
+    fs.writeFileSync(dictPath, words.join("\n") + "\n");
+    console.log(`${words.length} words saved to dictionary.txt (flagged in 2+ files, so likely names and your own usage). Delete any that are real typos.`);
+  })();
+  return;
+}
+
 const file = pos[0];
 if (!file) { console.error("Usage: node cli.cjs <file> [--mode=essay|story|auto] [--examples=4] [--strict] [--json]\n       node cli.cjs --build-profile=essay|story <folder>"); process.exit(1); }
 const profiles = {};
 for (const k of ["essay", "story"]) { try { profiles[k] = JSON.parse(fs.readFileSync(path.join(__dirname, `profile-${k}.json`), "utf8")); } catch (e) {} }
-const r = buildReport(fs.readFileSync(file, "utf8"), { file: path.basename(file), mode: opt("mode", "auto"), profiles, examples: +opt("examples", 4), strict: args.includes("--strict") });
-console.log(args.includes("--json") ? JSON.stringify(r.data, null, 1) : r.markdown);
+(async () => {
+  const text = fs.readFileSync(file, "utf8");
+  let lint = null;
+  if (args.includes("--lint")) lint = await lintProse(await createLinter({ words: readWords() }), text);
+  const r = buildReport(text, { file: path.basename(file), mode: opt("mode", "auto"), profiles, examples: +opt("examples", 4), strict: args.includes("--strict"), lint });
+  console.log(args.includes("--json") ? JSON.stringify(r.data, null, 1) : r.markdown);
+})();

@@ -3,7 +3,15 @@
   "version": "0.9.3",
   "private": true,
   "description": "Mechanical writing signals beside your text, for Obsidian.",
-  "scripts": { "build": "sh build.sh", "test": "node test/run.cjs" },
-  "devDependencies": { "esbuild": "0.28.2" },
-  "license": "MIT"
+  "scripts": {
+    "build": "sh build.sh",
+    "test": "node test/run.cjs && node test/lint.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "license": "MIT",
+  "optionalDependencies": {
+    "harper.js": "^3.0.0"
+  }
 }

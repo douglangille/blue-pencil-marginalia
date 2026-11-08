@@ -4,15 +4,17 @@ const nlp = require("./nlp");
 const { analyzeDoc } = require("./analyze");
 const { LABEL, STORY_ONLY, ESSAY_ONLY, categoryOf } = require("./registry");
 const { classify } = require("./profile");
+const { LINT_LABEL } = require("./lint");
 
 // Classes that are context or structure, not signals worth listing.
 const SKIP = /^sl-(noun|verb|adj|adv|conj|dialogue|spec|radar|passive)$/;
 const NUM = [["avgSentence", "Average sentence (words)"], ["variation", "Sentence variation"], ["lumpiness", "Lumpiness"], ["pacing", "Pacing exponent"], ["grade", "Reading grade"], ["contractPer100", "Contractions per 100 words"], ["shortPct", "Short sentences %"], ["paraCV", "Paragraph variation"], ["adverbPct", "Adverbs %"], ["passivePct", "Passive %"], ["specificsPer100", "Specifics per 100 words"], ["mattr", "Vocabulary diversity"]];
 const f = (n, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : "-");
 
-// opts: { file, mode: "essay"|"story"|"auto", profiles: {essay, story}, examples, strict }
+// opts: { file, mode: "essay"|"story"|"auto", profiles: {essay, story}, examples, strict, lint }
+// lint: optional hits from lintProse (spelling and grammar), already computed, since Harper is async.
 function buildReport(text, opts = {}) {
-  const { file = "text", profiles = {}, examples = 4, strict = false } = opts;
+  const { file = "text", profiles = {}, examples = 4, strict = false, lint = null } = opts;
   const a = analyzeDoc(nlp, text);
   let mode = opts.mode || "auto", modeNote = "";
   if (mode === "auto") { const c = classify(a, profiles); mode = c ? c.label : "essay"; modeNote = c ? ` (auto, ${Math.round(c.p * 100)}%)` : " (auto failed, defaulted)"; }
@@ -43,6 +45,7 @@ function buildReport(text, opts = {}) {
     dashes: { emDashes: em, semicolons: semi, ratePer1000: punctRate, usual: punctUsual, strict },
     numbers,
     signals: interesting.map((r) => ({ rule: r.cls, label: LABEL[r.cls] || r.cls, category: categoryOf(r.cls), hits: r.n, paragraphs: r.paras, ratePer1000: r.rate, usualMax: r.u ? r.u.hi : null })),
+    lint: lint ? lint.map((h) => ({ rule: h.rule, class: h.cls, category: h.category, kind: h.kind, from: h.from, to: h.to, line: lineOf(h.from), text: text.slice(h.from, h.to), message: h.message, suggestions: h.suggestions })) : null,
     hits: a.hits.filter((h) => interesting.some((r) => r.cls === h.cls)).map((h) => ({ rule: h.cls, category: categoryOf(h.cls), from: h.from, to: h.to, line: lineOf(h.from), text: text.slice(h.from, h.to), context: snip(h) })),
   };
 
@@ -60,6 +63,16 @@ function buildReport(text, opts = {}) {
   for (const r of interesting) {
     out.push(`- **${LABEL[r.cls] || r.cls}**`);
     for (const h of a.hits.filter((x) => x.cls === r.cls).slice(0, examples)) out.push(`  - L${lineOf(h.from)}: ${snip(h)}`);
+  }
+  if (lint) {
+    const cats = ["spelling", "grammar", "style"].map((c) => [c, lint.filter((h) => h.category === c)]);
+    out.push("", "## Spelling and grammar (Harper)", "", cats.map(([c, hs]) => `${c}: ${hs.length}`).join(", ") + ".");
+    for (const [c, hs] of cats) {
+      if (!hs.length) continue;
+      out.push("", `**${LINT_LABEL[hs[0].cls]}**`);
+      for (const h of hs.slice(0, Math.max(examples, 8))) out.push(`- L${lineOf(h.from)}: "${text.slice(h.from, h.to).slice(0, 40)}"${h.suggestions[0] ? ` → ${h.suggestions[0]}` : ""} (${h.message.replace(/\s+/g, " ").slice(0, 90)})`);
+      if (hs.length > Math.max(examples, 8)) out.push(`- …and ${hs.length - Math.max(examples, 8)} more`);
+    }
   }
   out.push("", "Signals, not verdicts. A mark means look, not fix. Protect rough edges you chose.");
   return { data, markdown: out.join("\n") };

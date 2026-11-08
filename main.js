@@ -6249,12 +6249,15 @@ var require_registry = __commonJS({
       LABEL2[cls] = label;
       HELP2[cls] = help;
     }
-    var SYNTAX3 = /^sl-(noun|verb|adj|adv|conj)$/;
+    var SYNTAX2 = /^sl-(noun|verb|adj|adv|conj)$/;
     var STORY_ONLY = ["sl-dialogue", "sl-tagfancy", "sl-tagadv", "sl-tagrun", "sl-dlgsemi", "sl-talk", "sl-stock", "sl-person", "sl-filter", "sl-closer"];
     var ESSAY_ONLY = ["sl-throat", "sl-road", "sl-concede", "sl-nom", "sl-uncontr", "sl-jump"];
     var MODE_HIDES2 = { story: ESSAY_ONLY, essay: STORY_ONLY };
-    var FLAG_CLASSES2 = ITEMS2.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX3.test(c));
-    module2.exports = { RULES_VERSION: RULES_VERSION2, ITEMS: ITEMS2, LABEL: LABEL2, HELP: HELP2, SYNTAX: SYNTAX3, STORY_ONLY, ESSAY_ONLY, MODE_HIDES: MODE_HIDES2, FLAG_CLASSES: FLAG_CLASSES2 };
+    var FLAG_CLASSES2 = ITEMS2.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX2.test(c));
+    module2.exports = { RULES_VERSION: RULES_VERSION2, ITEMS: ITEMS2, LABEL: LABEL2, HELP: HELP2, SYNTAX: SYNTAX2, STORY_ONLY, ESSAY_ONLY, MODE_HIDES: MODE_HIDES2, FLAG_CLASSES: FLAG_CLASSES2 };
+    var CATEGORY_OVERRIDES = { "sl-misused": "grammar" };
+    var categoryOf = (cls) => CATEGORY_OVERRIDES[cls] || "style";
+    module2.exports.categoryOf = categoryOf;
   }
 });
 
@@ -6304,13 +6307,14 @@ var require_engine = __commonJS({
     var A = require_analyze();
     var R = require_registry();
     var P = require_profile();
+    var { SYNTAX: SYNTAX2 } = R;
     function describeAt2(a, from, to) {
       const hit = a.hits.filter((h) => from === to ? h.from <= from && h.to >= from : h.to > from && h.from < to);
       const sent = a.sents.find((x) => x.from <= to && x.to >= from);
       const para = a.paras.find((p) => p.from <= to && p.to >= from);
       return {
-        tags: [...new Set(hit.filter((h) => SYNTAX.test(h.cls)).map((h) => h.cls))],
-        flags: [...new Set(hit.filter((h) => !SYNTAX.test(h.cls)).map((h) => h.cls))],
+        tags: [...new Set(hit.filter((h) => SYNTAX2.test(h.cls)).map((h) => h.cls))],
+        flags: [...new Set(hit.filter((h) => !SYNTAX2.test(h.cls)).map((h) => h.cls))],
         sent,
         para
       };
@@ -6380,7 +6384,7 @@ var {
   ITEMS,
   LABEL,
   HELP,
-  SYNTAX: SYNTAX2,
+  SYNTAX,
   MODE_HIDES,
   FLAG_CLASSES,
   PROFILE_STATS,
@@ -6740,7 +6744,7 @@ var LensView = class extends ItemView {
   }
   counts(a) {
     for (const [cls, st] of this.rows) {
-      if (SYNTAX2.test(cls)) continue;
+      if (SYNTAX.test(cls)) continue;
       if (!a) {
         st.setDesc("");
         st.settingEl.title = HELP[cls];
