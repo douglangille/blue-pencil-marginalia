@@ -1,9 +1,9 @@
 /* Marks: red wavy spelling, green dashed grammar, blue highlight for everything else. Colors are tuned for each theme's background. */
-body { --bp-spell: #b3263e; --bp-gram: #2f7d3c; --bp-note: #2a6fb0; }
-body.theme-dark { --bp-spell: #f0728f; --bp-gram: #7fcf92; --bp-note: #7db4ec; }
+body { --bp-spell: #b3263e; --bp-gram: #2f7d3c; --bp-note: #2a6fb0; --bp-note-fill: 22%; }
+body.theme-dark { --bp-spell: #f0728f; --bp-gram: #7fcf92; --bp-note: #7db4ec; --bp-note-fill: 34%; }
 .cm-content .bp-spell { text-decoration: underline wavy var(--bp-spell); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .cm-content .bp-gram { text-decoration: underline dashed var(--bp-gram); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.cm-content .bp-note { background: color-mix(in srgb, var(--bp-note) 22%, transparent); border-radius: var(--radius-s); }
+.cm-content .bp-note { background: color-mix(in srgb, var(--bp-note) var(--bp-note-fill), transparent); border-radius: var(--radius-s); }
 
 /* Dots shared by chips, rows and the card */
 .bp-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; flex: none; }
