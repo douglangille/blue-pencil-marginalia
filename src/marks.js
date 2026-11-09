@@ -29,7 +29,7 @@ function marksExtension(plugin) {
     }
     schedule(delay) {
       clearTimeout(this.styleTimer); clearTimeout(this.lintTimer);
-      if (!plugin.opts.on) { this.decorations = Decoration.none; this.items = []; plugin.onMarks(this.v, { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } }); return; }
+      if (!plugin.active()) { this.decorations = Decoration.none; this.items = []; plugin.onMarks(this.v, { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } }); return; }
       this.styleTimer = setTimeout(() => this.build(), delay);
       if (plugin.lintReady() && (plugin.opts.cats.spelling || plugin.opts.cats.grammar)) this.lintTimer = setTimeout(() => this.runLint(), Math.max(delay, LINT_DELAY));
     }
@@ -37,6 +37,7 @@ function marksExtension(plugin) {
       const v = this.version, text = this.v.state.doc.toString();
       if (text.length > MAX_CHARS) return;
       try { this.lintHits = await plugin.lint(text); this.lintVersion = v; } catch (e) { plugin.logError("lint", e); this.lintHits = []; this.lintVersion = -1; }
+      plugin.lintWarm = true;
       if (this.version === v) this.build();
     }
     build() {
@@ -50,6 +51,8 @@ function marksExtension(plugin) {
           result = E.collectMarks(text, { cats: o.cats, off: o.off, muted: o.muted, ignored: o.ignored, profile: plugin.profileFor(a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
         }
       } catch (e) { plugin.logError("paint", e); }
+      // Until the first lint of the session comes back, the panel says the checker is starting.
+      result.checking = !plugin.lintWarm && text.length <= MAX_CHARS && plugin.lintReady() && !!(plugin.opts.cats.spelling || plugin.opts.cats.grammar) && this.lintVersion !== this.version;
       this.items = result.items;
       this.decorations = Decoration.set(result.items.map((i) => Decoration.mark({ class: CLASS[i.cat], attributes: { title: i.message } }).range(i.from, i.to)), true);
       plugin.onMarks(this.v, result);
@@ -61,7 +64,7 @@ function marksExtension(plugin) {
   const tap = EditorView.domEventHandlers({
     click(e, v) {
       const pl = v.plugin(view);
-      if (!pl || !plugin.opts.on || !pl.items.length) return false;
+      if (!pl || !plugin.active() || !pl.items.length) return false;
       const pos = v.posAtCoords({ x: e.clientX, y: e.clientY });
       if (pos == null) return false;
       const hit = pl.items.filter((i) => pos >= i.from && pos <= i.to).sort((a, b) => (a.to - a.from) - (b.to - b.from))[0];

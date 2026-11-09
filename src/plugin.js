@@ -10,7 +10,7 @@ const VIEW_TYPE = "syntax-lens-panel"; // old id kept so a saved layout still fi
 const OLD_MAP_TYPE = "marginalia-map";  // the minimap is gone; a layout that still holds one is cleaned up on load
 const CATS = [["spelling", "Spelling"], ["grammar", "Grammar"], ["style", "Editor"]];
 const MAX_SUGGESTIONS = 5;
-const DEFAULT_OPTS = { on: false, cats: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", dictionary: "", words: [], folders: { essay: "", story: "" } };
+const DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", dictionary: "", words: [], folders: { essay: "", story: "" } };
 
 const suggestionLabel = (s) => (s.kind === "remove" ? "Delete" : s.kind === "insert" ? "Insert “" + s.text.trim() + "”" : s.text || "Delete");
 const clip = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t).replace(/\s+/g, " ");
@@ -28,21 +28,21 @@ class ProofView extends ItemView {
     const res = p.current();
     const head = el.createDiv({ cls: "bp-head" });
     head.createDiv({ cls: "bp-title", text: res ? res.title : "No note open" });
-    if (o.on && !p.harperInstalled) {
+    if ((o.cats.spelling || o.cats.grammar) && !p.harperInstalled) {
       const msg = el.createDiv({ cls: "bp-note-text" });
       msg.appendText("Spelling and grammar are off until you download the checker (about 20 MB, once). ");
       msg.createEl("a", { text: "Open settings", href: "#" }).onclick = (e) => { e.preventDefault(); p.openSettings(); };
     }
     const cats = el.createDiv({ cls: "bp-cats" });
     for (const [k, label] of CATS) {
-      const lit = o.on && o.cats[k];
-      const chip = cats.createDiv({ cls: "bp-chip bp-cat" + (lit ? " bp-chip-on" : "") });
+      const chip = cats.createDiv({ cls: "bp-chip bp-cat" + (o.cats[k] ? " bp-chip-on" : "") });
       chip.createSpan({ cls: "bp-dot " + k });
-      chip.createSpan({ text: label + (lit && res ? " " + res.summary[k] : "") });
-      chip.title = (o.on ? (o.cats[k] ? "Hide " : "Show ") : "Turn on marks with ") + label.toLowerCase() + " marks";
-      chip.onclick = () => p.pickCat(k);
+      chip.createSpan({ text: label + (o.cats[k] && res ? " " + res.summary[k] : "") });
+      chip.title = (o.cats[k] ? "Hide " : "Show ") + label.toLowerCase() + " marks";
+      chip.onclick = () => p.setCat(k, !o.cats[k]);
     }
-    if (!o.on) { el.createEl("p", { cls: "bp-note-text", text: "Marks are off. Tap a category to turn them on." }); return; }
+    if (!p.active()) { el.createEl("p", { cls: "bp-note-text", text: "Marks are off. Tap a category to turn them on." }); return; }
+    if (res && res.checking) el.createEl("p", { cls: "bp-note-text", text: "Starting the spelling and grammar checker…" });
     if (res && o.cats.style) {
       const muted = new Set(o.muted);
       for (const [group, rows] of E.CHECKS) {
@@ -79,9 +79,14 @@ class ProofView extends ItemView {
 class BluePencil extends Plugin {
   async onload() {
     const saved = (await this.loadData()) || {};
-    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { on: saved.on === true, cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), folders: Object.assign({}, DEFAULT_OPTS.folders, saved.folders) });
+    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), resume: Object.assign({}, DEFAULT_OPTS.resume, saved.resume), folders: Object.assign({}, DEFAULT_OPTS.folders, saved.folders) });
     for (const k of ["off", "muted", "ignored", "words"]) if (!Array.isArray(this.opts[k])) this.opts[k] = [];
-    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion"]) delete this.opts[k]; // settings of the old panel
+    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion", "on"]) delete this.opts[k]; // settings of older versions
+    // The master switch is gone: marks run when a category is on. A vault that had it off keeps everything off until a chip is tapped.
+    if ("on" in saved) {
+      if (saved.on !== true) for (const k of Object.keys(this.opts.cats)) this.opts.cats[k] = false;
+      await this.save();
+    }
     this.profiles = { story: null, essay: null };
     for (const k of Object.keys(this.profiles)) {
       try {
@@ -97,8 +102,8 @@ class BluePencil extends Plugin {
     this.registerEditorExtension(marksExtension(this));
     this.registerView(VIEW_TYPE, (leaf) => new ProofView(leaf, this));
     this.addSettingTab(new BluePencilSettings(this.app, this));
-    this.addRibbonIcon("highlighter", "Blue Pencil: marks on or off", () => this.setOn(!this.opts.on, true));
-    this.addCommand({ id: "toggle-marks", name: "Turn marks on or off", callback: () => this.setOn(!this.opts.on, true) });
+    this.addRibbonIcon("highlighter", "Blue Pencil: marks on or off", () => this.toggleAll(true));
+    this.addCommand({ id: "toggle-marks", name: "Turn marks on or off", callback: () => this.toggleAll(true) });
     this.addCommand({ id: "open-panel", name: "Open the Proof panel", callback: () => this.openPanel() });
 
     this.queuePanel = debounce(() => this.renderPanels(), 200, true);
@@ -152,20 +157,16 @@ class BluePencil extends Plugin {
   renderPanels() { for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.render) l.view.render(); }
 
   // ----- settings the panel and the settings tab share -----
-  async setOn(on, openPanel = false) {
-    this.opts.on = on;
+  // Marks run while at least one category is on; with all three off the engine does nothing.
+  active() { return Object.values(this.opts.cats).some(Boolean); }
+  // The ribbon and the command: switch every category off (remembering which were on), or back on.
+  async toggleAll(openPanel = false) {
+    const o = this.opts;
+    if (this.active()) { o.resume = { ...o.cats }; for (const k of Object.keys(o.cats)) o.cats[k] = false; }
+    else { o.cats = { ...o.resume }; if (!this.active()) for (const k of Object.keys(o.cats)) o.cats[k] = true; }
     await this.save();
     this.repaint();
-    if (on && openPanel) await this.openPanel();
-    this.renderPanels();
-  }
-  // A panel chip: while marks are off it turns them on with that category, otherwise it flips the category.
-  async pickCat(k) {
-    if (this.opts.on) return this.setCat(k, !this.opts.cats[k]);
-    this.opts.on = true;
-    this.opts.cats[k] = true;
-    await this.save();
-    this.repaint();
+    if (this.active() && openPanel) await this.openPanel();
     this.renderPanels();
   }
   async setCat(k, v) { this.opts.cats[k] = v; await this.save(); this.repaint(); this.renderPanels(); }
@@ -282,7 +283,7 @@ class BluePencilSettings extends PluginSettingTab {
   display() {
     const p = this.plugin, o = p.opts, el = this.containerEl;
     el.empty();
-    new Setting(el).setName("Marks").setDesc("Show marks in the editor. Nothing is ever changed unless you tap a suggestion.").addToggle((t) => t.setValue(o.on).onChange((v) => p.setOn(v)));
+    el.createEl("p", { cls: "setting-item-description", text: "Marks show in the editor while any category below is on. Nothing is ever changed unless you tap a suggestion." });
     for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown when a pattern is above your usual rate."]]) {
       new Setting(el).setName(label).setDesc(desc).addToggle((t) => t.setValue(o.cats[k]).onChange((v) => p.setCat(k, v)));
     }

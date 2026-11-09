@@ -16,7 +16,7 @@ Click a mark for a card with what it says and up to five suggestions (replace, d
 
 The **Proof panel** (sidebar) holds a chip for each category, one chip per blue check the note has marks for (grouped as Rhythm, Flow, Structure, Words, Dialogue, Detail and Proofreader), and a list of every mark with its suggestions. Tap a chip to hide or show that check. Click a row to jump to the mark.
 
-Marks are off until you turn them on: tap a category chip in the panel, use the ribbon icon (a highlighter) or the command "Turn marks on or off". Every check runs in every note, with no essay or story switch, so a check that doesn't fit your piece simply doesn't fire.
+Marks are off until you turn a category on: tap a chip in the panel. The ribbon icon (a highlighter) and the command "Turn marks on or off" switch all three off, or back to what was on. With every category off, nothing runs. Every check runs in every note, with no essay or story switch, so a check that doesn't fit your piece simply doesn't fire.
 
 **Your usual range.** In Settings, point it at folders of your finished essays and stories. It measures them once, and a pattern then shows only when the open note is above your usual rate. It picks the essay or story range by reading the note.
 
