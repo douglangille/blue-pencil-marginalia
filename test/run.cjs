@@ -103,5 +103,48 @@ test("pacing: DFA exponent separates alternating, random and clustered series", 
   assert.strictEqual(_dfaExponent([1, 2, 3]), null);
 });
 
+// ---- collectMarks: what a proofreading surface shows ----
+const filler = "It was very cold. The wind was really sharp. He was just tired. She was very sure. They were really late.";
+test("collectMarks: blue marks need 3+ hits with no profile, and carry the explanation", () => {
+  const r = E.collectMarks(filler);
+  assert(r.items.length >= 3 && r.items.every((i) => i.cat === "style" && i.message && i.suggestions.length === 0));
+  assert.strictEqual(r.summary.style, r.items.length);
+  assert.strictEqual(E.collectMarks("It was very cold.").items.length, 0);
+});
+test("collectMarks: muted still counts, off never runs, ignored drops, style category off drops all", () => {
+  const base = E.collectMarks(filler), n = base.counts["sl-filler"];
+  assert(n >= 3);
+  const muted = E.collectMarks(filler, { muted: ["sl-filler"] });
+  assert.strictEqual(muted.counts["sl-filler"], n); assert(!muted.items.some((i) => i.cls === "sl-filler"));
+  const off = E.collectMarks(filler, { off: ["sl-filler"] });
+  assert(!off.counts["sl-filler"]);
+  assert(!E.collectMarks(filler, { ignored: ["sl-filler"] }).items.some((i) => i.cls === "sl-filler"));
+  assert.strictEqual(E.collectMarks(filler, { cats: { style: false } }).items.length, 0);
+});
+test("collectMarks: lint hits join in by category, honor ignore and the caret", () => {
+  const t = "She recieved it. He keep going.";
+  const lintHits = [
+    { cls: "sl-spell", category: "spelling", rule: "SpellCheck", from: 4, to: 12, message: "Typo", suggestions: [{ kind: "replace", text: "received" }] },
+    { cls: "sl-gram", category: "grammar", rule: "SubjectVerbAgreement", from: 20, to: 24, message: "Agreement", suggestions: [] },
+    { cls: "sl-lint", category: "style", rule: "Redundancy", from: 25, to: 30, message: "Wordy", suggestions: [] },
+  ];
+  const r = E.collectMarks(t, {}, lintHits);
+  assert.deepStrictEqual(r.items.map((i) => i.cat), ["spelling", "grammar", "style"]);
+  assert.deepStrictEqual(r.summary, { spelling: 1, grammar: 1, style: 1 });
+  assert.strictEqual(r.counts["sl-lint"], 1);
+  assert(!E.collectMarks(t, { ignored: ["SpellCheck|recieved"] }, lintHits).items.some((i) => i.cat === "spelling"));
+  assert(!E.collectMarks(t, { head: 8 }, lintHits).items.some((i) => i.cat === "spelling"));
+  assert(!E.collectMarks(t, { cats: { grammar: false } }, lintHits).items.some((i) => i.cat === "grammar"));
+  assert(!E.collectMarks(t, { muted: ["sl-lint"] }, lintHits).items.some((i) => i.cls === "sl-lint"));
+});
+test("suggestionEdit: replace, delete without a double space, insert, and a stale mark", () => {
+  const t = "a big red dog";
+  const item = { from: 6, to: 9, text: "red" };
+  assert.deepStrictEqual(E.suggestionEdit(item, { kind: "replace", text: "blue" }, t), { from: 6, to: 9, insert: "blue" });
+  assert.deepStrictEqual(E.suggestionEdit(item, { kind: "remove" }, t), { from: 5, to: 9, insert: "" });
+  assert.deepStrictEqual(E.suggestionEdit(item, { kind: "insert", text: " old" }, t), { from: 9, to: 9, insert: " old" });
+  assert.strictEqual(E.suggestionEdit(item, { kind: "replace", text: "x" }, "a big tan dog"), null);
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
