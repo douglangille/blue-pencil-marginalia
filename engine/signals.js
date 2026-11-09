@@ -10,7 +10,7 @@ const PLAIN_MIN_HITS = 3;
 // a: analyzeDoc result. profile: the usual-range profile for this mode, or null. Returns every flag row, the ones that matter, and the helper that compares a value to the usual range.
 function selectSignals(a, mode, profile) {
   const W = a.stats.words, kw = W / 1000;
-  const hidden = mode === "story" ? ESSAY_ONLY : STORY_ONLY;
+  const hidden = mode === "all" ? [] : mode === "story" ? ESSAY_ONLY : STORY_ONLY; // "all" hides nothing (the Forge app lists every check)
   const mark = (key, v) => { const p = profile && profile.metrics[key]; if (!p || !Number.isFinite(v)) return null; return { lo: p.p10, hi: p.p90, st: v < p.p10 ? "lo" : v > p.p90 ? "hi" : "ok" }; };
   const rows = [];
   for (const cls of Object.keys(a.counts)) {
