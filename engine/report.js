@@ -3,6 +3,7 @@
 const nlp = require("./nlp");
 const { analyzeDoc } = require("./analyze");
 const { LABEL, categoryOf } = require("./registry");
+const { GROUP_OF } = require("./proof");
 const { selectSignals } = require("./signals");
 const { classify } = require("./profile");
 const { LINT_LABEL } = require("./lint");
@@ -10,7 +11,7 @@ const { LINT_LABEL } = require("./lint");
 const NUM = [["avgSentence", "Average sentence (words)"], ["variation", "Sentence variation"], ["lumpiness", "Lumpiness"], ["pacing", "Pacing exponent"], ["grade", "Reading grade"], ["contractPer100", "Contractions per 100 words"], ["shortPct", "Short sentences %"], ["paraCV", "Paragraph variation"], ["adverbPct", "Adverbs %"], ["passivePct", "Passive %"], ["specificsPer100", "Specifics per 100 words"], ["mattr", "Vocabulary diversity"]];
 const f = (n, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : "-");
 
-// opts: { file, mode: "essay"|"story"|"auto", profiles: {essay, story}, examples, strict, lint }
+// opts: { file, mode: "essay"|"story"|"auto" (which usual range to compare with; every check runs either way), profiles: {essay, story}, examples, strict, lint }
 // lint: optional hits from lintProse (spelling and grammar), already computed, since Harper is async.
 function buildReport(text, opts = {}) {
   const { file = "text", profiles = {}, examples = 4, strict = false, lint = null } = opts;
@@ -25,7 +26,7 @@ function buildReport(text, opts = {}) {
     const s = Math.max(0, h.from - ls - 50), e = Math.min(line.length, h.to - ls + 50);
     return (s ? "…" : "") + line.slice(s, e).trim() + (e < line.length ? "…" : "");
   };
-  const { interesting, mark } = selectSignals(a, mode, prof);
+  const { interesting, mark } = selectSignals(a, "all", prof);
   const em = (text.match(/—/g) || []).length, semi = (text.match(/;/g) || []).length;
   const punctRate = W ? (em + semi) / kw : 0, punctUsual = mark("rate:sl-punct", punctRate);
   const numbers = NUM.map(([k, label]) => ({ key: k, label, value: a.stats[k], usual: mark(k, a.stats[k]) })).filter((n) => n.usual && n.usual.st !== "ok");
@@ -34,21 +35,21 @@ function buildReport(text, opts = {}) {
     file, mode, words: W, sentences: a.stats.sentences, paragraphs: a.stats.paragraphs, profile: prof ? { n: prof.n, folder: prof.folder } : null,
     dashes: { emDashes: em, semicolons: semi, ratePer1000: punctRate, usual: punctUsual, strict },
     numbers,
-    signals: interesting.map((r) => ({ rule: r.cls, label: LABEL[r.cls] || r.cls, category: categoryOf(r.cls), hits: r.n, paragraphs: r.paras, ratePer1000: r.rate, usualMax: r.u ? r.u.hi : null })),
+    signals: interesting.map((r) => ({ rule: r.cls, group: GROUP_OF[r.cls], label: LABEL[r.cls] || r.cls, category: categoryOf(r.cls), hits: r.n, paragraphs: r.paras, ratePer1000: r.rate, usualMax: r.u ? r.u.hi : null })),
     lint: lint ? lint.map((h) => ({ rule: h.rule, class: h.cls, category: h.category, kind: h.kind, from: h.from, to: h.to, line: lineOf(h.from), text: text.slice(h.from, h.to), message: h.message, suggestions: h.suggestions })) : null,
     hits: a.hits.filter((h) => interesting.some((r) => r.cls === h.cls)).map((h) => ({ rule: h.cls, category: categoryOf(h.cls), from: h.from, to: h.to, line: lineOf(h.from), text: text.slice(h.from, h.to), context: snip(h) })),
   };
 
   const out = [];
-  out.push(`# Blue Pencil report: ${file}`, "", `${W} words, ${a.stats.sentences} sentences, ${a.stats.paragraphs} paragraphs. Mode: ${mode}${modeNote}.${prof ? ` Compared with your usual range (${prof.n} finished ${mode === "story" ? "stories" : "essays"}).` : " No profile found, so no comparison."}`, "");
+  out.push(`# Blue Pencil report: ${file}`, "", `${W} words, ${a.stats.sentences} sentences, ${a.stats.paragraphs} paragraphs. Voice: ${mode}${modeNote}.${prof ? ` Compared with your usual range (${prof.n} finished ${mode === "story" ? "stories" : "essays"}); every check runs.` : " No profile found, so no comparison."}`, "");
   if (strict) out.push("## Hard rules (strict: a draft written by an agent)", `- Em dashes: ${em}${em ? " FAIL" : " ok"}`, `- Semicolons: ${semi}${semi ? " FAIL" : " ok"}`, "");
   else out.push("## Em dashes and semicolons", `- Em dashes: ${em}. Semicolons: ${semi}. Rate: ${f(punctRate)} per 1000 words${punctUsual ? ` (usual max ${f(punctUsual.hi)}, ${punctUsual.st === "hi" ? "above" : "within"})` : ""}.`, "- A cluster above your usual rate is worth a look. A lone instance is not.", "");
   out.push("## Numbers outside your usual range");
   for (const n of numbers) out.push(`- ${n.label}: ${f(n.value, 2)} ${n.usual.st === "hi" ? "▲" : "▼"} (usual ${f(n.usual.lo, 2)} to ${f(n.usual.hi, 2)})`);
   if (!numbers.length) out.push("- none");
-  out.push("", "## Signals above your usual rate (per 1000 words)", "", "| Signal | Hits | Paragraphs | Rate | Usual max |", "|---|---|---|---|---|");
-  for (const r of interesting) out.push(`| ${LABEL[r.cls] || r.cls} | ${r.n} | ${r.paras}/${a.stats.paragraphs} | ${f(r.rate)} | ${r.u ? f(r.u.hi) : "n/a"} |`);
-  if (!interesting.length) out.push("| none | | | | |");
+  out.push("", "## Signals above your usual rate (per 1000 words)", "", "| Group | Signal | Hits | Paragraphs | Rate | Usual max |", "|---|---|---|---|---|---|");
+  for (const r of interesting) out.push(`| ${GROUP_OF[r.cls]} | ${LABEL[r.cls] || r.cls} | ${r.n} | ${r.paras}/${a.stats.paragraphs} | ${f(r.rate)} | ${r.u ? f(r.u.hi) : "n/a"} |`);
+  if (!interesting.length) out.push("| none | | | | | |");
   out.push("", "## Examples (for judgment, one line each)");
   for (const r of interesting) {
     out.push(`- **${LABEL[r.cls] || r.cls}**`);
