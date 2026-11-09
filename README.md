@@ -1,30 +1,30 @@
 # Blue Pencil Marginalia
 
-Marks parts of speech and mechanical writing signals beside your text in Obsidian, like notes in a margin. It never rewrites anything, makes no network calls, and uses no AI. Everything is word lists, patterns and counting.
+Marks spelling, grammar and mechanical writing signals beside your text in Obsidian, like notes in a margin. It never rewrites anything unless you tap a suggestion, and it uses no AI. Everything is word lists, patterns and counting, plus an offline spelling and grammar checker you can add.
 
-A mark is a signal, not a verdict. One instance means little. A pattern that repeats in every paragraph is what to look at, so each check shows its hit count and how many paragraphs it spans. You decide what stays.
+A mark is a signal, not a verdict. One instance of most patterns means little. A pattern shows up only when this note is above your own usual rate (or, before you build your usual range, at 3 or more hits). You decide what stays.
 
 ## What you get
 
-- **Panel (left sidebar).** Tabs for Stats, Syntax, Rhythm, Flow, Structure, Words, Dialogue, Detail, Setup and Help. Every check has a toggle and its own color, and every tab has an All switch.
-- **Map (right sidebar).** The whole note as small word bars, flagged words colored. Chips list what is flagged; click one to isolate it. Click anywhere to jump.
-- **At the cursor.** Click a word or sentence and the panel lists everything flagged there.
-- **Essay or Story.** Auto-detected from the note (past tense, pronouns, dialogue, reading level) or set by hand. Some checks only appear for one.
-- **Your usual range.** In Setup, point it at folders of your own finished essays and stories. It measures them once, then shows the open note against your usual range (▲ above, ▼ below).
-- **Readable marks.** Every color is nudged to stay readable on your theme's own editor background.
+Three kinds of mark, in the editor:
 
-The ribbon icon (a notebook and pen) shows or hides the panel and the map together. The Help tab explains each check with an example.
+- **Red wavy underline:** spelling.
+- **Green dashed underline:** grammar and usage.
+- **Blue highlight:** everything an editor would raise, from the checks below.
 
-## The checks
+Click a mark for a card with what it says and up to five suggestions (replace, delete or insert). Spelling also offers **Add to dictionary**, and spelling and grammar offer **Ignore**.
 
-- **Syntax:** nouns, verbs, adjectives, adverbs, conjunctions and prepositions.
-- **Rhythm:** long sentences, same-length runs, long/short swings, runs of short sentences, repeated openers, regular one-line paragraphs.
-- **Flow:** topic jumps, roadmap phrases, throat-clearing, scattered concessions, tacked-on paragraph endings.
-- **Structure:** "not X, but Y", lists of three, trailing "which" clauses, "serves as", rhetorical questions, similes, stacked modifiers.
-- **Words:** filler, wordy phrases, passive voice, abstract nouns, vague nouns, hedges, doubled and repeated words, uncontracted forms, commonly misused words, em dashes and semicolons.
-- **Dialogue (stories):** quoted speech, fancy tags, adverbs in tags, a tag on every line, semicolons in speech, long runs of bare dialogue.
-- **Detail:** specifics (where concrete detail lives), stock body language, personified abstractions, filter words.
-- **Stats:** word, sentence and paragraph counts, reading grade, Gunning Fog, vocabulary diversity, sentence and paragraph variation, and more.
+The **Proof panel** (sidebar) holds a chip for each category, one chip per blue check the note has marks for (grouped as Rhythm, Flow, Structure, Words, Dialogue, Detail and Proofreader), and a list of every mark with its suggestions. Tap a chip to hide or show that check. Click a row to jump to the mark.
+
+Marks are off until you turn them on: the ribbon icon (a highlighter) or the command "Turn marks on or off". Every check runs in every note, with no essay or story switch, so a check that doesn't fit your piece simply doesn't fire.
+
+**Your usual range.** In Settings, point it at folders of your finished essays and stories. It measures them once, and a pattern then shows only when the open note is above your usual rate. It picks the essay or story range by reading the note.
+
+## Spelling and grammar
+
+These need [Harper](https://writewithharper.com) (Apache-2.0), an offline checker that is about 20 MB. It is not bundled. In Settings, press **Download** once: it fetches the file from cdn.jsdelivr.net, checks it against a fixed checksum and saves it in the plugin folder. That button is the only time Blue Pencil touches the network, and nothing runs until you press it. Without it you still get the blue marks and a short list of common slips (its/it's, could of).
+
+American spelling is the default, since Canadian or British would flag American usage. Pick yours in Settings. Words you add live in a text file you name in Settings (one word per line, so a vault can share it across devices), or inside the plugin if you leave that blank.
 
 ## Command line
 
@@ -40,21 +40,21 @@ The ribbon icon (a notebook and pen) shows or hides the panel and the map togeth
 
 **From source:** clone the repo into `<your vault>/.obsidian/plugins/blue-pencil-marginalia/` (or symlink it there) and run `sh build.sh`.
 
-Desktop only for now. English only.
+Desktop only for now. English only. Upgrading from 0.9: the old tabbed panel, per-check colors, essay/story switch, Syntax coloring and map are gone, replaced by the three marks and the Proof panel.
 
 ## Honest limits
 
 - Part-of-speech tagging uses [compromise](https://github.com/spencermountain/compromise), which is fast and offline but not perfect. Some words will be mislabeled.
 - The built-in cutoffs (a long sentence is 25+ words, for example) are rules of thumb. The "usual range" feature is there so you can compare against your own writing instead.
-- Auto-detect compares against the profiles you build, so it needs both an essay folder and a story folder.
+- Picking the essay or story range needs both folders built. With only one, or none, a pattern shows at 3 or more hits.
 - Several checks are proxies. "Topic jump" asks whether a sentence shares any word with the one before it, which is a rough stand-in for flow. Treat every mark as a prompt to look, not a defect.
 
 ## Develop
 
-The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `profile.js` (usual ranges), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `src/plugin.js` is the Obsidian panel, map and editor marks only.
+The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `profile.js` (usual ranges), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `src/` is Obsidian only: `plugin.js` (panel, card, settings), `marks.js` (the editor decorations) and `harper.js` (the download and the checker).
 
-`main.js` is generated: `sh build.sh` bundles `src/plugin.js`, `engine/` and `vendor/compromise.js` with esbuild (installed on first run). `node test/run.cjs` runs the engine tests directly, with nothing stubbed.
+`main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `node test/run.cjs` runs the engine tests directly, with nothing stubbed.
 
 ## Credits and license
 
-MIT, see `LICENSE`. Part-of-speech tagging by compromise 14.18.0 (MIT, license in `vendor/`). Cutoffs draw on GOV.UK plain-language guidance and the Plain English Campaign.
+MIT, see `LICENSE`. Part-of-speech tagging by compromise 14.18.0 (MIT, license in `vendor/`). Spelling and grammar by Harper (Apache-2.0). Cutoffs draw on GOV.UK plain-language guidance and the Plain English Campaign.

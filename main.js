@@ -1,4 +1,17 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
 var __commonJS = (cb, mod) => function __require() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
@@ -6,6 +19,27 @@ var __commonJS = (cb, mod) => function __require() {
     throw mod = 0, e;
   }
 };
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
 // vendor/compromise.js
 var require_compromise = __commonJS({
@@ -179,8 +213,8 @@ var require_compromise = __commonJS({
       const a = function(e2) {
         return e2 && "object" == typeof e2 && !Array.isArray(e2);
       }, s = (e2) => "__proto__" === e2 || "constructor" === e2 || "prototype" === e2;
-      function i(e2, t2) {
-        if (a(t2)) for (const n2 in t2) s(n2) || (a(t2[n2]) ? (e2[n2] || Object.assign(e2, { [n2]: {} }), i(e2[n2], t2[n2])) : Object.assign(e2, { [n2]: t2[n2] }));
+      function i2(e2, t2) {
+        if (a(t2)) for (const n2 in t2) s(n2) || (a(t2[n2]) ? (e2[n2] || Object.assign(e2, { [n2]: {} }), i2(e2[n2], t2[n2])) : Object.assign(e2, { [n2]: t2[n2] }));
         return e2;
       }
       const l = function(e2, t2, n2, r2) {
@@ -188,7 +222,7 @@ var require_compromise = __commonJS({
         const { methods: o2, model: a2, compute: u2, hooks: c2 } = t2;
         e2.methods && (function(e3, t3) {
           for (const n3 in t3) s(n3) || (e3[n3] || (e3[n3] = {}), Object.assign(e3[n3], t3[n3]));
-        })(o2, e2.methods), e2.model && i(a2, e2.model), e2.irregulars && (function(e3, t3) {
+        })(o2, e2.methods), e2.model && i2(a2, e2.model), e2.irregulars && (function(e3, t3) {
           const n3 = e3.two.models || {};
           Object.keys(t3).forEach((e4) => {
             t3[e4].pastTense && (n3.toPast && (n3.toPast.ex[e4] = t3[e4].pastTense), n3.fromPast && (n3.fromPast.ex[t3[e4].pastTense] = e4)), t3[e4].presentTense && (n3.toPresent && (n3.toPresent.ex[e4] = t3[e4].presentTense), n3.fromPresent && (n3.fromPresent.ex[t3[e4].presentTense] = e4)), t3[e4].gerund && (n3.toGerund && (n3.toGerund.ex[e4] = t3[e4].gerund), n3.fromGerund && (n3.fromGerund.ex[t3[e4].gerund] = e4)), t3[e4].comparative && (n3.toComparative && (n3.toComparative.ex[e4] = t3[e4].comparative), n3.fromComparative && (n3.fromComparative.ex[t3[e4].comparative] = e4)), t3[e4].superlative && (n3.toSuperlative && (n3.toSuperlative.ex[e4] = t3[e4].superlative), n3.fromSuperlative && (n3.fromSuperlative.ex[t3[e4].superlative] = e4));
@@ -280,8 +314,8 @@ var require_compromise = __commonJS({
         const { document: r2, world: o2 } = t2;
         t2.uncache();
         const a2 = t2.fullPointer, s2 = t2.fullPointer;
-        t2.forEach((i3, l2) => {
-          const u2 = i3.fullPointer[0], [c2] = u2, h2 = r2[c2];
+        t2.forEach((i4, l2) => {
+          const u2 = i4.fullPointer[0], [c2] = u2, h2 = r2[c2];
           let d2 = (function(e3, t3) {
             const { methods: n3 } = t3;
             return "string" == typeof e3 ? n3.one.tokenize.fromString(e3, t3)[0] : "object" == typeof e3 && e3.isView ? e3.clone().docs[0] || [] : Array.isArray(e3) ? Array.isArray(e3[0]) ? e3[0] : e3 : [];
@@ -302,15 +336,15 @@ var require_compromise = __commonJS({
             a3 < s3 ? (y(e3, a3, n3), w(n3)) : s3 === a3 && (w(e3), y(e3, a3, n3), r3[o3 + 1] && (n3.at(-1).post += " ")), v(e3, t3[2], n3), t3[4] = n3.at(-1).id;
           })(h2, u2, d2, r2)), r2[c2]?.[u2[1]] && (u2[3] = r2[c2][u2[1]].id), s2[l2] = u2, u2[2] += d2.length, a2[l2] = u2);
         });
-        const i2 = t2.toView(a2);
-        return t2.ptrs = s2, i2.compute(["id", "index", "freeze", "lexicon"]), i2.world.compute.preTagger && i2.compute("preTagger"), i2.compute("unfreeze"), i2;
+        const i3 = t2.toView(a2);
+        return t2.ptrs = s2, i3.compute(["id", "index", "freeze", "lexicon"]), i3.world.compute.preTagger && i3.compute("preTagger"), i3.compute("unfreeze"), i3;
       }, C = { insertAfter: function(e2) {
         return $(e2, this, false);
       }, insertBefore: function(e2) {
         return $(e2, this, true);
       } };
       C.append = C.insertAfter, C.prepend = C.insertBefore, C.insert = C.insertAfter;
-      const x = /\$[0-9a-z]+/g, G = {}, H = (e2) => e2.replace(/^\p{Ll}/u, (e3) => e3.toUpperCase()), O = (e2) => e2.replace(/^\p{Lu}/u, (e3) => e3.toLowerCase());
+      const x2 = /\$[0-9a-z]+/g, G = {}, H = (e2) => e2.replace(/^\p{Ll}/u, (e3) => e3.toUpperCase()), O = (e2) => e2.replace(/^\p{Lu}/u, (e3) => e3.toLowerCase());
       G.replaceWith = function(e2, t2 = {}) {
         let n2 = this.fullPointer;
         true === t2 && (t2 = { tags: true, case: true, possessives: true });
@@ -323,12 +357,12 @@ var require_compromise = __commonJS({
         })(r2, e2, t2);
         const o2 = r2.docs[0];
         if (!o2) return r2;
-        const a2 = t2.possessives && o2.at(-1).tags.has("Possessive"), s2 = t2.case && (i2 = o2[0].text, /^\p{Lu}[\p{Ll}'’]/u.test(i2) || /^\p{Lu}$/u.test(i2));
-        var i2;
+        const a2 = t2.possessives && o2.at(-1).tags.has("Possessive"), s2 = t2.case && (i3 = o2[0].text, /^\p{Lu}[\p{Ll}'’]/u.test(i3) || /^\p{Lu}$/u.test(i3));
+        var i3;
         e2 = (function(e3, t3) {
           if ("string" != typeof e3) return e3;
           const n3 = t3.groups();
-          return e3 = e3.replace(x, (e4) => {
+          return e3 = e3.replace(x2, (e4) => {
             const t4 = e4.replace(/\$/, "");
             return Object.hasOwn(n3, t4) ? n3[t4].text() : e4;
           }), e3;
@@ -379,7 +413,7 @@ var require_compromise = __commonJS({
         const o2 = !n2.ptrs;
         r2.has("@hasContraction") && r2.contractions && r2.grow("@hasContraction").contractions().expand();
         let a2 = n2.fullPointer;
-        const s2 = r2.fullPointer.reverse(), i2 = (function(e3, t3) {
+        const s2 = r2.fullPointer.reverse(), i3 = (function(e3, t3) {
           t3.forEach((t4) => {
             const [n3, r3, o3] = t4, a3 = o3 - r3;
             e3[n3] && (o3 === e3[n3].length && o3 > 1 && (function(e4, t5) {
@@ -403,7 +437,7 @@ var require_compromise = __commonJS({
           }), e3.forEach((t4, n3) => {
             if (0 === t4[1] && 0 == t4[2]) for (let t5 = n3 + 1; t5 < e3.length; t5 += 1) e3[t5][0] -= 1, e3[t5][0] < 0 && (e3[t5][0] = 0);
           }), e3 = (e3 = e3.filter((e4) => e4[2] - e4[1] > 0)).map((e4) => (e4[3] = null, e4[4] = null, e4));
-        })(a2, t2(s2)), n2.ptrs = a2, n2.document = i2, n2.compute("index"), o2 && (n2.ptrs = void 0), e2 ? n2.toView(a2) : (this.ptrs = [], n2.none());
+        })(a2, t2(s2)), n2.ptrs = a2, n2.document = i3, n2.compute("index"), o2 && (n2.ptrs = void 0), e2 ? n2.toView(a2) : (this.ptrs = [], n2.none());
       } };
       I.delete = I.remove;
       const F = { pre: function(e2, t2) {
@@ -455,8 +489,8 @@ var require_compromise = __commonJS({
       }, wordCount: (e2, t2) => e2.words < t2.words ? 1 : e2.words > t2.words ? -1 : 0, sequential: (e2, t2) => e2[0] < t2[0] ? 1 : e2[0] > t2[0] ? -1 : e2[1] > t2[1] ? 1 : -1, byFreq: function(e2) {
         const t2 = /* @__PURE__ */ Object.create(null);
         return e2.forEach((e3) => {
-          var _a2;
-          t2[_a2 = e3.normal] ?? (t2[_a2] = 0), t2[e3.normal] += 1;
+          var _a3;
+          t2[_a3 = e3.normal] ?? (t2[_a3] = 0), t2[e3.normal] += 1;
         }), e2.sort((e3, n2) => {
           const r2 = t2[e3.normal], o2 = t2[n2.normal];
           return r2 < o2 ? 1 : r2 > o2 ? -1 : 0;
@@ -603,14 +637,14 @@ var require_compromise = __commonJS({
       var fe = { contractions: (e2) => {
         const { world: t2, document: n2 } = e2, { model: r2, methods: o2 } = t2, a2 = r2.one.contractions || [];
         n2.forEach((r3, s2) => {
-          for (let i2 = r3.length - 1; i2 >= 0; i2 -= 1) {
+          for (let i3 = r3.length - 1; i3 >= 0; i3 -= 1) {
             let l2 = null, u2 = null;
-            if (true === ie.test(r3[i2].normal)) {
-              const e3 = r3[i2].normal.split(ie);
+            if (true === ie.test(r3[i3].normal)) {
+              const e3 = r3[i3].normal.split(ie);
               l2 = e3[0], u2 = e3[1];
             }
-            let c2 = de(a2, r3[i2], l2, u2);
-            !c2 && Object.hasOwn(ce, u2) && (c2 = ce[u2](r3, i2, t2)), !c2 && Object.hasOwn(he, l2) && (c2 = he[l2](r3, i2)), "there" === l2 && "s" === u2 && (c2 = pe(r3, i2)), c2 ? (c2 = me(c2, e2), J(n2, [s2, i2], c2), ue(n2[s2], e2, i2, c2.length)) : le.test(r3[i2].normal) ? (c2 = oe(r3, i2), c2 && (c2 = me(c2, e2), J(n2, [s2, i2], c2), o2.one.setTag(c2, "NumberRange", t2), c2[2] && c2[2].tags.has("Time") && o2.one.setTag([c2[0]], "Time", t2, null, "time-range"), ue(n2[s2], e2, i2, c2.length))) : (c2 = se(r3, i2, t2), c2 && (c2 = me(c2, e2), J(n2, [s2, i2], c2), o2.one.setTag([c2[1]], "Unit", t2, null, "contraction-unit")));
+            let c2 = de(a2, r3[i3], l2, u2);
+            !c2 && Object.hasOwn(ce, u2) && (c2 = ce[u2](r3, i3, t2)), !c2 && Object.hasOwn(he, l2) && (c2 = he[l2](r3, i3)), "there" === l2 && "s" === u2 && (c2 = pe(r3, i3)), c2 ? (c2 = me(c2, e2), J(n2, [s2, i3], c2), ue(n2[s2], e2, i3, c2.length)) : le.test(r3[i3].normal) ? (c2 = oe(r3, i3), c2 && (c2 = me(c2, e2), J(n2, [s2, i3], c2), o2.one.setTag(c2, "NumberRange", t2), c2[2] && c2[2].tags.has("Time") && o2.one.setTag([c2[0]], "Time", t2, null, "time-range"), ue(n2[s2], e2, i3, c2.length))) : (c2 = se(r3, i3, t2), c2 && (c2 = me(c2, e2), J(n2, [s2, i3], c2), o2.one.setTag([c2[1]], "Unit", t2, null, "contraction-unit")));
           }
         });
       } };
@@ -618,12 +652,12 @@ var require_compromise = __commonJS({
         const t2 = e2.world, { model: n2, methods: r2 } = e2.world, o2 = r2.one.setTag, { frozenLex: a2 } = n2.one, s2 = n2.one._multiCache || {};
         e2.docs.forEach((e3) => {
           for (let n3 = 0; n3 < e3.length; n3 += 1) {
-            const r3 = e3[n3], i2 = r3.machine || r3.normal;
-            if (void 0 !== s2[i2] && e3[n3 + 1]) for (let r4 = n3 + s2[i2] - 1; r4 > n3; r4 -= 1) {
-              const s3 = e3.slice(n3, r4 + 1), i3 = s3.map((e4) => e4.machine || e4.normal).join(" ");
-              true !== Object.hasOwn(a2, i3) || (o2(s3, a2[i3], t2, false, "1-frozen-multi-lexicon"), s3.forEach((e4) => e4.frozen = true));
+            const r3 = e3[n3], i3 = r3.machine || r3.normal;
+            if (void 0 !== s2[i3] && e3[n3 + 1]) for (let r4 = n3 + s2[i3] - 1; r4 > n3; r4 -= 1) {
+              const s3 = e3.slice(n3, r4 + 1), i4 = s3.map((e4) => e4.machine || e4.normal).join(" ");
+              true !== Object.hasOwn(a2, i4) || (o2(s3, a2[i4], t2, false, "1-frozen-multi-lexicon"), s3.forEach((e4) => e4.frozen = true));
             }
-            void 0 !== a2[i2] && Object.hasOwn(a2, i2) && (o2([r3], a2[i2], t2, false, "1-freeze-lexicon"), r3.frozen = true);
+            void 0 !== a2[i3] && Object.hasOwn(a2, i3) && (o2([r3], a2[i3], t2, false, "1-freeze-lexicon"), r3.frozen = true);
           }
         });
       }, ve = (e2) => "\x1B[34m" + e2 + "\x1B[0m", we = (e2) => "\x1B[3m\x1B[2m" + e2 + "\x1B[0m", ye = function(e2) {
@@ -658,14 +692,14 @@ var require_compromise = __commonJS({
         };
       }, hooks: ["freeze"] };
       const ke = function(e2, t2, n2) {
-        const { model: r2, methods: o2 } = n2, a2 = o2.one.setTag, s2 = r2.one._multiCache || {}, { lexicon: i2 } = r2.one || {}, l2 = e2[t2], u2 = l2.machine || l2.normal;
+        const { model: r2, methods: o2 } = n2, a2 = o2.one.setTag, s2 = r2.one._multiCache || {}, { lexicon: i3 } = r2.one || {}, l2 = e2[t2], u2 = l2.machine || l2.normal;
         if (void 0 !== s2[u2] && e2[t2 + 1]) {
           for (let r3 = t2 + s2[u2] - 1; r3 > t2; r3 -= 1) {
             const o3 = e2.slice(t2, r3 + 1);
             if (o3.length <= 1) return false;
             const s3 = o3.map((e3) => e3.machine || e3.normal).join(" ");
-            if (true === Object.hasOwn(i2, s3)) {
-              const e3 = i2[s3];
+            if (true === Object.hasOwn(i3, s3)) {
+              const e3 = i3[s3];
               if (e3 && e3.includes("PhrasalVerb") && "-" === o3[o3.length - 1].post) continue;
               return a2(o3, e3, n2, false, "1-multi-lexicon"), !e3 || 2 !== e3.length || "PhrasalVerb" !== e3[0] && "PhrasalVerb" !== e3[1] || a2([o3[1]], "Particle", n2, false, "1-phrasal-particle"), true;
             }
@@ -674,15 +708,15 @@ var require_compromise = __commonJS({
         }
         return null;
       }, Ne = /^(under|over|mis|re|un|dis|semi|pre|post)-?/, Ae = /* @__PURE__ */ new Set(["Verb", "Infinitive", "PastTense", "Gerund", "PresentTense", "Adjective", "Participle"]), $e = function(e2, t2, n2) {
-        const { model: r2, methods: o2 } = n2, a2 = o2.one.setTag, { lexicon: s2 } = r2.one, i2 = e2[t2], l2 = i2.machine || i2.normal;
-        if (void 0 !== s2[l2] && Object.hasOwn(s2, l2)) return a2([i2], s2[l2], n2, false, "1-lexicon"), true;
-        if (i2.alias) {
-          const e3 = i2.alias.find((e4) => Object.hasOwn(s2, e4));
-          if (e3) return a2([i2], s2[e3], n2, false, "1-lexicon-alias"), true;
+        const { model: r2, methods: o2 } = n2, a2 = o2.one.setTag, { lexicon: s2 } = r2.one, i3 = e2[t2], l2 = i3.machine || i3.normal;
+        if (void 0 !== s2[l2] && Object.hasOwn(s2, l2)) return a2([i3], s2[l2], n2, false, "1-lexicon"), true;
+        if (i3.alias) {
+          const e3 = i3.alias.find((e4) => Object.hasOwn(s2, e4));
+          if (e3) return a2([i3], s2[e3], n2, false, "1-lexicon-alias"), true;
         }
         if (true === Ne.test(l2)) {
           const e3 = l2.replace(Ne, "");
-          if (Object.hasOwn(s2, e3) && e3.length > 3 && Ae.has(s2[e3])) return a2([i2], s2[e3], n2, false, "1-lexicon-prefix"), true;
+          if (Object.hasOwn(s2, e3) && e3.length > 3 && Ae.has(s2[e3])) return a2([i3], s2[e3], n2, false, "1-lexicon-prefix"), true;
         }
         return null;
       };
@@ -734,8 +768,8 @@ var require_compromise = __commonJS({
         for (const e3 in n2[0]) s2 = n2[0][e3], o2[s2] = 0, a2.push(s2);
         for (; a2.length > 0; ) {
           const e3 = a2.shift(), t3 = Object.keys(n2[e3]);
-          for (let i2 = 0; i2 < t3.length; i2 += 1) {
-            const l2 = t3[i2], u2 = n2[e3][l2];
+          for (let i3 = 0; i3 < t3.length; i3 += 1) {
+            const l2 = t3[i3], u2 = n2[e3][l2];
             for (a2.push(u2), s2 = o2[e3]; s2 > 0 && !Object.hasOwn(n2[s2], l2); ) s2 = o2[s2];
             if (Object.hasOwn(n2, s2)) {
               const e4 = n2[s2][l2];
@@ -753,8 +787,8 @@ var require_compromise = __commonJS({
           if (Object.hasOwn(t2.goNext[r2], s2) && (r2 = t2.goNext[r2][s2], t2.endAs[r2])) {
             const n3 = t2.endAs[r2];
             for (let t3 = 0; t3 < n3.length; t3++) {
-              const r3 = n3[t3], s3 = e2[a2 - r3 + 1], [i2, l2] = s3.index;
-              o2.push([i2, l2, l2 + r3, s3.id]);
+              const r3 = n3[t3], s3 = e2[a2 - r3 + 1], [i3, l2] = s3.index;
+              o2.push([i3, l2, l2 + r3, s3.id]);
             }
           }
         }
@@ -785,7 +819,7 @@ var require_compromise = __commonJS({
             const a2 = Object.keys(t3.goNext[0]);
             for (let s2 = 0; s2 < o2.length; s2++) {
               if (e4._cache && e4._cache[s2] && true === Ee(a2, e4._cache[s2])) continue;
-              const i2 = o2[s2], l2 = Oe(i2, t3, n3);
+              const i3 = o2[s2], l2 = Oe(i3, t3, n3);
               l2.length > 0 && (r3 = r3.concat(l2));
             }
             return e4.update(r3);
@@ -812,14 +846,14 @@ var require_compromise = __commonJS({
         const r2 = this.methods.one;
         if (_e(e2)) return this.intersection(e2).eq(0);
         if (Se(e2)) return this.sweep(e2, { tagger: false, matchOne: true }).view;
-        const o2 = { regs: e2 = ze(e2, n2, this.world), group: t2, justOne: true }, a2 = r2.match(this.docs, o2, this._cache), { ptrs: s2, byGroup: i2 } = Te(a2, this.fullPointer), l2 = this.toView(s2);
-        return l2._groups = i2, l2;
+        const o2 = { regs: e2 = ze(e2, n2, this.world), group: t2, justOne: true }, a2 = r2.match(this.docs, o2, this._cache), { ptrs: s2, byGroup: i3 } = Te(a2, this.fullPointer), l2 = this.toView(s2);
+        return l2._groups = i3, l2;
       }, match: function(e2, t2, n2) {
         const r2 = this.methods.one;
         if (_e(e2)) return this.intersection(e2);
         if (Se(e2)) return this.sweep(e2, { tagger: false }).view.settle();
-        const o2 = { regs: e2 = ze(e2, n2, this.world), group: t2 }, a2 = r2.match(this.docs, o2, this._cache), { ptrs: s2, byGroup: i2 } = Te(a2, this.fullPointer), l2 = this.toView(s2);
-        return l2._groups = i2, l2;
+        const o2 = { regs: e2 = ze(e2, n2, this.world), group: t2 }, a2 = r2.match(this.docs, o2, this._cache), { ptrs: s2, byGroup: i3 } = Te(a2, this.fullPointer), l2 = this.toView(s2);
+        return l2._groups = i3, l2;
       }, has: function(e2, t2, n2) {
         const r2 = this.methods.one;
         if (_e(e2)) return this.intersection(e2).fullPointer.length > 0;
@@ -840,8 +874,8 @@ var require_compromise = __commonJS({
           const n3 = this.update([e3]);
           return r2.match(n3.docs, o2, s2[t3]).ptrs.length > 0;
         });
-        const i2 = this.update(a2);
-        return this._cache && (i2._cache = a2.map((e3) => s2[e3[0]])), i2;
+        const i3 = this.update(a2);
+        return this._cache && (i3._cache = a2.map((e3) => s2[e3[0]])), i3;
       }, ifNo: function(e2, t2, n2) {
         const { methods: r2 } = this, o2 = r2.one;
         if (_e(e2)) return this.filter((t3) => !t3.intersection(e2).found);
@@ -869,8 +903,8 @@ var require_compromise = __commonJS({
           const t3 = a2[e3].sort((e4, t4) => e4[1] > t4[1] ? -1 : 1)[0], [n3, , r3] = t3;
           r3 < s2[n3].length && o2.push([n3, r3, s2[n3].length]);
         });
-        const i2 = this.toView(o2);
-        return e2 ? i2.match(e2, t2, n2) : i2;
+        const i3 = this.toView(o2);
+        return e2 ? i3.match(e2, t2, n2) : i3;
       }, growLeft: function(e2, t2, n2) {
         "string" == typeof e2 && (e2 = this.world.methods.one.parseMatch(e2, n2, this.world)), e2[e2.length - 1].end = true;
         const r2 = this.fullPointer;
@@ -927,9 +961,9 @@ var require_compromise = __commonJS({
         t2 || (t2 = ".$"), n2 || (n2 = "^.");
         const a2 = o2(t2, {}, r2), s2 = o2(n2, {}, r2);
         a2[a2.length - 1].end = true, s2[0].start = true;
-        const i2 = e2.fullPointer, l2 = [i2[0]];
-        for (let t3 = 1; t3 < i2.length; t3 += 1) {
-          const n3 = l2[l2.length - 1], r3 = i2[t3], o3 = e2.update([n3]), u2 = e2.update([r3]);
+        const i3 = e2.fullPointer, l2 = [i3[0]];
+        for (let t3 = 1; t3 < i3.length; t3 += 1) {
+          const n3 = l2[l2.length - 1], r3 = i3[t3], o3 = e2.update([n3]), u2 = e2.update([r3]);
           Ue(n3, r3) && o3.has(a2) && u2.has(s2) ? l2[l2.length - 1] = [n3[0], n3[1], r3[2], n3[3], r3[4]] : l2.push(r3);
         }
         return e2.update(l2);
@@ -939,7 +973,7 @@ var require_compromise = __commonJS({
         return Re(this);
       } }, Ze = { ...Me, ...Ke, ...Je, ...Qe };
       Ze.lookBehind = Ze.before, Ze.lookBefore = Ze.before, Ze.lookAhead = Ze.after, Ze.lookAfter = Ze.after, Ze.notIf = Ze.ifNo;
-      const Ye = new Set("!~[^"), Xe = new Set("?]+*$~"), et = /\s/, tt = /(?:^|\s)([![^]*(?:<[^<]*>)?\/.*?[^\\/]\/[?\]+*$~]*)(?:\s|$)/, nt = / /g, rt = (e2) => /^[![^]*(<[^<]*>)?\//.test(e2) && /\/[?\]+*$~]*$/.test(e2), ot = function(e2) {
+      const Ye = new Set("!~[^"), Xe = new Set("?]+*$~"), et2 = /\s/, tt = /(?:^|\s)([![^]*(?:<[^<]*>)?\/.*?[^\\/]\/[?\]+*$~]*)(?:\s|$)/, nt = / /g, rt = (e2) => /^[![^]*(<[^<]*>)?\//.test(e2) && /\/[?\]+*$~]*$/.test(e2), ot = function(e2) {
         return (e2 = e2.map((e3) => e3.trim())).filter((e3) => e3);
       }, at = /\{([0-9]+)?(, *[0-9]*)?\}/, st = /&&/, it = /^<\s*([^\s>]+)\s*>/, lt = (e2) => e2.charAt(0).toUpperCase() + e2.substring(1), ut = (e2) => e2.charAt(e2.length - 1), ct = (e2) => e2.charAt(0), ht = (e2) => e2.substring(1), dt = (e2) => e2.substring(0, e2.length - 1), mt = function(e2) {
         return e2 = ht(e2), dt(e2);
@@ -1018,11 +1052,11 @@ var require_compromise = __commonJS({
                   const a2 = [];
                   for (let e6 = 0; e6 < o4; e6++) a2[e6] = [e6], a2[e6].length = o4;
                   for (let e6 = 0; e6 < o4; e6++) a2[0][e6] = e6;
-                  let s2, i2, l2, u2, c2, h2;
-                  for (let o5 = 1; o5 <= n5; ++o5) for (i2 = e5[o5 - 1], s2 = 1; s2 <= r5; ++s2) {
+                  let s2, i3, l2, u2, c2, h2;
+                  for (let o5 = 1; o5 <= n5; ++o5) for (i3 = e5[o5 - 1], s2 = 1; s2 <= r5; ++s2) {
                     if (o5 === s2 && a2[o5][s2] > 4) return n5;
-                    l2 = t5[s2 - 1], u2 = i2 === l2 ? 0 : 1, c2 = a2[o5 - 1][s2] + 1, (h2 = a2[o5][s2 - 1] + 1) < c2 && (c2 = h2), (h2 = a2[o5 - 1][s2 - 1] + u2) < c2 && (c2 = h2);
-                    const r6 = o5 > 1 && s2 > 1 && i2 === t5[s2 - 2] && e5[o5 - 2] === l2 && (h2 = a2[o5 - 2][s2 - 2] + u2) < c2;
+                    l2 = t5[s2 - 1], u2 = i3 === l2 ? 0 : 1, c2 = a2[o5 - 1][s2] + 1, (h2 = a2[o5][s2 - 1] + 1) < c2 && (c2 = h2), (h2 = a2[o5 - 1][s2 - 1] + u2) < c2 && (c2 = h2);
+                    const r6 = o5 > 1 && s2 > 1 && i3 === t5[s2 - 2] && e5[o5 - 2] === l2 && (h2 = a2[o5 - 2][s2 - 2] + u2) < c2;
                     a2[o5][s2] = r6 ? h2 : c2;
                   }
                   return a2[n5][r5];
@@ -1212,13 +1246,13 @@ var require_compromise = __commonJS({
             } else if (!It(s2)) return null;
           } else if (!Ht(s2)) return null;
         }
-        const i2 = [null, n2, s2.t + a2];
-        if (i2[1] === i2[2]) return null;
+        const i3 = [null, n2, s2.t + a2];
+        if (i3[1] === i3[2]) return null;
         const l2 = {};
         return s2.groups && Object.keys(s2.groups).forEach((e3) => {
           const t3 = s2.groups[e3], n3 = a2 + t3.start;
           l2[e3] = [null, n3, n3 + t3.length];
-        }), { pointer: i2, groups: l2 };
+        }), { pointer: i3, groups: l2 };
       }, zt = (e2) => e2.every((e3) => !(e3.optional || e3.greedy || e3.negative || e3.choices || e3.anything || void 0 === e3.word && void 0 === e3.tag && void 0 === e3.switch && void 0 === e3.fastOr)), Bt = (e2, t2, n2, r2, o2 = 0) => {
         if (o2 + t2.length > e2.length) return null;
         for (let a3 = 0; a3 < t2.length; a3 += 1) {
@@ -1251,22 +1285,22 @@ var require_compromise = __commonJS({
               const t4 = e5.length, n4 = new Uint32Array(t4 + 1), r4 = new Uint32Array(t4), o3 = new Uint32Array(t4);
               n4[t4] = t4;
               let a2 = -1, s2 = 0;
-              for (let i3 = t4 - 1; i3 >= 0; i3--) {
-                if (n4[i3] = Xe.has(e5[i3]) ? n4[i3 + 1] : i3, ")" === e5[i3] && (a2 = i3), "(" === e5[i3] && a2 >= i3 + 3 && "\\" !== e5[a2 - 1]) {
+              for (let i4 = t4 - 1; i4 >= 0; i4--) {
+                if (n4[i4] = Xe.has(e5[i4]) ? n4[i4 + 1] : i4, ")" === e5[i4] && (a2 = i4), "(" === e5[i4] && a2 >= i4 + 3 && "\\" !== e5[a2 - 1]) {
                   const o4 = n4[a2 + 1];
-                  (o4 === t4 || et.test(e5[o4])) && (r4[i3] = o4);
+                  (o4 === t4 || et2.test(e5[o4])) && (r4[i4] = o4);
                 }
-                "<" === e5[i3] ? (o3[i3] = s2, s2 = 0) : ">" === e5[i3] && !s2 && r4[i3 + 1] && (s2 = r4[i3 + 1]);
+                "<" === e5[i4] ? (o3[i4] = s2, s2 = 0) : ">" === e5[i4] && !s2 && r4[i4 + 1] && (s2 = r4[i4 + 1]);
               }
-              const i2 = [];
+              const i3 = [];
               let l2 = 0, u2 = 0;
               for (; u2 < t4; ) {
                 const n5 = u2;
                 for (; u2 < t4 && Ye.has(e5[u2]); ) u2++;
                 const a3 = "<" === e5[u2] ? o3[u2] : r4[u2];
-                a3 ? (i2.push(e5.slice(l2, n5), e5.slice(n5, a3)), u2 = a3 < t4 ? a3 + 1 : a3, l2 = u2) : u2 === n5 && u2++;
+                a3 ? (i3.push(e5.slice(l2, n5), e5.slice(n5, a3)), u2 = a3 < t4 ? a3 + 1 : a3, l2 = u2) : u2 === n5 && u2++;
               }
-              return i2.push(e5.slice(l2)), i2;
+              return i3.push(e5.slice(l2)), i3;
             })(e4));
           }), n3 = ot(n3);
           let r3 = [];
@@ -1325,7 +1359,7 @@ var require_compromise = __commonJS({
       }, match: function(e2, t2, n2) {
         n2 || (n2 = []);
         const { regs: r2, group: o2, justOne: a2, checkFirst: s2 } = t2;
-        let i2 = [];
+        let i3 = [];
         if (!r2 || 0 === r2.length) return { ptrs: [], byGroup: {} };
         const l2 = t2.fixed ?? zt(r2) ? Bt : Tt;
         let u2 = t2.minLength;
@@ -1341,30 +1375,30 @@ var require_compromise = __commonJS({
           if (!n2[t3] || !yt(r2, n2[t3])) {
             if (true === r2[0].start) {
               const e3 = St(o3, r2, t3, l2);
-              e3 && i2.push(e3);
+              e3 && i3.push(e3);
               continue;
             }
             for (let e3 = 0; e3 < o3.length && !(o3.length - e3 < u2); e3 += 1) {
               if (s2 && !Ct(o3[e3], r2[0], e3, o3.length)) continue;
               let n3 = l2(o3, r2, e3, o3.length, e3);
               if (n3) {
-                if (n3 = _t(n3, t3), i2.push(n3), true === a2) break e;
+                if (n3 = _t(n3, t3), i3.push(n3), true === a2) break e;
                 const r3 = n3.pointer[2];
                 Math.abs(r3 - 1) > e3 && (e3 = Math.abs(r3 - 1));
               }
             }
           }
         }
-        return true === r2[r2.length - 1].end && (i2 = i2.filter((t3) => {
+        return true === r2[r2.length - 1].end && (i3 = i3.filter((t3) => {
           const n3 = t3.pointer[0];
           return e2[n3].length === t3.pointer[2];
-        })), t2.notIf && (i2 = (function(e3, t3, n3) {
+        })), t2.notIf && (i3 = (function(e3, t3, n3) {
           return e3 = e3.filter((e4) => {
             const [r3, o3, a3] = e4.pointer, s3 = n3[r3].slice(o3, a3);
             for (let e5 = 0; e5 < s3.length; e5 += 1) if (null !== Tt(s3, t3, e5, s3.length, e5)) return false;
             return true;
           }), e3;
-        })(i2, t2.notIf, e2)), i2 = (function(e3, t3) {
+        })(i3, t2.notIf, e2)), i3 = (function(e3, t3) {
           const n3 = [], r3 = {};
           return 0 === e3.length || ("number" == typeof t3 && (t3 = String(t3)), t3 ? e3.forEach((e4) => {
             e4.groups[t3] && n3.push(e4.groups[t3]);
@@ -1373,10 +1407,10 @@ var require_compromise = __commonJS({
               r3[t4] || (r3[t4] = []), r3[t4].push(e4.groups[t4]);
             });
           })), { ptrs: n3, byGroup: r3 };
-        })(i2, o2), i2.ptrs.forEach((t3) => {
+        })(i3, o2), i3.ptrs.forEach((t3) => {
           const [n3, r3, o3] = t3;
           t3[3] = e2[n3][r3].id, t3[4] = e2[n3][o3 - 1].id;
-        }), i2;
+        }), i3;
       } } };
       var Kt = { api: function(e2) {
         Object.assign(e2.prototype, Ze);
@@ -1430,10 +1464,10 @@ var require_compromise = __commonJS({
       for (; nn < 64; nn++) tn[nn] = 0 | 4294967296 * Math.sin((nn + 1) % Math.PI);
       const rn = function(e2) {
         let t2, n2, r2, o2 = decodeURI(encodeURI(e2)) + "\x80", a2 = o2.length;
-        const s2 = [t2 = 1732584193, n2 = 4023233417, ~t2, ~n2], i2 = [];
-        for (e2 = --a2 / 4 + 2 | 15, i2[--e2] = 8 * a2; ~a2; ) i2[a2 >> 2] |= o2.charCodeAt(a2) << 8 * a2--;
+        const s2 = [t2 = 1732584193, n2 = 4023233417, ~t2, ~n2], i3 = [];
+        for (e2 = --a2 / 4 + 2 | 15, i3[--e2] = 8 * a2; ~a2; ) i3[a2 >> 2] |= o2.charCodeAt(a2) << 8 * a2--;
         for (nn = o2 = 0; nn < e2; nn += 16) {
-          for (a2 = s2; o2 < 64; a2 = [r2 = a2[3], t2 + ((r2 = a2[0] + [t2 & n2 | ~t2 & r2, r2 & t2 | ~r2 & n2, t2 ^ n2 ^ r2, n2 ^ (t2 | ~r2)][a2 = o2 >> 4] + tn[o2] + ~~i2[nn | 15 & [o2, 5 * o2 + 1, 3 * o2 + 5, 7 * o2][a2]]) << (a2 = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21][4 * a2 + o2++ % 4]) | r2 >>> -a2), t2, n2]) t2 = 0 | a2[1], n2 = a2[2];
+          for (a2 = s2; o2 < 64; a2 = [r2 = a2[3], t2 + ((r2 = a2[0] + [t2 & n2 | ~t2 & r2, r2 & t2 | ~r2 & n2, t2 ^ n2 ^ r2, n2 ^ (t2 | ~r2)][a2 = o2 >> 4] + tn[o2] + ~~i3[nn | 15 & [o2, 5 * o2 + 1, 3 * o2 + 5, 7 * o2][a2]]) << (a2 = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21][4 * a2 + o2++ % 4]) | r2 >>> -a2), t2, n2]) t2 = 0 | a2[1], n2 = a2[2];
           for (o2 = 4; o2; ) s2[--o2] += a2[o2];
         }
         for (e2 = ""; o2 < 32; ) e2 += (s2[o2 >> 3] >> 4 * (1 ^ o2++) & 15).toString(16);
@@ -1473,8 +1507,8 @@ var require_compromise = __commonJS({
           for (let a2 = 0; a2 < t3.length; a2 += 1) {
             const s2 = t3[a2];
             if (Object.hasOwn(n2, s2.id)) {
-              const { fn: i2, end: l2 } = n2[s2.id], u2 = e2.update([[o2, a2, l2]]);
-              r2 += t3[a2].pre || "", r2 += i2(u2), a2 = l2 - 1, r2 += t3[a2].post || "";
+              const { fn: i3, end: l2 } = n2[s2.id], u2 = e2.update([[o2, a2, l2]]);
+              r2 += t3[a2].pre || "", r2 += i3(u2), a2 = l2 - 1, r2 += t3[a2].post || "";
             } else r2 += cn(s2);
           }
         }), r2;
@@ -1592,8 +1626,8 @@ var require_compromise = __commonJS({
         if (!e2.found) return;
         const t2 = {};
         e2.fullPointer.forEach((e3) => {
-          var _a2;
-          t2[_a2 = e3[0]] || (t2[_a2] = []), t2[e3[0]].push(e3);
+          var _a3;
+          t2[_a3 = e3[0]] || (t2[_a3] = []), t2[e3[0]].push(e3);
         }), Object.keys(t2).forEach((n2) => {
           let r2 = e2.update([[Number(n2)]]).text();
           e2.update(t2[n2]).json({ offset: true }).forEach((e3, t3) => {
@@ -1623,17 +1657,17 @@ var require_compromise = __commonJS({
         Object.keys(s2).forEach((e3) => {
           s2[e3].alias && (a2[s2[e3].alias] = e3);
         });
-        const i2 = e2.split("\n").filter((e3) => e3.trim() && !/^\s*#/.test(e3)).map((e3) => {
+        const i3 = e2.split("\n").filter((e3) => e3.trim() && !/^\s*#/.test(e3)).map((e3) => {
           const { text: o3, tags: s3 } = $n(e3);
           if (null === s3) return false !== t2 && console.log(`${kn("\u2713")} ${kn(An(o3))}`), o3;
-          const i3 = r2(o3), l2 = (function(e4, t3) {
+          const i4 = r2(o3), l2 = (function(e4, t3) {
             return e4.map((e5) => (e5 = e5.map((e6) => "#" + (t3[e6] || e6))).length > 1 ? `(${e5.join(" && ")})` : e5[0]).join(" ");
-          })(s3, a2), u2 = i3.has(l2);
+          })(s3, a2), u2 = i4.has(l2);
           if (false !== t2) if (true === u2) console.log(`${kn("\u2713")} ${kn(An(o3))} ${jn(s3)}`);
           else {
             const e4 = l2.split(" ");
             let t3 = "";
-            const n3 = i3.terms().find((t4, n4) => !t4.has(e4[n4]));
+            const n3 = i4.terms().find((t4, n4) => !t4.has(e4[n4]));
             if (n3.found) {
               t3 = `'${n3.text("normal")}'`;
               const e5 = n3.out("best-tag");
@@ -1644,7 +1678,7 @@ var require_compromise = __commonJS({
           if (false === u2 && true === n2) throw new Error(`\u274C ${o3} ${jn(s3)}`);
           return u2 ? null : o3;
         }).filter(Boolean).join("\n");
-        return r2(i2);
+        return r2(i3);
       } }, api: function(e2) {
         Object.assign(e2.prototype, gn);
       }, methods: { one: { hash: rn, debug: wn } } };
@@ -1655,8 +1689,8 @@ var require_compromise = __commonJS({
       }, Gn = function(e2) {
         const t2 = {};
         return e2.forEach((e3) => {
-          var _a2;
-          t2[_a2 = e3[0]] || (t2[_a2] = []), t2[e3[0]].push(e3);
+          var _a3;
+          t2[_a3 = e3[0]] || (t2[_a3] = []), t2[e3[0]].push(e3);
         }), t2;
       }, Hn = function(e2, t2) {
         const n2 = Gn(t2), r2 = [];
@@ -1689,8 +1723,8 @@ var require_compromise = __commonJS({
         let n2 = [];
         return e2.forEach((r2, o2) => {
           if (!r2) return;
-          let [a2, s2, i2, l2, u2] = r2, c2 = t2[a2] || [];
-          if (void 0 === s2 && (s2 = 0), void 0 === i2 && (i2 = c2.length), !l2 || c2[s2] && c2[s2].id === l2) c2 = c2.slice(s2, i2);
+          let [a2, s2, i3, l2, u2] = r2, c2 = t2[a2] || [];
+          if (void 0 === s2 && (s2 = 0), void 0 === i3 && (i3 = c2.length), !l2 || c2[s2] && c2[s2].id === l2) c2 = c2.slice(s2, i3);
           else {
             const n3 = (function(e3, t3, n4) {
               for (let r3 = 0; r3 < 20; r3 += 1) {
@@ -1706,13 +1740,13 @@ var require_compromise = __commonJS({
               return null;
             })(l2, t2, a2);
             if (null !== n3) {
-              const r3 = i2 - s2;
+              const r3 = i3 - s2;
               c2 = t2[n3[0]].slice(n3[1], n3[1] + r3);
               const a3 = c2[0] ? c2[0].id : null;
               e2[o2] = [n3[0], n3[1], n3[1] + r3, a3];
             }
           }
-          0 !== c2.length && s2 !== i2 && (u2 && c2[c2.length - 1].id !== u2 && (c2 = (function(e3, t3) {
+          0 !== c2.length && s2 !== i3 && (u2 && c2[c2.length - 1].id !== u2 && (c2 = (function(e3, t3) {
             const [n3, r3, , , o3] = e3, a3 = t3[n3], s3 = a3.findIndex((e4) => e4.id === o3);
             return -1 === s3 ? (e3[2] = t3[n3].length, e3[4] = a3.length > 0 ? a3[a3.length - 1].id : null) : e3[2] = s3, t3[n3].slice(r3, e3[2] + 1);
           })(r2, t2)), n2.push(c2));
@@ -1795,13 +1829,13 @@ var require_compromise = __commonJS({
         return e2.forEach((e3, s2) => {
           if (o2.has(e3)) return;
           o2.add(e3);
-          let i2 = null, l2 = a2;
+          let i3 = null, l2 = a2;
           for (let r3 = 0; r3 < e3.needs.length; r3 += 1) {
             const o3 = e3.needs[r3];
-            (null === i2 || t2[o3].length < t2[i2].length) && (i2 = o3), l2 = Math.min(l2, n2[o3]);
+            (null === i3 || t2[o3].length < t2[i3].length) && (i3 = o3), l2 = Math.min(l2, n2[o3]);
           }
-          void 0 !== e3.hook && (i2 = e3.hook);
-          const u2 = [...new Set(e3.wants)].filter((e4) => n2[e4] < l2).sort((e4, t3) => n2[e4] - n2[t3]), c2 = null === i2 ? [...new Set(e3.wants)] : [i2], h2 = [...new Set(e3.needs)].filter((e4) => e4 !== i2), d2 = { rule: e3, order: s2, rank: l2, earlier: u2, needs: h2, single: 1 === c2.length };
+          void 0 !== e3.hook && (i3 = e3.hook);
+          const u2 = [...new Set(e3.wants)].filter((e4) => n2[e4] < l2).sort((e4, t3) => n2[e4] - n2[t3]), c2 = null === i3 ? [...new Set(e3.wants)] : [i3], h2 = [...new Set(e3.needs)].filter((e4) => e4 !== i3), d2 = { rule: e3, order: s2, rank: l2, earlier: u2, needs: h2, single: 1 === c2.length };
           for (let e4 = 0; e4 < c2.length; e4 += 1) {
             const t3 = c2[e4];
             r2[t3] || (r2[t3] = []), r2[t3].push(d2);
@@ -1878,11 +1912,11 @@ var require_compromise = __commonJS({
           for (let n4 = 0; n4 < e3.length; n4 += 1) {
             const s2 = [t3[n4]];
             for (let t4 = 0; t4 < e3[n4].length; t4 += 1) {
-              const i2 = e3[n4][t4], l2 = r3.one.match(s2, i2);
+              const i3 = e3[n4][t4], l2 = r3.one.match(s2, i3);
               if (l2.ptrs.length > 0 && (l2.ptrs.forEach((e4) => {
                 e4[0] = n4;
-                const t5 = { ...i2, pointer: e4 };
-                void 0 !== i2.unTag && (t5.unTag = i2.unTag), a2.push(t5);
+                const t5 = { ...i3, pointer: e4 };
+                void 0 !== i3.unTag && (t5.unTag = i3.unTag), a2.push(t5);
               }), true === o3.matchOne)) return [a2[0]];
             }
           }
@@ -1893,13 +1927,13 @@ var require_compromise = __commonJS({
           s2 || (s2 = /* @__PURE__ */ Object.create(null), Object.keys(r3).forEach((e4, t4) => {
             s2[e4] = t4;
           }));
-          const i2 = e3.map((e4, t4) => {
+          const i3 = e3.map((e4, t4) => {
             if (o3) return (function(e5, t5, n4, r4) {
               const o4 = [], a4 = /* @__PURE__ */ new Set();
               return e5.forEach((s3) => {
-                const i4 = t5[s3];
-                if (Array.isArray(i4)) for (let t6 = 0; t6 < i4.length; t6 += 1) {
-                  const s4 = i4[t6];
+                const i5 = t5[s3];
+                if (Array.isArray(i5)) for (let t6 = 0; t6 < i5.length; t6 += 1) {
+                  const s4 = i5[t6];
                   if (true !== s4.single) {
                     if (a4.has(s4)) continue;
                     a4.add(s4);
@@ -1921,24 +1955,24 @@ var require_compromise = __commonJS({
             e4.forEach((e5) => {
               "number" == typeof s2[e5] && a3.push(e5);
             }), a3.sort((e5, t5) => s2[e5] - s2[t5]);
-            const i3 = [], l2 = /* @__PURE__ */ new Set();
+            const i4 = [], l2 = /* @__PURE__ */ new Set();
             for (let o4 = 0; o4 < a3.length; o4 += 1) {
               const s3 = r3[a3[o4]];
               for (let r4 = 0; r4 < s3.length; r4 += 1) {
                 const o5 = s3[r4];
-                l2.has(o5) || (l2.add(o5), Kn(o5, e4, n3[t4]) && i3.push(o5));
+                l2.has(o5) || (l2.add(o5), Kn(o5, e4, n3[t4]) && i4.push(o5));
               }
             }
-            return i3;
+            return i4;
           });
-          return i2.forEach((e4, t4) => {
+          return i3.forEach((e4, t4) => {
             const r4 = n3[t4].length;
             for (let t5 = 0; t5 < a2.length; t5 += 1) r4 >= a2[t5].minWords && e4.push(a2[t5]);
-          }), i2;
+          }), i3;
         })(n2.one.cacheDoc(e2), t2, e2), e2, 0, n2, r2);
         return o2;
       }, bulkTagger: function(e2, t2, n2) {
-        const { model: r2, methods: o2 } = n2, { getDoc: a2, setTag: s2, unTag: i2 } = o2.one, l2 = o2.two.looksPlural;
+        const { model: r2, methods: o2 } = n2, { getDoc: a2, setTag: s2, unTag: i3 } = o2.one, l2 = o2.two.looksPlural;
         return 0 === e2.length ? e2 : (c.tags && console.log(`
 
   \x1B[32m\u2192 ${e2.length} post-tagger:\x1B[0m`), e2.map((e3) => {
@@ -1967,7 +2001,7 @@ var require_compromise = __commonJS({
             }
             true === e3.freeze && u2.forEach((e4) => e4.frozen = true);
           }
-          void 0 !== e3.unTag && i2(u2, e3.unTag, n2, e3.safe, o3), e3.chunk && u2.forEach((t3) => t3.chunk = e3.chunk);
+          void 0 !== e3.unTag && i3(u2, e3.unTag, n2, e3.safe, o3), e3.chunk && u2.forEach((t3) => t3.chunk = e3.chunk);
         }));
       } }, Un = { lib: { buildNet: function(e2) {
         const t2 = this.methods().one.buildNet(e2, this.world());
@@ -2437,30 +2471,30 @@ var require_compromise = __commonJS({
             const a2 = [], s2 = (t4, n4) => {
               a2.push(o2.slice(e4, t4), o2.slice(t4, n4)), e4 = n4;
             };
-            let i2 = 0;
-            for (; i2 < o2.length; ) {
-              if (!r3.has(o2[i2])) {
-                i2++;
+            let i3 = 0;
+            for (; i3 < o2.length; ) {
+              if (!r3.has(o2[i3])) {
+                i3++;
                 continue;
               }
-              const e5 = i2;
-              for (; i2 < o2.length && r3.has(o2[i2]); ) i2++;
-              if (i2 < o2.length && $r.test(o2[i2])) {
-                s2(e5, i2 + 1), i2++;
+              const e5 = i3;
+              for (; i3 < o2.length && r3.has(o2[i3]); ) i3++;
+              if (i3 < o2.length && $r.test(o2[i3])) {
+                s2(e5, i3 + 1), i3++;
                 continue;
               }
               if (!n3) continue;
               let t4 = e5;
-              for (; t4 < i2; ) {
+              for (; t4 < i3; ) {
                 if (!kr.has(o2[t4])) {
                   t4++;
                   continue;
                 }
                 const e6 = t4;
-                for (; t4 < i2 && kr.has(o2[t4]); ) t4++;
+                for (; t4 < i3 && kr.has(o2[t4]); ) t4++;
                 let n4 = t4;
                 for (; n4 < o2.length && Ar.has(o2[n4]); ) n4++;
-                (n4 === t4 || n4 === o2.length || $r.test(o2[n4]) || Nr.has(o2[n4])) && (s2(e6, n4), n4 > i2 && (i2 = n4));
+                (n4 === t4 || n4 === o2.length || $r.test(o2[n4]) || Nr.has(o2[n4])) && (s2(e6, n4), n4 > i3 && (i3 = n4));
               }
             }
             a2.push(o2.slice(e4));
@@ -2564,7 +2598,7 @@ var require_compromise = __commonJS({
       }, splitWhitespace: (e2, t2) => {
         const { str: n2, pre: r2, post: o2 } = (function(e3, t3) {
           const { prePunctuation: n3, postPunctuation: r3, emoticons: o3 } = t3.one, a2 = e3;
-          let s2 = "", i2 = "";
+          let s2 = "", i3 = "";
           const l2 = Array.from(e3);
           let u2 = 0, c2 = l2.length;
           if (Object.hasOwn(o3, e3.trim())) return { str: e3.trim(), pre: s2, post: " " };
@@ -2585,12 +2619,12 @@ var require_compromise = __commonJS({
             if (("+" === t4 || ")" === t4) && eo.test(e3.trim())) break;
             c2--;
           }
-          if (s2 = l2.slice(0, u2).join(""), i2 = l2.slice(c2).join(""), "" === (e3 = l2.slice(u2, c2).join(""))) {
+          if (s2 = l2.slice(0, u2).join(""), i3 = l2.slice(c2).join(""), "" === (e3 = l2.slice(u2, c2).join(""))) {
             let t4 = a2.length;
             for (; t4 > 0 && " " === a2[t4 - 1]; ) t4--;
-            i2 = a2.slice(t4), e3 = a2.slice(0, t4), s2 = "";
+            i3 = a2.slice(t4), e3 = a2.slice(0, t4), s2 = "";
           }
-          return { str: e3, pre: s2, post: i2 };
+          return { str: e3, pre: s2, post: i3 };
         })(e2, t2);
         return { text: n2, pre: r2, post: o2, tags: /* @__PURE__ */ new Set() };
       }, fromString: function(e2, t2) {
@@ -2681,8 +2715,8 @@ var require_compromise = __commonJS({
           return e3.forEach((e4) => {
             let s2 = (e4 = e4.toLowerCase().trim()).length;
             t3.max && s2 > t3.max && (s2 = t3.max);
-            for (let i2 = t3.min; i2 < s2; i2 += 1) {
-              const s3 = e4.substring(0, i2);
+            for (let i3 = t3.min; i3 < s2; i3 += 1) {
+              const s3 = e4.substring(0, i3);
               t3.safe && Object.hasOwn(n3.model.one.lexicon, s3) || (true !== Object.hasOwn(a2, s3) && true !== Object.hasOwn(r3, s3) ? r3[s3] = e4 : o3.push(s3));
             }
           }), r3 = { ...a2, ...r3 }, o3.forEach((e4) => {
@@ -2744,8 +2778,8 @@ var require_compromise = __commonJS({
               for (let t5 = 0; t5 < o2.length; t5 = s2.lastIndex) {
                 const r4 = s2.exec(o2);
                 if (!r4 || r4.index !== t5 || "," === r4[2] && s2.lastIndex === o2.length) throw new SyntaxError("Invalid efrt packed data: node syntax");
-                const i2 = r4[2], l2 = e4.versioned ? To(r4[1]) : r4[1], u2 = e4.dictionary ? Array.from(l2, (t6) => e4.dictionary[t6] || t6).join("") : l2;
-                a2.push({ text: u2, target: "" === i2 || "," === i2 ? -1 : zo(e4, i2, n4) });
+                const i3 = r4[2], l2 = e4.versioned ? To(r4[1]) : r4[1], u2 = e4.dictionary ? Array.from(l2, (t6) => e4.dictionary[t6] || t6).join("") : l2;
+                a2.push({ text: u2, target: "" === i3 || "," === i3 ? -1 : zo(e4, i3, n4) });
               }
               return { terminal: r3, edges: a2 };
             });
@@ -2776,7 +2810,7 @@ var require_compromise = __commonJS({
           return null;
         })(e2);
         return null !== o2 ? o2 : Va.test(e2) ? e2 + "es" : e2 + "s";
-      }, Ta = /\|/, za = { "20th century fox": la, "7 eleven": la, "motel 6": la, "23andme": la, "4chan": la, "yahoo!": la, u2: la, g8: la, vh1: la, "76ers": da, "49ers": da, q1: va, q2: va, q3: va, q4: va, km2: pa, m2: pa, dm2: pa, cm2: pa, mm2: pa, mile2: pa, in2: pa, yd2: pa, ft2: pa, m3: pa, dm3: pa, cm3: pa, in3: pa, ft3: pa, yd3: pa, "at&t": la, "black & decker": la, "h & m": la, "johnson & johnson": la, "procter & gamble": la, "ben & jerry's": la, "&": na, was: [ta, Zo], is: [ta, Xo], are: [ta, Xo], am: [ta, Xo], were: [ta, Zo], her: Ea, his: Ea, hers: Ea, their: Ea, theirs: Ea, your: Ea, vs: [na, $a], closer: Wo, closest: "Superlative", may: "Modal", babysat: Zo, blew: Zo, drank: Zo, drove: Zo, forgave: Zo, skiied: Zo, stung: Zo, swam: Zo, swung: Zo, guaranteed: Zo, nears: Xo, nearing: Yo, neared: Zo }, Ba = {}, _a = { two: { irregularPlurals: Io, uncountable: {} } };
+      }, Ta = /\|/, za = { "20th century fox": la, "7 eleven": la, "motel 6": la, "23andme": la, "4chan": la, "yahoo!": la, u2: la, g8: la, vh1: la, "76ers": da, "49ers": da, q1: va, q2: va, q3: va, q4: va, km2: pa, m2: pa, dm2: pa, cm2: pa, mm2: pa, mile2: pa, in2: pa, yd2: pa, ft2: pa, m3: pa, dm3: pa, cm3: pa, in3: pa, ft3: pa, yd3: pa, "at&t": la, "black & decker": la, "h & m": la, "johnson & johnson": la, "procter & gamble": la, "ben & jerry's": la, "&": na, was: [ta, Zo], is: [ta, Xo], are: [ta, Xo], am: [ta, Xo], were: [ta, Zo], her: Ea, his: Ea, hers: Ea, their: Ea, theirs: Ea, your: Ea, vs: [na, $a], closer: Wo, closest: "Superlative", may: "Modal", babysat: Zo, blew: Zo, drank: Zo, drove: Zo, forgave: Zo, skiied: Zo, stung: Zo, swam: Zo, swung: Zo, guaranteed: Zo, nears: Xo, nearing: Yo, neared: Zo }, Ba = {}, _a2 = { two: { irregularPlurals: Io, uncountable: {} } };
       Object.keys(Fo).forEach((e2) => {
         const t2 = (function(e3) {
           if ("" === e3 || null == e3) return {};
@@ -2800,7 +2834,7 @@ var require_compromise = __commonJS({
         })(Fo[e2]);
         Ta.test(e2) ? Object.keys(t2).forEach((t3) => {
           if (Ba[t3] = e2, "Noun|Verb" === e2) {
-            const e3 = Da(t3, _a);
+            const e3 = Da(t3, _a2);
             e3 === t3 && Io[t3] !== t3 || (Ba[e3] = "Plural|Verb");
           }
         }) : Object.keys(t2).forEach((t3) => {
@@ -2904,7 +2938,7 @@ var require_compromise = __commonJS({
         const n2 = e2.substring(e2.length - 2);
         return true === Object.hasOwn(Ji, n2) ? Ji[n2] : "s" === e2.substring(e2.length - 1) ? "PresentTense" : null;
       }, Ri = { are: "be", were: "be", been: "be", is: "be", am: "be", was: "be", be: "be", being: "be" }, Qi = function(e2, t2, n2) {
-        const { fromPast: r2, fromPresent: o2, fromGerund: a2, fromParticiple: s2 } = t2.two.models, { prefix: i2, verb: l2, particle: u2 } = (function(e3, t3) {
+        const { fromPast: r2, fromPresent: o2, fromGerund: a2, fromParticiple: s2 } = t2.two.models, { prefix: i3, verb: l2, particle: u2 } = (function(e3, t3) {
           let n3 = "", r3 = {};
           t3.one && t3.one.prefixes && (r3 = t3.one.prefixes);
           let [o3, a3] = e3.split(/ /);
@@ -2919,18 +2953,18 @@ var require_compromise = __commonJS({
           if ("Gerund" !== n2) return e2;
           c2 = Ai(l2, a2);
         }
-        return u2 && (c2 += " " + u2), i2 && (c2 = i2 + " " + c2), c2;
+        return u2 && (c2 += " " + u2), i3 && (c2 = i3 + " " + c2), c2;
       }, Zi = function(e2, t2) {
         const { toPast: n2, toPresent: r2, toGerund: o2, toParticiple: a2 } = t2.two.models;
         if ("be" === e2) return { Infinitive: e2, Gerund: "being", PastTense: "was", Participle: "been", PresentTense: "is" };
-        const [s2, i2] = ((e3) => / /.test(e3) ? e3.split(/ /) : [e3, ""])(e2), l2 = { Infinitive: s2, PastTense: Ai(s2, n2), PresentTense: Ai(s2, r2), Gerund: Ai(s2, o2), FutureTense: "will " + s2 };
+        const [s2, i3] = ((e3) => / /.test(e3) ? e3.split(/ /) : [e3, ""])(e2), l2 = { Infinitive: s2, PastTense: Ai(s2, n2), PresentTense: Ai(s2, r2), Gerund: Ai(s2, o2), FutureTense: "will " + s2 };
         let u2 = Ai(s2, a2);
         if (u2 !== e2 && u2 !== l2.PastTense) {
           const n3 = t2.one.lexicon || {};
           "Participle" !== n3[u2] && "Adjective" !== n3[u2] || ("play" === e2 && (u2 = "played"), l2.Participle = u2);
         }
-        return i2 && Object.keys(l2).forEach((e3) => {
-          l2[e3] += " " + i2;
+        return i3 && Object.keys(l2).forEach((e3) => {
+          l2[e3] += " " + i3;
         }), l2;
       };
       var Yi = { toInfinitive: Qi, conjugate: Zi, all: function(e2, t2) {
@@ -2976,8 +3010,8 @@ var require_compromise = __commonJS({
         const o2 = r2.one.lexicon, a2 = n2.two.transform.noun.toPlural(e2, r2);
         o2[a2] || (t2[a2] || (t2[a2] = ["Plural", "Actor"]));
       }, Comparable: (e2, t2, n2, r2) => {
-        const o2 = r2.one.lexicon, { toSuperlative: a2, toComparative: s2 } = n2.two.transform.adjective, i2 = a2(e2, r2);
-        o2[i2] || (t2[i2] || (t2[i2] = "Superlative"));
+        const o2 = r2.one.lexicon, { toSuperlative: a2, toComparative: s2 } = n2.two.transform.adjective, i3 = a2(e2, r2);
+        o2[i3] || (t2[i3] || (t2[i3] = "Superlative"));
         const l2 = s2(e2, r2);
         o2[l2] || (t2[l2] || (t2[l2] = "Comparative")), t2[e2] = "Adjective";
       }, Demonym: (e2, t2, n2, r2) => {
@@ -2991,13 +3025,13 @@ var require_compromise = __commonJS({
       }, PhrasalVerb: (e2, t2, n2, r2) => {
         const o2 = r2.one.lexicon;
         t2[e2] = ["PhrasalVerb", "Infinitive"];
-        const a2 = r2.one._multiCache, [s2, i2] = e2.split(" ");
+        const a2 = r2.one._multiCache, [s2, i3] = e2.split(" ");
         o2[s2] || (t2[s2] || (t2[s2] = "Infinitive"));
         const l2 = n2.two.transform.verb.conjugate(s2, r2);
         delete l2.FutureTense, Object.entries(l2).forEach((e3) => {
           if ("Actor" === e3[0] || "" === e3[1]) return;
           t2[e3[1]] || o2[e3[1]] || (t2[e3[1]] = e3[0]), a2[e3[1]] = 2;
-          const n3 = e3[1] + " " + i2;
+          const n3 = e3[1] + " " + i3;
           t2[n3] || (t2[n3] = [e3[0], "PhrasalVerb"]);
         });
       }, Multiple: (e2, t2) => {
@@ -3011,11 +3045,11 @@ var require_compromise = __commonJS({
       }, Region: (e2, t2) => {
         t2[e2] = ["Region", "ProperNoun"];
       } };
-      const ml = { e: ["mice", "louse", "antennae", "formulae", "nebulae", "vertebrae", "vitae"], i: ["tia", "octopi", "viri", "radii", "nuclei", "fungi", "cacti", "stimuli"], n: ["men"], t: ["feet"] }, pl = /* @__PURE__ */ new Set(["israelis", "menus", "logos"]), fl = ["bus", "mas", "was", "ias", "xas", "vas", "cis", "lis", "nis", "ois", "ris", "sis", "tis", "xis", "aus", "cus", "eus", "fus", "gus", "ius", "lus", "nus", "das", "ous", "pus", "rus", "sus", "tus", "xus", "aos", "igos", "ados", "ogos", "'s", "ss"], gl = function(e2) {
+      const ml = { e: ["mice", "louse", "antennae", "formulae", "nebulae", "vertebrae", "vitae"], i: ["tia", "octopi", "viri", "radii", "nuclei", "fungi", "cacti", "stimuli"], n: ["men"], t: ["feet"] }, pl = /* @__PURE__ */ new Set(["israelis", "menus", "logos"]), fl2 = ["bus", "mas", "was", "ias", "xas", "vas", "cis", "lis", "nis", "ois", "ris", "sis", "tis", "xis", "aus", "cus", "eus", "fus", "gus", "ius", "lus", "nus", "das", "ous", "pus", "rus", "sus", "tus", "xus", "aos", "igos", "ados", "ogos", "'s", "ss"], gl = function(e2) {
         if (!e2 || e2.length <= 3) return false;
         if (pl.has(e2)) return true;
         const t2 = e2[e2.length - 1];
-        return Object.hasOwn(ml, t2) ? ml[t2].find((t3) => e2.endsWith(t3)) : "s" === t2 && !fl.find((t3) => e2.endsWith(t3));
+        return Object.hasOwn(ml, t2) ? ml[t2].find((t3) => e2.endsWith(t3)) : "s" === t2 && !fl2.find((t3) => e2.endsWith(t3));
       };
       var bl = { two: { quickSplit: function(e2) {
         const t2 = /[,:;]/, n2 = [];
@@ -3041,17 +3075,17 @@ var require_compromise = __commonJS({
       }, expandLexicon: function(e2, t2) {
         const { methods: n2, model: r2 } = t2, o2 = {}, a2 = {};
         return Object.keys(e2).forEach((t3) => {
-          const s2 = e2[t3], i2 = (t3 = (t3 = t3.toLowerCase().trim()).replace(/'s\b/, "")).split(/ /);
-          i2.length > 1 && (void 0 === a2[i2[0]] || i2.length > a2[i2[0]]) && (a2[i2[0]] = i2.length), true === Object.hasOwn(dl, s2) && dl[s2](t3, o2, n2, r2), o2[t3] || (o2[t3] = s2);
+          const s2 = e2[t3], i3 = (t3 = (t3 = t3.toLowerCase().trim()).replace(/'s\b/, "")).split(/ /);
+          i3.length > 1 && (void 0 === a2[i3[0]] || i3.length > a2[i3[0]]) && (a2[i3[0]] = i3.length), true === Object.hasOwn(dl, s2) && dl[s2](t3, o2, n2, r2), o2[t3] || (o2[t3] = s2);
         }), delete o2[""], delete o2.null, delete o2[" "], { lex: o2, _multi: a2 };
       }, transform: hl, looksPlural: gl } };
       const vl = { one: { lexicon: {} }, two: { models: _i } }, wl = { "Actor|Verb": "Actor", "Adj|Gerund": "Adjective", "Adj|Noun": "Adjective", "Adj|Past": "Adjective", "Adj|Present": "Adjective", "Noun|Verb": "Singular", "Noun|Gerund": "Gerund", "Person|Noun": "Noun", "Person|Date": "Month", "Person|Verb": "FirstName", "Person|Place": "Person", "Person|Adj": "Comparable", "Plural|Verb": "Plural", "Unit|Noun": "Noun" }, yl = function(e2, t2) {
         const n2 = { model: t2, methods: bl }, { lex: r2, _multi: o2 } = bl.two.expandLexicon(e2, n2);
         return Object.assign(t2.one.lexicon, r2), Object.assign(t2.one._multiCache, o2), t2;
       }, Pl = function(e2, t2, n2) {
-        var _a2, _b, _c2;
+        var _a3, _b2, _c2;
         const r2 = Zi(e2, vl);
-        t2[_a2 = r2.PastTense] || (t2[_a2] = "PastTense"), t2[_b = r2.Gerund] || (t2[_b] = "Gerund"), true === n2 && (t2[_c2 = r2.PresentTense] || (t2[_c2] = "PresentTense"));
+        t2[_a3 = r2.PastTense] || (t2[_a3] = "PastTense"), t2[_b2 = r2.Gerund] || (t2[_b2] = "Gerund"), true === n2 && (t2[_c2 = r2.PresentTense] || (t2[_c2] = "PresentTense"));
       }, kl = function(e2, t2, n2) {
         const r2 = Xi(e2, n2);
         t2[r2] || (t2[r2] = "Superlative");
@@ -3067,8 +3101,8 @@ var require_compromise = __commonJS({
         })((e2 = yl(e2.one.lexicon, e2)).one.lexicon, e2), e2 = (function(e3) {
           const { irregularPlurals: t2 } = e3.two, { lexicon: n2 } = e3.one;
           return Object.entries(t2).forEach((e4) => {
-            var _a2, _b;
-            n2[_a2 = e4[0]] || (n2[_a2] = "Singular"), n2[_b = e4[1]] || (n2[_b] = "Plural");
+            var _a3, _b2;
+            n2[_a3 = e4[0]] || (n2[_a3] = "Singular"), n2[_b2 = e4[1]] || (n2[_b2] = "Plural");
           }), e3;
         })(e2 = (function(e3, t2) {
           const n2 = {}, r2 = t2.one.lexicon;
@@ -3150,11 +3184,11 @@ var require_compromise = __commonJS({
         for (let n2 = 0; n2 < t2.length; n2 += 1) if (true === t2[n2][0].test(e2)) return t2[n2];
         return null;
       }, Ml = function(e2, t2, n2, r2) {
-        const o2 = r2.methods.one.setTag, { regexText: a2, regexNormal: s2, regexNumbers: i2, endsWith: l2 } = n2.two, u2 = e2[t2], c2 = u2.machine || u2.normal;
+        const o2 = r2.methods.one.setTag, { regexText: a2, regexNormal: s2, regexNumbers: i3, endsWith: l2 } = n2.two, u2 = e2[t2], c2 = u2.machine || u2.normal;
         let h2 = u2.implicit || u2.text;
         _l.test(u2.post) && !_l.test(u2.pre) && (h2 += u2.post.trim());
         let d2 = Sl(h2, a2) || Sl(c2, s2);
-        return d2 || 0 !== u2.tags.size || c2 === u2.normal || (d2 = Sl(u2.normal, s2)), !d2 && /[0-9]/.test(c2) && (d2 = Sl(c2, i2)), d2 || 0 !== u2.tags.size || (d2 = (function(e3 = "", t3) {
+        return d2 || 0 !== u2.tags.size || c2 === u2.normal || (d2 = Sl(u2.normal, s2)), !d2 && /[0-9]/.test(c2) && (d2 = Sl(c2, i3)), d2 || 0 !== u2.tags.size || (d2 = (function(e3 = "", t3) {
           const n3 = e3[e3.length - 1];
           if (true === Object.hasOwn(t3, n3)) {
             const r3 = t3[n3] || [];
@@ -3223,10 +3257,10 @@ var require_compromise = __commonJS({
         const n2 = t2.find((t3) => e2.tags.has(t3[0]));
         return n2 ? n2[1] : null;
       }, iu = function(e2, t2, n2) {
-        const { leftTags: r2, leftWords: o2, rightWords: a2, rightTags: s2 } = n2.two.neighbours, i2 = e2[t2];
-        if (0 === i2.tags.size) {
+        const { leftTags: r2, leftWords: o2, rightWords: a2, rightTags: s2 } = n2.two.neighbours, i3 = e2[t2];
+        if (0 === i3.tags.size) {
           let l2 = null;
-          if (l2 || (l2 = au(e2[t2 - 1], o2)), l2 || (l2 = au(e2[t2 + 1], a2)), l2 || (l2 = su(e2[t2 - 1], r2)), l2 || (l2 = su(e2[t2 + 1], s2)), l2) return Cl(i2, l2, "3-[neighbour]"), Gl(e2, t2, n2), e2[t2].confidence = 0.2, true;
+          if (l2 || (l2 = au(e2[t2 - 1], o2)), l2 || (l2 = au(e2[t2 + 1], a2)), l2 || (l2 = su(e2[t2 - 1], r2)), l2 || (l2 = su(e2[t2 + 1], s2)), l2) return Cl(i3, l2, "3-[neighbour]"), Gl(e2, t2, n2), e2[t2].confidence = 0.2, true;
         }
         return null;
       }, lu = function(e2, t2, n2) {
@@ -3245,13 +3279,13 @@ var require_compromise = __commonJS({
         return !(r2.has("Organization") || r2.has("Possessive") || cu.test(e2.normal)) && (!(!r2.has("ProperNoun") && !r2.has("Place")) || !(n2 || (o2 = e2.text, !/^\p{Lu}[\p{Ll}'’]/u.test(o2))) && (0 !== t2 || r2.has("Singular")));
         var o2;
       }, pu = function(e2, t2, n2, r2) {
-        const o2 = n2.model.two.placeWords, a2 = n2.methods.one.setTag, s2 = e2[t2], i2 = s2.machine || s2.normal;
-        if (true === o2[i2]) {
+        const o2 = n2.model.two.placeWords, a2 = n2.methods.one.setTag, s2 = e2[t2], i3 = s2.machine || s2.normal;
+        if (true === o2[i3]) {
           for (let o3 = t2 - 1; o3 >= 0; o3 -= 1) if (!hu.has(e2[o3].normal)) {
             if (!mu(e2[o3], o3, r2)) break;
             a2(e2.slice(o3, t2 + 1), "Place", n2, null, "3-[place-of-foo]");
           }
-          if (du.has(i2)) return false;
+          if (du.has(i3)) return false;
           for (let o3 = t2 + 1; o3 < e2.length; o3 += 1) {
             if (mu(e2[o3], o3, r2)) return a2(e2.slice(t2, o3 + 1), "Place", n2, null, "3-[foo-place]"), true;
             if ("of" !== e2[o3].normal && !hu.has(e2[o3].normal)) break;
@@ -3283,7 +3317,7 @@ var require_compromise = __commonJS({
       }, Nu = function(e2, t2, n2) {
         const r2 = e2[t2];
         if (!r2.switch) return;
-        const o2 = n2.model, a2 = n2.methods.one.setTag, { switches: s2, clues: i2 } = o2.two;
+        const o2 = n2.model, a2 = n2.methods.one.setTag, { switches: s2, clues: i3 } = o2.two;
         let l2 = r2.normal || r2.implicit || "";
         yu.test(l2) && !s2[l2] && (l2 = l2.replace(yu, ""));
         const u2 = r2.switch;
@@ -3294,9 +3328,9 @@ var require_compromise = __commonJS({
           const a3 = e3[o3];
           a3 && "also" === a3.text && (o3 = Math.max(0, t3 - 2));
           const s3 = r3.one.tagSet;
-          let i3 = Pu(e3[t3 + 1], n3.afterWords);
-          return i3 || (i3 = Pu(e3[o3], n3.beforeWords)), i3 || (i3 = ku(e3[o3], n3.beforeTags, s3)), i3 || (i3 = ku(e3[t3 + 1], n3.afterTags, s3)), i3;
-        })(e2, t2, i2[u2], o2);
+          let i4 = Pu(e3[t3 + 1], n3.afterWords);
+          return i4 || (i4 = Pu(e3[o3], n3.beforeWords)), i4 || (i4 = ku(e3[o3], n3.beforeTags, s3)), i4 || (i4 = ku(e3[t3 + 1], n3.afterTags, s3)), i4;
+        })(e2, t2, i3[u2], o2);
         wu[u2] && (h2 = wu[u2](e2, t2) || h2), "Person|Noun" === u2 && "Singular" === h2 && gl(l2) && (h2 = "Plural"), h2 ? (a2([r2], h2, n2, null, `3-[switch] (${u2})`), Gl(e2, t2, o2)) : c.tags && console.log(`
  -> X  - '${l2}'  : (${u2})  `);
       }, Au = { there: true, this: true, it: true, him: true, her: true, us: true }, $u = "3-[first-word]", ju = { beforeAdj: /* @__PURE__ */ new Set(["well", "so", "okay", "now"]), withComma: /* @__PURE__ */ new Set(["shoot", "say", "like"]) }, Cu = function(e2) {
@@ -3314,10 +3348,10 @@ var require_compromise = __commonJS({
         !(function(e3, t3) {
           const n3 = t3.methods.one.setTag, r3 = e3[0], o2 = e3[1], a2 = "go" === r3.normal && "to" === o2?.normal && e3.length >= 3, s2 = "keep" === r3.normal && "it" === o2?.normal && e3[2]?.tags.has("Adjective");
           if (a2 || s2) return void n3([r3], "Imperative", t3, null, "3-[imperative]");
-          const i2 = t3.model.one._multiCache || {};
+          const i3 = t3.model.one._multiCache || {};
           if (("Noun|Verb" === r3.switch || r3.tags.has("Infinitive")) && e3.length >= 2) {
             if (e3.length < 4 && !Au[e3[1].normal]) return;
-            if (!r3.tags.has("PhrasalVerb") && Object.hasOwn(i2, r3.normal)) return;
+            if (!r3.tags.has("PhrasalVerb") && Object.hasOwn(i3, r3.normal)) return;
             (e3[1].tags.has("Noun") || e3[1].tags.has("Determiner")) && (e3.slice(1, 3).some((e4) => e4.tags.has("Verb")) && !r3.tags.has("#PhrasalVerb") || n3([r3], "Imperative", t3, null, "3-[imperative]"));
           }
         })(e2, n2), (function(e3, t3) {
@@ -3529,8 +3563,8 @@ var require_compromise = __commonJS({
             if (r2[a2].implicit) continue;
             let s2 = null;
             true === Xu.test(r2[a2].normal) && (s2 = r2[a2].normal.split(Xu)[1]);
-            let i2 = null;
-            Object.hasOwn(tc, s2) && (i2 = tc[s2](r2, a2, t2)), i2 && (i2 = nc(i2, e2), _u(n2, [o2, a2], i2), ec(n2[o2], e2, a2, i2.length));
+            let i3 = null;
+            Object.hasOwn(tc, s2) && (i3 = tc[s2](r2, a2, t2)), i3 && (i3 = nc(i3, e2), _u(n2, [o2, a2], i3), ec(n2[o2], e2, a2, i3.length));
           }
         });
       } }, oc = { compute: rc, api: function(e2) {
@@ -3658,16 +3692,16 @@ var require_compromise = __commonJS({
           2 !== r2.length && n3();
           const o2 = r2[1].split("|").map((e5) => e5.trim()).map((e5) => (jc.test(e5) || n3(), e5.startsWith("!") ? { unTag: e5.slice(2) } : { tag: e5.slice(1) })), a2 = r2[0].split(/\s+/), s2 = a2.indexOf("_");
           (s2 < 0 || s2 > 1 || a2.length - s2 > 2) && n3();
-          const i2 = { actions: o2, reason: `${t4}` };
+          const i3 = { actions: o2, reason: `${t4}` };
           if (1 === s2) {
             let e5 = a2[0];
-            e5.startsWith("^") && (e5 = e5.slice(1), i2.start = e5 ? 1 : 0), e5 && (i2.pre = Cc(e5, n3));
+            e5.startsWith("^") && (e5 = e5.slice(1), i3.start = e5 ? 1 : 0), e5 && (i3.pre = Cc(e5, n3));
           }
           if (s2 < a2.length - 1) {
             let e5 = a2[s2 + 1];
-            e5.endsWith("$") && (e5 = e5.slice(0, -1), i2.end = e5 ? 1 : 0), e5 && (i2.post = Cc(e5, n3));
+            e5.endsWith("$") && (e5 = e5.slice(0, -1), i3.end = e5 ? 1 : 0), e5 && (i3.post = Cc(e5, n3));
           }
-          return i2;
+          return i3;
         })(e3, sc(t3)))];
       })), Gc = { air: ["_ force -> #NN"], said: ["the _ #NN -> #Adj"], still: ["#Cop _ (in|#Ger|#Adj) -> #Adv", "_ (#Adj|#V) -> #Adv"], so: ["_ #Adj -> #Adv", "do _ -> #Adv", "_ #NN -> #Conj"], way: ["_ (#Comp|#Adj) -> #Adv"], all: ["_ #V -> #Adv", "assign _ (#Pres|#Plur) -> #Det"], even: ["_ (#V|#Comp|#Det|#Poss) -> #Adv"], later: ["_ #Pres -> #Adv"], enough: ["#Adj _ -> #Adv"], least: ["_ #Adj -> #Adv", "#Det _ -> #Adv"], sun: ["_ #Date -> #WeekDay", "#Det _ -> #Sing"], more: ["_ #NN -> #Adj", "(the|any) _ -> #Sing"], u: ["#Conj _ -> #Pron", "_ #V -> #Pron"], half: ["#Adv _ -> #Frac", "_ the -> #Frac", "#Det _ #Ord -> #Value"], second: ["#Card _ -> #Unit", "_ #NN -> #Ord"], will: ["_ #Inf -> #Mod", "^ _ #Past -> #First"], march: ["#Mod _ -> #Inf", "(in|by|before|during|on|until|after|of|within|all) _ -> #Month", "(early|late|mid) _ -> #Month", "_ #Adv -> #V"], may: ["_ be -> #V", "(early|late|mid) _ -> #Month", "_ #Adv -> #V"], open: ["_ #Det -> #Inf"], be: ["will _ #Past -> #Aux", "^ _ #Adj -> #Imp"], about: ["#Prep _ -> #Adv"], plenty: ["_ of -> #Uncountable"], no: ["#V _ -> #Neg"], turkey: ["(eat|ate|eating|roast|roasted|thanksgiving) _ -> #Uncountable | !#Place", "_ (roast|dinner|sandwich|burger) -> #Uncountable | !#Place", "(#Place|in|near|nearby|to|from) _ -> #Country"], that: ["^ _ #Cop -> #Pron", "#V _ #Pron -> #Conj", "#NN _ #Cop -> #Conj"], like: ["nothing _ -> #Prep", "^ _ #Det -> #Prep"], enduring: ["_ (symbols|legacy|legacies|appeal|influence|value|values) -> #Adj"], running: ["(have|has|had|#Det|#Poss) _ water -> #Adj"], wit: ["_ (me|it) -> #Prep"], leads: ["_ (to|from) -> #Pres", "(that|this) _ -> #Pres"], look: ["_ #Adj -> #Pres", "^ _ #NN -> #Imp"], finish: ["_ #Ger -> #Inf"], help: ["_ #Ger -> #Inf", "^ _ #NN -> #Imp"], right: ["_ (before|after|in|into|to|toward) -> #Adv"], there: ["(always|nearly|barely|practically) _ -> #Adj"], mine: ["(then|than) _ -> #Poss"], sorry: ["(say|says|said) _ -> #Expr"], wed: ["(in|by|before|during|on|until|after|of|within|all) _ -> #WeekDay"], quarter: ["#Det _ #Ord -> #Value"], kind: ["(#Det|#Comp|new|different) _ of -> #NN", "same _ of -> #NN", "(#Det|#Comp|new|different) _ $ -> #NN"], close: ["#Det _ #NN -> #Adj", "#Det _ $ -> #NN"], sat: ["(in|by|before|during|on|until|after|of|within|all) _ -> #WeekDay", "^ _ #Date -> #WeekDay"], read: ["^(he|she|it|#Pers) _ -> #Past"], stay: ["^ _ (out|away|back) -> #Imp", "^ _ #Adj -> #Imp"], keep: ["^ _ #Adj -> #Imp"], shoot: ["^ _ $ -> #Expr"], seconds: ["#Value _ -> #Plur | !#Value"], premier: ["the _ #NN -> #Adj"], frequent: ["#Pron _ #Det -> #Inf"], google: ["^ _ #Pron -> #Inf"], left: ["even _ $ -> #Past"], since: ["(has|have|had) _ #Past -> #Adv"], time: ["had _ $ -> #NN"], closing: ["#Cop _ -> #Ger"], growing: ["#Cop _ -> #Ger"], soon: ["closing _ $ -> #Adv"], penny: ["a _ $ -> #Currency"], next: ["#Time _ (sun|#WeekDay) -> #Date"], to: ["start _ finish -> #Prep"], in: ["_ prayer -> #Prep"], pope: ["_ #Pers -> #Hon"], prince: ["_ #Prop -> #Hon"], born: ["being _ -> #Past"], ya: ["(are|#Mod|see|do|for) _ -> #Pron"], after: ["(shortly|soon|long) _ $ -> #Adv"], yet: ["#Past _ $ -> #Adv"], me: ["#Past _ #NN -> #Poss"] };
       Object.entries({ "can|will|may": "the _ -> #Sing", "foot|feet": "#Value _ -> #Unit", "shit|damn": "^ _ them -> #Inf", "much|super|pretty": "_ #Adj -> #Adv", "bit|must|while": "a _ -> #Sing", "k|gb|pa|ft|m": "#Value _ -> #Unit", "sound|sounds|looks": "_ #Adj -> #Pres", "start|stop|starts|stops|begin|begins": "_ #Ger -> #V", "start|stop|end|make": "help _ -> #Inf", "start|stop": "_ #Ger -> #Inf", "start|stop|ask|wear|pay|show|watch|act|fix|kill|turn|try|win": "^ _ #NN -> #Imp", "eastern|mountain|pacific|central|est|pst|gmt": "#Time _ -> #Timezone", "dance|rock|rap|swing": "_ (music|class|lesson|night|party|festival|league|ceremony) -> #NN", "buck|bucks|grand": "#Value _ -> #Currency", "square|cubic": "#Value _ #Unit -> #Unit", "just|alone": "#Cop _ $ -> #Adj", "go|come": "^ _ home -> #Imp", "ok|alright|hell|anyways": "^ _ -> #Expr", "dude|man|girl": "^ _ #Pron -> #Expr", "un|contra|extra|inter|intra|macro|micro|mid|mis|mono|multi|pre|sub|tri|ex": "_ #Adj -> #Adj | #Prefix", "over|under": "(is|was|were) _ #Past -> #Adv", "shit|damn|fuck": "_ (#Det|#Poss|them) -> #Verb", "poor|weary|public": "the _ #Verb-> #Noun" }).forEach(([e2, t2]) => {
@@ -3700,9 +3734,9 @@ var require_compromise = __commonJS({
             }), s2.switch && Object.hasOwn(r2, s2.switch) && Ec(r2[s2.switch], e3, o3, a2);
           }
         }), a2.forEach(([e3, t3]) => ((e4, t4, n3) => {
-          const { setTag: r3, unTag: o3 } = n3.methods.one, a3 = [e4], s2 = "2-left-right: " + (t4.reason || ""), i2 = t4.actions || [t4];
-          for (let l2 = 0; l2 < i2.length; l2 += 1) {
-            const u2 = i2[l2];
+          const { setTag: r3, unTag: o3 } = n3.methods.one, a3 = [e4], s2 = "2-left-right: " + (t4.reason || ""), i3 = t4.actions || [t4];
+          for (let l2 = 0; l2 < i3.length; l2 += 1) {
+            const u2 = i3[l2];
             u2.unTag ? o3(a3, u2.unTag, n3.model.one.tagSet) : (r3(a3, u2.tag, n3, t4.safe, s2), "Noun" === u2.tag && r3(a3, n3.methods.two.looksPlural(e4.text) ? "Plural" : "Singular", n3, t4.safe, s2));
           }
         })(e3, t3, o2));
@@ -3720,8 +3754,8 @@ var require_compromise = __commonJS({
           json(e3 = {}) {
             const { toAdverb: t2, toNoun: n2, toSuperlative: r2, toComparative: o2 } = this.methods.two.transform.adjective;
             return e3.normal = true, this.map((a2) => {
-              const s2 = a2.toView().json(e3)[0] || {}, i2 = Dc(a2);
-              return s2.adjective = { adverb: t2(i2, this.model), noun: n2(i2, this.model), superlative: r2(i2, this.model), comparative: o2(i2, this.model) }, s2;
+              const s2 = a2.toView().json(e3)[0] || {}, i3 = Dc(a2);
+              return s2.adjective = { adverb: t2(i3, this.model), noun: n2(i3, this.model), superlative: r2(i3, this.model), comparative: o2(i3, this.model) }, s2;
             }, []);
           }
           adverbs() {
@@ -4189,8 +4223,8 @@ var require_compromise = __commonJS({
           toSingular(e3) {
             return this.getNth(e3).map((e4) => (function(e5, t2) {
               if (false === t2.isPlural) return e5;
-              const { methods: n2, model: r2 } = e5.world, { toSingular: o2 } = n2.two.transform.noun, a2 = o2(t2.root.text("normal"), r2), s2 = (t2.root.docs[0] || []).map((e6) => e6.text), i2 = e5.replace(t2.root, a2, kh).tag("Singular", "toPlural").docs[0] || [];
-              return i2.length === s2.length && i2.forEach((e6, t3) => {
+              const { methods: n2, model: r2 } = e5.world, { toSingular: o2 } = n2.two.transform.noun, a2 = o2(t2.root.text("normal"), r2), s2 = (t2.root.docs[0] || []).map((e6) => e6.text), i3 = e5.replace(t2.root, a2, kh).tag("Singular", "toPlural").docs[0] || [];
+              return i3.length === s2.length && i3.forEach((e6, t3) => {
                 var n3, r3;
                 e6.text = (n3 = s2[t3], r3 = e6.text, n3.length > 1 && n3 === n3.toUpperCase() && n3 !== n3.toLowerCase() ? r3.toUpperCase() : /^\p{Lu}/u.test(n3) ? r3.charAt(0).toUpperCase() + r3.slice(1) : r3);
               }), e5;
@@ -4240,26 +4274,26 @@ var require_compromise = __commonJS({
         let n2 = null, r2 = {}, o2 = 0, a2 = false;
         const s2 = (e2 = t2.str).split(/[ -]/);
         for (let e3 = 0; e3 < s2.length; e3++) {
-          let i2 = s2[e3];
-          if (i2 = Ch(i2), !i2 || "and" === i2) continue;
-          if ("-" === i2 || "negative" === i2) {
+          let i3 = s2[e3];
+          if (i3 = Ch(i3), !i3 || "and" === i3) continue;
+          if ("-" === i3 || "negative" === i3) {
             a2 = true;
             continue;
           }
-          if ("-" === i2.charAt(0) && (a2 = true, i2 = i2.substring(1)), "point" === i2) return o2 += Hh(r2), o2 += jh(s2.slice(e3 + 1, s2.length)), o2 *= t2.amount, o2;
-          const l2 = i2.match(xh);
+          if ("-" === i3.charAt(0) && (a2 = true, i3 = i3.substring(1)), "point" === i3) return o2 += Hh(r2), o2 += jh(s2.slice(e3 + 1, s2.length)), o2 *= t2.amount, o2;
+          const l2 = i3.match(xh);
           if (l2) {
             const e4 = parseFloat(l2[1].replace(/[, ]/g, "")), t3 = parseFloat(l2[2].replace(/[, ]/g, ""));
             t3 && (o2 += e4 / t3 || 0);
             continue;
           }
-          if (Object.hasOwn(Ah.tens, i2) && r2.ones && 1 === Object.keys(r2).length && (o2 = 100 * r2.ones, r2 = {}), false === $h(i2, r2)) return null;
-          if (/^[0-9.]+$/.test(i2)) r2.ones = parseFloat(i2);
-          else if (true === Object.hasOwn(Ah.ones, i2)) r2.ones = Ah.ones[i2];
-          else if (true === Object.hasOwn(Ah.teens, i2)) r2.teens = Ah.teens[i2];
-          else if (true === Object.hasOwn(Ah.tens, i2)) r2.tens = Ah.tens[i2];
-          else if (true === Object.hasOwn(Ah.multiples, i2)) {
-            let t3 = Ah.multiples[i2];
+          if (Object.hasOwn(Ah.tens, i3) && r2.ones && 1 === Object.keys(r2).length && (o2 = 100 * r2.ones, r2 = {}), false === $h(i3, r2)) return null;
+          if (/^[0-9.]+$/.test(i3)) r2.ones = parseFloat(i3);
+          else if (true === Object.hasOwn(Ah.ones, i3)) r2.ones = Ah.ones[i3];
+          else if (true === Object.hasOwn(Ah.teens, i3)) r2.teens = Ah.teens[i3];
+          else if (true === Object.hasOwn(Ah.tens, i3)) r2.tens = Ah.tens[i3];
+          else if (true === Object.hasOwn(Ah.multiples, i3)) {
+            let t3 = Ah.multiples[i3];
             if (t3 === n2) return null;
             if (100 === t3 && void 0 !== s2[e3 + 1]) {
               const n3 = s2[e3 + 1];
@@ -4426,7 +4460,7 @@ var require_compromise = __commonJS({
         }
         return { currency: t2, num: n2 };
       };
-      var td = { api: function(e2) {
+      var td2 = { api: function(e2) {
         (function(e3) {
           class Fractions extends e3 {
             constructor(e4, t2, n2) {
@@ -4706,12 +4740,12 @@ var require_compromise = __commonJS({
           return e3.wordCount() > 1 && (t3 = e3.not("(#Negative|#Auxiliary|#Modal|#Adverb|#Prefix)")), t3.length > 1 && !t3.has("#Phrasal #Particle") && (t3 = t3.last()), t3 = t3.not("(want|wants|wanted) to"), t3.found || (t3 = e3.not("#Negative")), t3;
         })(t2);
         return { root: n2, prefix: t2.match("#Prefix"), adverbs: cd(t2, n2), auxiliary: hd(t2, n2), negative: dd(t2), phrasal: md(n2) };
-      }, fd = { tense: "PresentTense" }, gd = { conditional: true }, bd = { tense: "FutureTense" }, vd = { progressive: true }, wd = { tense: "PastTense" }, yd = { complete: true, progressive: false }, Pd = { passive: true }, kd = function(e2) {
+      }, fd2 = { tense: "PresentTense" }, gd = { conditional: true }, bd = { tense: "FutureTense" }, vd = { progressive: true }, wd = { tense: "PastTense" }, yd = { complete: true, progressive: false }, Pd = { passive: true }, kd = function(e2) {
         const t2 = {};
         return e2.forEach((e3) => {
           Object.assign(t2, e3);
         }), t2;
-      }, Nd = { imperative: [["#Imp", []]], "want-infinitive": [["^(want|wants|wanted) to #Inf$", [fd]], ["^wanted to #Inf$", [wd]], ["^will want to #Inf$", [bd]]], "gerund-phrase": [["^#Past #Ger$", [wd]], ["^#Pres #Ger$", [fd]], ["^#Inf #Ger$", [fd]], ["^will #Inf #Ger$", [bd]], ["^have #Past #Ger$", [wd]], ["^will have #Past #Ger$", [wd]]], "simple-present": [["^#Pres$", [fd]], ["^#Inf$", [fd]]], "simple-past": [["^#Past$", [wd]]], "simple-future": [["^will #Adv? #Inf", [bd]]], "present-progressive": [["^(is|are|am) #Ger$", [fd, vd]]], "past-progressive": [["^(was|were) #Ger$", [wd, vd]]], "future-progressive": [["^will be #Ger$", [bd, vd]]], "present-perfect": [["^(has|have) #Past$", [wd, yd]]], "past-perfect": [["^had #Past$", [wd, yd]], ["^had #Past to #Inf", [wd, yd]]], "future-perfect": [["^will have #Past$", [bd, yd]]], "present-perfect-progressive": [["^(has|have) been going to be #Ger$", [wd, vd]], ["^(has|have) been #Ger$", [wd, vd]]], "past-perfect-progressive": [["^had been #Ger$", [wd, vd]]], "future-perfect-progressive": [["^will have been #Ger$", [bd, vd]]], "passive-past": [["^(was|were) being? (#Past|#Part)$", [wd, Pd]], ["^had been being? (#Past|#Part)$", [wd, Pd]], ["(got|were|was) #Pass", [wd, Pd]], ["^(was|were) being #Pass", [wd, Pd]], ["^had been #Pass", [wd, Pd]]], "passive-present": [["^(is|are|am) being? (#Past|#Part)$", [fd, Pd]], ["^(has|have) been being? (#Past|#Part)$", [fd, Pd]], ["^(is|are|am) #Pass", [fd, Pd]], ["^(is|are|am) being #Pass", [fd, Pd]], ["^(has|have) been #Pass", [fd, Pd]]], "passive-future": [["^will have been being? (#Past|#Part)$", [bd, Pd, gd]], ["^will be being? (#Past|#Part)$", [bd, Pd, gd]], ["will have been #Pass", [bd, Pd, gd]], ["will be being? #Pass", [bd, Pd, gd]]], "present-conditional": [["^#Mod be #Past$", [fd, gd, Pd]]], "past-conditional": [["^#Mod have been #Past$", [wd, gd, Pd]]], "auxiliary-future": [["^(is|are|am|was|were) going to be #Ger$", [bd, vd]], ["(is|are|am|was|were) going to (#Inf|#Pres)", [bd]]], "auxiliary-past": [["^did #Inf$", [wd, { plural: false }]], ["^used to #Inf$", [wd, yd]]], "auxiliary-present": [["^(does|do) #Inf$", [fd, yd, { plural: true }]]], "modal-perfect-progressive": [["^#Mod have been #Ger$", [wd, vd]]], "modal-past": [["^#Mod have #Past$", [wd]]], "modal-infinitive": [["^#Mod #Inf$", []]], infinitive: [["^#Inf$", []]] }, Ad = [];
+      }, Nd = { imperative: [["#Imp", []]], "want-infinitive": [["^(want|wants|wanted) to #Inf$", [fd2]], ["^wanted to #Inf$", [wd]], ["^will want to #Inf$", [bd]]], "gerund-phrase": [["^#Past #Ger$", [wd]], ["^#Pres #Ger$", [fd2]], ["^#Inf #Ger$", [fd2]], ["^will #Inf #Ger$", [bd]], ["^have #Past #Ger$", [wd]], ["^will have #Past #Ger$", [wd]]], "simple-present": [["^#Pres$", [fd2]], ["^#Inf$", [fd2]]], "simple-past": [["^#Past$", [wd]]], "simple-future": [["^will #Adv? #Inf", [bd]]], "present-progressive": [["^(is|are|am) #Ger$", [fd2, vd]]], "past-progressive": [["^(was|were) #Ger$", [wd, vd]]], "future-progressive": [["^will be #Ger$", [bd, vd]]], "present-perfect": [["^(has|have) #Past$", [wd, yd]]], "past-perfect": [["^had #Past$", [wd, yd]], ["^had #Past to #Inf", [wd, yd]]], "future-perfect": [["^will have #Past$", [bd, yd]]], "present-perfect-progressive": [["^(has|have) been going to be #Ger$", [wd, vd]], ["^(has|have) been #Ger$", [wd, vd]]], "past-perfect-progressive": [["^had been #Ger$", [wd, vd]]], "future-perfect-progressive": [["^will have been #Ger$", [bd, vd]]], "passive-past": [["^(was|were) being? (#Past|#Part)$", [wd, Pd]], ["^had been being? (#Past|#Part)$", [wd, Pd]], ["(got|were|was) #Pass", [wd, Pd]], ["^(was|were) being #Pass", [wd, Pd]], ["^had been #Pass", [wd, Pd]]], "passive-present": [["^(is|are|am) being? (#Past|#Part)$", [fd2, Pd]], ["^(has|have) been being? (#Past|#Part)$", [fd2, Pd]], ["^(is|are|am) #Pass", [fd2, Pd]], ["^(is|are|am) being #Pass", [fd2, Pd]], ["^(has|have) been #Pass", [fd2, Pd]]], "passive-future": [["^will have been being? (#Past|#Part)$", [bd, Pd, gd]], ["^will be being? (#Past|#Part)$", [bd, Pd, gd]], ["will have been #Pass", [bd, Pd, gd]], ["will be being? #Pass", [bd, Pd, gd]]], "present-conditional": [["^#Mod be #Past$", [fd2, gd, Pd]]], "past-conditional": [["^#Mod have been #Past$", [wd, gd, Pd]]], "auxiliary-future": [["^(is|are|am|was|were) going to be #Ger$", [bd, vd]], ["(is|are|am|was|were) going to (#Inf|#Pres)", [bd]]], "auxiliary-past": [["^did #Inf$", [wd, { plural: false }]], ["^used to #Inf$", [wd, yd]]], "auxiliary-present": [["^(does|do) #Inf$", [fd2, yd, { plural: true }]]], "modal-perfect-progressive": [["^#Mod have been #Ger$", [wd, vd]]], "modal-past": [["^#Mod have #Past$", [wd]]], "modal-infinitive": [["^#Mod #Inf$", []]], infinitive: [["^#Inf$", []]] }, Ad = [];
       Object.keys(Nd).map((e2) => {
         Nd[e2].forEach((t2) => {
           Ad.push({ name: e2, match: sc(t2[0]), data: kd(t2[1]) });
@@ -4740,8 +4774,8 @@ var require_compromise = __commonJS({
           const s3 = n2.slice(r3);
           return { words: n2, finite: n2[0], modal: o2, prospective: a2, prefixLength: r3, perfect: s3.includes("have"), progressive: e2.root.has("#Gerund") || s3.includes("being"), passive: s3.length > 0 && !e2.root.has("#Gerund") && s3.some((e3) => /^(be|been|being)$/.test(e3)), form: t2 };
         }
-        const s2 = /^passive-/.test(t2), i2 = /^(present|past|future)-perfect/.test(t2), l2 = /^(present|past|future)-progressive$/.test(t2);
-        return s2 || i2 || l2 ? 0 === n2.length ? null : { words: n2, finite: n2[0], passive: s2, perfect: n2.some((e3) => /^(has|have|had)$/.test(e3)), progressive: s2 ? n2.includes("being") : /progressive$/.test(t2), form: t2 } : null;
+        const s2 = /^passive-/.test(t2), i3 = /^(present|past|future)-perfect/.test(t2), l2 = /^(present|past|future)-progressive$/.test(t2);
+        return s2 || i3 || l2 ? 0 === n2.length ? null : { words: n2, finite: n2[0], passive: s2, perfect: n2.some((e3) => /^(has|have|had)$/.test(e3)), progressive: s2 ? n2.includes("being") : /progressive$/.test(t2), form: t2 } : null;
       }, Cd = function(e2) {
         const t2 = e2.map((e3) => {
           const t3 = pd(e3);
@@ -4757,9 +4791,9 @@ var require_compromise = __commonJS({
           const s2 = jd(o2.parsed, a2.form);
           if (!s2 && "simple-future" !== a2.form || s2 && s2.prospective) return;
           o2.chain = s2, o2.form = a2.form;
-          const i2 = e3.parsed.root, l2 = o2.parsed.root;
-          let u2 = l2.has("#Infinitive") && i2.has("#Infinitive");
-          l2.has("(#PastTense|#Participle)") && (u2 = i2.has("(#PastTense|#Participle)")), l2.has("#Gerund") && (u2 = i2.has("#Gerund")), u2 && !r2.vb.has("@hasComma$") && r2.vb.growRight("(and|or) #Adverb+? #Verb+ #Particle?").match(e3.vb).wordCount() === e3.vb.wordCount() && (e3.head = o2);
+          const i3 = e3.parsed.root, l2 = o2.parsed.root;
+          let u2 = l2.has("#Infinitive") && i3.has("#Infinitive");
+          l2.has("(#PastTense|#Participle)") && (u2 = i3.has("(#PastTense|#Participle)")), l2.has("#Gerund") && (u2 = i3.has("#Gerund")), u2 && !r2.vb.has("@hasComma$") && r2.vb.growRight("(and|or) #Adverb+? #Verb+ #Particle?").match(e3.vb).wordCount() === e3.vb.wordCount() && (e3.head = o2);
         }), t2;
       }, xd = function(e2) {
         if (e2.length < 2) return e2;
@@ -4826,10 +4860,10 @@ var require_compromise = __commonJS({
         if (a2 < 0) return null;
         if (!Sd.test(o2[a2]) || "will" === o2[a2] && r2.eq(a2).has("#Person")) return null;
         const s2 = /^(is|are|am|was|were)$/.test(o2[a2]);
-        let i2 = a2 + 1;
-        const l2 = "not" === o2[i2];
-        l2 && (i2 += 1);
-        let u2 = i2;
+        let i3 = a2 + 1;
+        const l2 = "not" === o2[i3];
+        l2 && (i3 += 1);
+        let u2 = i3;
         if (r2.eq(u2).has("#Pronoun")) u2 += 1;
         else {
           if (r2.eq(u2).has("#Preposition")) return null;
@@ -4837,7 +4871,7 @@ var require_compromise = __commonJS({
           for (; u2 < o2.length && r2.eq(u2).has("(#Determiner|#Adjective|#Noun|#Preposition|#Conjunction)") && !r2.eq(u2).has("#Verb") && (!e3 || !s2 || !r2.eq(u2).has("#Adjective") && !/ing$/.test(o2[u2])); u2 += 1) e3 || (e3 = r2.eq(u2).has("#Noun"));
           if (!e3) return null;
         }
-        return u2 === i2 || u2 >= o2.length && !s2 ? null : r2.eq(u2).has("(#Verb|#Adverb|#Negative)") || s2 ? { terms: r2, words: o2, finite: a2, start: i2, end: u2, frontNegative: l2 } : null;
+        return u2 === i3 || u2 >= o2.length && !s2 ? null : r2.eq(u2).has("(#Verb|#Adverb|#Negative)") || s2 ? { terms: r2, words: o2, finite: a2, start: i3, end: u2, frontNegative: l2 } : null;
       }, Kd = function(e2) {
         const t2 = Md(e2);
         if (!t2) return null;
@@ -4852,11 +4886,11 @@ var require_compromise = __commonJS({
       }, Ld = function(e2, t2) {
         const n2 = Md(e2);
         if (!n2) return null;
-        const { terms: r2, words: o2, finite: a2, start: s2, end: i2, frontNegative: l2 } = n2, u2 = r2.slice(s2, i2).text(), c2 = a2 > 0 ? r2.slice(0, a2).text() : "", h2 = r2.slice(i2).text(), d2 = l2 ? " not" : "", m2 = u2 + " " + o2[a2] + d2 + " " + h2;
+        const { terms: r2, words: o2, finite: a2, start: s2, end: i3, frontNegative: l2 } = n2, u2 = r2.slice(s2, i3).text(), c2 = a2 > 0 ? r2.slice(0, a2).text() : "", h2 = r2.slice(i3).text(), d2 = l2 ? " not" : "", m2 = u2 + " " + o2[a2] + d2 + " " + h2;
         let p2 = e2.fromText(m2).compute(["tagger", "chunks"]);
         if (xd(p2.verbs())[_d[t2]](), p2.text("normal") === e2.fromText(m2).text("normal")) return e2;
         p2 = e2.fromText(p2.text()).compute(["tagger", "chunks"]);
-        const f2 = i2 - s2;
+        const f2 = i3 - s2;
         let g2 = p2.terms().slice(f2), b2 = g2.eq(0).text("normal");
         Sd.test(b2) ? g2 = g2.slice(1) : (b2 = "past" === t2 ? "did" : Dd(p2.verbs(0)), xd(p2.verbs()).toInfinitive(), g2 = p2.terms().slice(f2));
         const v2 = e2.has("@hasContraction") && l2, w2 = g2.match("not").eq(0);
@@ -4891,7 +4925,7 @@ var require_compromise = __commonJS({
         return r2.some((e3) => Boolean(Md(e3))) ? r2.map((r3) => {
           const o2 = r3.fullPointer[0][0], a2 = e2.filter((e3) => e3.fullPointer[0][0] === o2), s2 = Kd(r3);
           if (!s2) return Jd(a2, t2, n2);
-          const i2 = a2.not(s2), l2 = a2.not(i2).harden(), u2 = Jd(i2, t2, n2);
+          const i3 = a2.not(s2), l2 = a2.not(i3).harden(), u2 = Jd(i3, t2, n2);
           if (!l2.found) return u2;
           if (s2.terms().not(l2.terms()).not("#Negative").found) return l2.concat(u2).settle();
           const c2 = r3.fullPointer[0][2], h2 = u2.fullPointer.map((e3) => [e3[0], c2 - e3[1], c2 - e3[2]]), d2 = Ld(r3, t2), m2 = d2.fullPointer[0][2], p2 = d2.update(h2.map((e3) => [e3[0], m2 - e3[1], m2 - e3[2]]));
@@ -5096,11 +5130,11 @@ var require_compromise = __commonJS({
         if (o2.prospective && !o2.perfect && !o2.passive && "auxiliary-future" === n2) return null;
         const a2 = (function(e3, t3, n3) {
           const { finite: r3, passive: o3, progressive: a3, words: s3 } = e3;
-          let i3 = e3.perfect;
+          let i4 = e3.perfect;
           if ("gerund" === t3) return a3 ? s3 : [Vd(n3), "being"];
           if (e3.modal || e3.prospective) {
             if ("participle" === t3) {
-              if (i3) return s3;
+              if (i4) return s3;
               const t4 = s3.slice(0, e3.prefixLength), n4 = s3.slice(e3.prefixLength);
               return "be" === n4[0] && (n4[0] = "been"), [...t4, "have", ...n4];
             }
@@ -5110,33 +5144,33 @@ var require_compromise = __commonJS({
           if ("past" === t3 && /^(had|was|were|got)$/.test(r3)) return s3;
           if ("future" === t3 && "will" === r3) return s3;
           if ("participle" === t3) {
-            if (i3 && "will" !== r3) return s3;
+            if (i4 && "will" !== r3) return s3;
             if (!o3 && "future-perfect-progressive" === e3.form) return s3;
-            i3 = true, t3 = "present";
+            i4 = true, t3 = "present";
           }
-          if (o3 && "will" === r3 && "past" === t3 && !a3 && (i3 = true), "got" === r3 && "past" === t3) return s3;
+          if (o3 && "will" === r3 && "past" === t3 && !a3 && (i4 = true), "got" === r3 && "past" === t3) return s3;
           if ("got" === r3 && "future" === t3) return ["will", "get"];
           const l2 = s3.slice("will" === r3 ? 2 : 1);
-          if (!o3 && a3 && i3 && !e3.perfect && l2.unshift("been"), o3 && (l2.length = 0, i3 && l2.push("been"), a3 && l2.push("being")), "future" === t3) return ["will", i3 ? "have" : "be", ...l2];
+          if (!o3 && a3 && i4 && !e3.perfect && l2.unshift("been"), o3 && (l2.length = 0, i4 && l2.push("been"), a3 && l2.push("being")), "future" === t3) return ["will", i4 ? "have" : "be", ...l2];
           let u2;
-          return u2 = "past" === t3 ? i3 ? "had" : Fd(n3) : i3 ? Td(n3) : Vd(n3), [u2, ...l2];
+          return u2 = "past" === t3 ? i4 ? "had" : Fd(n3) : i4 ? Td(n3) : Vd(n3), [u2, ...l2];
         })(o2, r2, e2);
         if (a2.join(" ") === o2.words.join(" ")) return e2;
         e2.growLeft("@hasContraction+").contractions().expand();
-        const s2 = pd(e2), i2 = e2.match(s2.root).harden();
+        const s2 = pd(e2), i3 = e2.match(s2.root).harden();
         return (function(e3, t3, n3, r3, o3) {
-          const a3 = e3.match(t3.auxiliary).terms().map((e4) => ({ view: e4.harden() }), []).map((e4) => e4.view), s3 = e3.match(t3.root).harden(), i3 = a3.slice(1), l2 = r3.slice(1), u2 = Math.min(i3.length, l2.length), c2 = l2.slice(0, l2.length - u2);
+          const a3 = e3.match(t3.auxiliary).terms().map((e4) => ({ view: e4.harden() }), []).map((e4) => e4.view), s3 = e3.match(t3.root).harden(), i4 = a3.slice(1), l2 = r3.slice(1), u2 = Math.min(i4.length, l2.length), c2 = l2.slice(0, l2.length - u2);
           if (c2.length > 0) {
             const e4 = c2.join(" ");
-            o3 || "will" !== r3[0] || "have" !== r3[1] ? (i3.length > 0 ? i3[0] : s3).toView().insertBefore(e4).terms().slice(0, c2.length).tag("Auxiliary") : a3[0].toView().insertAfter(e4).terms().slice(1).tag("Auxiliary");
+            o3 || "will" !== r3[0] || "have" !== r3[1] ? (i4.length > 0 ? i4[0] : s3).toView().insertBefore(e4).terms().slice(0, c2.length).tag("Auxiliary") : a3[0].toView().insertAfter(e4).terms().slice(1).tag("Auxiliary");
           }
           for (let e4 = 0; e4 < u2; e4 += 1) {
             const t4 = a3.length - 1 - e4, o4 = r3[r3.length - 1 - e4];
             n3[t4] !== o4 && a3[t4].replaceWith(o4).tag("Auxiliary");
           }
-          for (let e4 = i3.length - u2 - 1; e4 >= 0; e4 -= 1) i3[e4].remove();
+          for (let e4 = i4.length - u2 - 1; e4 >= 0; e4 -= 1) i4[e4].remove();
           n3[0] !== r3[0] && a3[0].replaceWith(r3[0]).tag("Auxiliary");
-        })(e2, s2, o2.words, a2, o2.passive), "participle" !== r2 || !o2.modal || o2.perfect || o2.passive || o2.progressive || i2.replaceWith(Wd(s2.root, "Participle")), e2.fullSentence().compute(["tagger", "chunks"]), e2;
+        })(e2, s2, o2.words, a2, o2.passive), "participle" !== r2 || !o2.modal || o2.perfect || o2.passive || o2.progressive || i3.replaceWith(Wd(s2.root, "Participle")), e2.fullSentence().compute(["tagger", "chunks"]), e2;
       }, lm = { tags: true }, um = { noAux: (e2, t2) => (t2.auxiliary.found && (e2 = e2.remove(t2.auxiliary)), e2), simple: (e2, t2) => {
         const n2 = t2.root;
         if (n2.has("#Modal")) return e2;
@@ -5313,10 +5347,10 @@ var require_compromise = __commonJS({
                 if (r2) return r2;
                 if (e5.has("#Gerund")) return e5;
                 e5.growLeft("@hasContraction+").contractions().expand(), t3 = pd(e5);
-                const { root: o2, auxiliary: a2 } = t3, s2 = qd(o2), i2 = Wd(o2, "Gerund");
-                if (i2) {
+                const { root: o2, auxiliary: a2 } = t3, s2 = qd(o2), i3 = Wd(o2, "Gerund");
+                if (i3) {
                   const n4 = Vd(e5);
-                  "be" === s2 && !a2.found && t3.negative.found ? (e5.replace(o2, n4), e5.match(t3.negative).insertAfter(i2)) : (e5.replace(o2, i2, ym), e5.remove(a2), e5.prepend(n4));
+                  "be" === s2 && !a2.found && t3.negative.found ? (e5.replace(o2, n4), e5.match(t3.negative).insertAfter(i3)) : (e5.replace(o2, i3, ym), e5.remove(a2), e5.prepend(n4));
                 }
                 return e5.replace("not is", "is not"), e5.replace("not are", "are not"), e5.fullSentence().compute(["tagger", "chunks"]), e5;
               })(e4, t2, n2.form);
@@ -5470,7 +5504,7 @@ var require_compromise = __commonJS({
           let t2 = this.match("#Adverb");
           return t2 = t2.getNth(e3), new Adverbs(t2.document, t2.pointer);
         };
-      } }), m.plugin(Lc), m.plugin(Em), m.plugin(ah), m.plugin(dh), m.plugin(Nh), m.plugin(td), m.plugin(sd), m.plugin(Rd), m.plugin(nm), m.plugin(jm), m;
+      } }), m.plugin(Lc), m.plugin(Em), m.plugin(ah), m.plugin(dh), m.plugin(Nh), m.plugin(td2), m.plugin(sd), m.plugin(Rd), m.plugin(nm), m.plugin(jm), m;
     });
   }
 });
@@ -5610,8 +5644,8 @@ var require_analyze = __commonJS({
   "engine/analyze.js"(exports2, module2) {
     "use strict";
     var { A, PHRASE_RULES, FILLER, FILLER_PHRASES, PUNCT, DIALOGUE, VAGUE, RADAR_STOP, FANCY_TAGS, NEUTRAL_TAG, LINKERS, CONTRACTION, NOM_RE, NOM_STOP, SPEC_TAGS } = require_rules();
-    var LONG_WORDS2 = 25;
-    var VERY_LONG_WORDS2 = 45;
+    var LONG_WORDS = 25;
+    var VERY_LONG_WORDS = 45;
     var OPENER_RUN = 3;
     var EVEN_RUN = 3;
     var ZIGZAG_RUN = 6;
@@ -5621,7 +5655,7 @@ var require_analyze = __commonJS({
     var WPM = 238;
     var THIRD = /* @__PURE__ */ new Set(["he", "she", "him", "her", "his", "hers", "himself", "herself"]);
     var SECOND = /* @__PURE__ */ new Set(["you", "your", "yours", "yourself"]);
-    var SHORT_SENT2 = 5;
+    var SHORT_SENT = 5;
     var BARE_SPEECH = 5;
     var STACC_RUN = 3;
     var PARAOPEN_RUN = 3;
@@ -5636,14 +5670,14 @@ var require_analyze = __commonJS({
     function wordCount(s) {
       return (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
     }
-    function syllables2(word) {
+    function syllables(word) {
       const w = word.toLowerCase().replace(/[^a-z]/g, "");
       if (!w) return 1;
       if (w.length <= 3) return 1;
       const m = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "").match(/[aeiouy]{1,2}/g);
       return m ? m.length : 1;
     }
-    function frontmatterEnd2(text) {
+    function frontmatterEnd(text) {
       if (!/^---[ \t]*\n/.test(text)) return 0;
       const re = /\n(?:---|\.\.\.)[ \t]*(?:\n|$)/g;
       re.lastIndex = 3;
@@ -5653,20 +5687,20 @@ var require_analyze = __commonJS({
     function skippedLines(lines, fmEnd) {
       const skip = /* @__PURE__ */ new Set();
       let fence = null;
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].from < fmEnd) {
-          skip.add(i);
+      for (let i2 = 0; i2 < lines.length; i2++) {
+        if (lines[i2].from < fmEnd) {
+          skip.add(i2);
           continue;
         }
-        const f = /^\s*(```+|~~~+)/.exec(lines[i].text);
+        const f = /^\s*(```+|~~~+)/.exec(lines[i2].text);
         if (fence) {
-          skip.add(i);
+          skip.add(i2);
           if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
           continue;
         }
         if (f) {
           fence = f[1];
-          skip.add(i);
+          skip.add(i2);
         }
       }
       return skip;
@@ -5678,7 +5712,7 @@ var require_analyze = __commonJS({
         lines.push({ from: off, text: t });
         off += t.length + 1;
       }
-      const skip = skippedLines(lines, frontmatterEnd2(text));
+      const skip = skippedLines(lines, frontmatterEnd(text));
       const blocks = [];
       let cur = null;
       const close = () => {
@@ -5687,8 +5721,8 @@ var require_analyze = __commonJS({
           cur = null;
         }
       };
-      lines.forEach((l, i) => {
-        if (skip.has(i) || !l.text.trim() || /^\s*([-*_]\s*){3,}$/.test(l.text) || /^\s*!\[/.test(l.text)) return close();
+      lines.forEach((l, i2) => {
+        if (skip.has(i2) || !l.text.trim() || /^\s*([-*_]\s*){3,}$/.test(l.text) || /^\s*!\[/.test(l.text)) return close();
         const masked = maskLine(l.text);
         if (/^\s{0,3}#{1,6}\s|^\s*([-*+]|\d+[.)])\s|^\s*>|^\s*\|/.test(l.text)) {
           close();
@@ -5734,7 +5768,7 @@ var require_analyze = __commonJS({
         spans.push([md.index, md.index + md[0].length]);
         add(md.index, md.index + md[0].length, "sl-dialogue");
       }
-      const inSpan = (i) => spans.some((sp) => i >= sp[0] && i < sp[1]);
+      const inSpan = (i2) => spans.some((sp) => i2 >= sp[0] && i2 < sp[1]);
       for (const s of nlp(text).json({ offset: true })) {
         const terms = [];
         for (const t of s.terms) {
@@ -5751,9 +5785,9 @@ var require_analyze = __commonJS({
         const t0 = terms[0], t1 = terms[1];
         if (VAGUE.has(t0.lw) && !(/^(this|that|these|those)$/.test(t0.lw) && t1 && /Noun|Adjective|Value|Cardinal/.test(t1.tags.join(" ")))) add(t0.from, t0.to, "sl-vague");
         let run = null, passive = false;
-        terms.forEach((t, i) => {
+        terms.forEach((t, i2) => {
           const stm = stemOf(t.lw);
-          if (stm && t.lw.replace(/[^a-z']/g, "").length >= RADAR_MIN) toks.push({ i: nTok + i, key: stm, from: t.from, to: t.to });
+          if (stm && t.lw.replace(/[^a-z']/g, "").length >= RADAR_MIN) toks.push({ i: nTok + i2, key: stm, from: t.from, to: t.to });
           const b = bucket(t.tags);
           if (b) add(t.from, t.to, "sl-" + b);
           if (b === "adv") nAdv++;
@@ -5762,9 +5796,9 @@ var require_analyze = __commonJS({
           if (stm) {
             stems.push(stm);
             blockStems.add(stm);
-            if (i < 4) openStems.push(stm);
+            if (i2 < 4) openStems.push(stm);
           }
-          if (!t.tags.includes("ProperNoun") && syllables2(t.lw) >= 3) nComplex++;
+          if (!t.tags.includes("ProperNoun") && syllables(t.lw) >= 3) nComplex++;
           const raw = text.slice(t.from, t.to);
           const isSpec = !/^i['\u2019]|^i$/.test(t.lw) && (t.tags.some((g) => SPEC_TAGS.has(g)) && (!t.tags.includes("Acronym") || /^[A-Z]{2,}$/.test(raw)) || /\d/.test(raw) && t.tags.some((g) => g === "Value" || g === "Cardinal" || g === "Money" || g === "Percent"));
           if (isSpec) {
@@ -5776,7 +5810,7 @@ var require_analyze = __commonJS({
           if (THIRD.has(t.lw)) nThird++;
           else if (SECOND.has(t.lw)) nSecond++;
           if (FILLER.has(t.lw)) add(t.from, t.to, "sl-filler");
-          const prev = terms[i - 1];
+          const prev = terms[i2 - 1];
           if (prev && prev.lw === t.lw && /^[a-z']+$/.test(t.lw) && t.lw !== "had" && t.lw !== "that" && !text.slice(prev.to, t.from).trim()) add(prev.from, t.to, "sl-repeat");
           if (t.lw === "which" && prev && /,\s*$/.test(text.slice(prev.to, t.from))) add(t.from, t.to, "sl-which");
           if (t.tags.includes("Passive") || run && t.tags.includes("Auxiliary")) {
@@ -5798,8 +5832,8 @@ var require_analyze = __commonJS({
         FILLER_PHRASES.lastIndex = 0;
         let m;
         while (m = FILLER_PHRASES.exec(stext)) add(sFrom + m.index, sFrom + m.index + m[0].length, "sl-filler");
-        for (let i = 0; i + 3 < terms.length; i++) {
-          const [a, b, c, d] = [terms[i], terms[i + 1], terms[i + 2], terms[i + 3]];
+        for (let i2 = 0; i2 + 3 < terms.length; i2++) {
+          const [a, b, c, d] = [terms[i2], terms[i2 + 1], terms[i2 + 2], terms[i2 + 3]];
           const ba = bucket(a.tags);
           if (!ba || ba === "conj" || ba !== bucket(b.tags) || ba !== bucket(d.tags)) continue;
           if (c.lw !== "and" && c.lw !== "or") continue;
@@ -5825,31 +5859,31 @@ var require_analyze = __commonJS({
           if (/["\u201c\u201d]/.test(ctx)) add(sFrom + m.index, sFrom + m.index + m[0].length, "sl-tagfancy");
         }
         if (/\?["\u201d\u2019')\]]*$/.test(stext) && !inSpan(sFrom + stext.lastIndexOf("?"))) add(sFrom, sTo, "sl-rhetq");
-        for (let i = 0; i < terms.length; ) {
-          const bk = bucket(terms[i].tags);
+        for (let i2 = 0; i2 < terms.length; ) {
+          const bk = bucket(terms[i2].tags);
           if (bk !== "adv" && bk !== "adj") {
-            i++;
+            i2++;
             continue;
           }
-          let j = i;
+          let j = i2;
           while (j + 1 < terms.length) {
             const n1 = terms[j + 1];
             if (bucket(n1.tags) === bk && /^[\s,]*$/.test(text.slice(terms[j].to, n1.from))) j++;
             else if ((n1.lw === "and" || n1.lw === "or") && terms[j + 2] && bucket(terms[j + 2].tags) === bk) j += 2;
             else break;
           }
-          const cnt = terms.slice(i, j + 1).filter((t) => bucket(t.tags) === bk).length;
-          if (cnt >= (bk === "adv" ? 2 : 3)) add(terms[i].from, terms[j].to, "sl-stack");
-          i = j + 1;
+          const cnt = terms.slice(i2, j + 1).filter((t) => bucket(t.tags) === bk).length;
+          if (cnt >= (bk === "adv" ? 2 : 3)) add(terms[i2].from, terms[j].to, "sl-stack");
+          i2 = j + 1;
         }
         if (words <= 8 && /^not\b/i.test(stext)) add(sFrom, sTo, "sl-negpar");
         if (prose) {
-          if (words >= VERY_LONG_WORDS2) add(sFrom, sTo, "sl-vlong");
-          else if (words >= LONG_WORDS2) add(sFrom, sTo, "sl-long");
+          if (words >= VERY_LONG_WORDS) add(sFrom, sTo, "sl-vlong");
+          else if (words >= LONG_WORDS) add(sFrom, sTo, "sl-long");
         }
         nTok += terms.length;
         nWords += words;
-        syl += (stext.match(/[A-Za-z]+/g) || []).reduce((n, w) => n + syllables2(w), 0);
+        syl += (stext.match(/[A-Za-z]+/g) || []).reduce((n, w) => n + syllables(w), 0);
         sents.push({ from: sFrom, to: sTo, words, text: stext, first: terms[0].lw, firstTo: terms[0].to, passive, stems: [...new Set(stems)], open: openStems, openTo: terms[Math.min(3, terms.length - 1)].to, link: LINKERS.has(terms[0].lw) || bucket(terms[0].tags) === "adv" });
       }
       PUNCT.lastIndex = 0;
@@ -5874,24 +5908,24 @@ var require_analyze = __commonJS({
       const outside = spans.reduce((t, sp) => t.slice(0, sp[0]) + " ".repeat(sp[1] - sp[0]) + t.slice(sp[1]), text);
       return { hits, sents, toks, nTok, nWords, nAdv, nPast, nThird, nSecond, nAdj, nComplex, nContr, nSpec, lws, stems: [...blockStems], tagPos, outsideWords: wordCount(outside), syl, dlg, dlgPara: /^\s*["“]/.test(text) };
     }
-    var meanOf2 = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    var meanOf = (a) => a.reduce((x2, y) => x2 + y, 0) / a.length;
     var sdOf = (a) => {
-      const m = meanOf2(a);
-      return Math.sqrt(meanOf2(a.map((x) => (x - m) ** 2)));
+      const m = meanOf(a);
+      return Math.sqrt(meanOf(a.map((x2) => (x2 - m) ** 2)));
     };
-    function lumpiness2(x, win = 10) {
+    function lumpiness(x2, win = 10) {
       const v = [];
-      for (let i = 0; i + win <= x.length; i += win) v.push(sdOf(x.slice(i, i + win)) ** 2);
-      if (v.length < 3 || !meanOf2(v)) return null;
-      return sdOf(v) / meanOf2(v);
+      for (let i2 = 0; i2 + win <= x2.length; i2 += win) v.push(sdOf(x2.slice(i2, i2 + win)) ** 2);
+      if (v.length < 3 || !meanOf(v)) return null;
+      return sdOf(v) / meanOf(v);
     }
-    function dfaExponent2(x) {
-      const N = x.length;
+    function dfaExponent(x2) {
+      const N = x2.length;
       if (N < 40) return null;
-      const mu = meanOf2(x);
+      const mu = meanOf(x2);
       const y = [];
       let c = 0;
-      for (const v of x) {
+      for (const v of x2) {
         c += v - mu;
         y.push(c);
       }
@@ -5900,19 +5934,19 @@ var require_analyze = __commonJS({
         const k = Math.floor(N / n);
         let F = 0;
         for (let b = 0; b < k; b++) {
-          const seg = y.slice(b * n, (b + 1) * n), tm = (n - 1) / 2, sm = meanOf2(seg);
+          const seg = y.slice(b * n, (b + 1) * n), tm = (n - 1) / 2, sm = meanOf(seg);
           let num = 0, den = 0;
-          for (let i = 0; i < n; i++) {
-            num += (i - tm) * (seg[i] - sm);
-            den += (i - tm) ** 2;
+          for (let i2 = 0; i2 < n; i2++) {
+            num += (i2 - tm) * (seg[i2] - sm);
+            den += (i2 - tm) ** 2;
           }
           const sl = num / den, ic = sm - sl * tm;
-          for (let i = 0; i < n; i++) F += (seg[i] - (sl * i + ic)) ** 2;
+          for (let i2 = 0; i2 < n; i2++) F += (seg[i2] - (sl * i2 + ic)) ** 2;
         }
         if (F > 0) pts.push([Math.log(n), Math.log(Math.sqrt(F / (k * n)))]);
       }
       if (pts.length < 4) return null;
-      const xm = meanOf2(pts.map((p) => p[0])), ym = meanOf2(pts.map((p) => p[1]));
+      const xm = meanOf(pts.map((p) => p[0])), ym = meanOf(pts.map((p) => p[1]));
       let nu = 0, de = 0;
       for (const [a, b] of pts) {
         nu += (a - xm) * (b - ym);
@@ -5920,20 +5954,20 @@ var require_analyze = __commonJS({
       }
       return nu / de;
     }
-    function mattr2(ws, win = 50) {
+    function mattr(ws, win = 50) {
       if (!ws.length) return 0;
       if (ws.length <= win) return new Set(ws).size / ws.length;
       const c = /* @__PURE__ */ new Map();
       let uniq = 0, sum = 0;
-      for (let i = 0; i < ws.length; i++) {
-        c.set(ws[i], (c.get(ws[i]) || 0) + 1);
-        if (c.get(ws[i]) === 1) uniq++;
-        if (i >= win) {
-          const o = ws[i - win];
+      for (let i2 = 0; i2 < ws.length; i2++) {
+        c.set(ws[i2], (c.get(ws[i2]) || 0) + 1);
+        if (c.get(ws[i2]) === 1) uniq++;
+        if (i2 >= win) {
+          const o = ws[i2 - win];
           c.set(o, c.get(o) - 1);
           if (c.get(o) === 0) uniq--;
         }
-        if (i >= win - 1) sum += uniq / win;
+        if (i2 >= win - 1) sum += uniq / win;
       }
       return sum / (ws.length - win + 1);
     }
@@ -5941,7 +5975,7 @@ var require_analyze = __commonJS({
     var CACHE_CHARS = 2e6;
     var cacheChars = 0;
     var memo = { text: null, result: null };
-    function analyzeDoc2(nlp, text) {
+    function analyzeDoc(nlp, text) {
       if (memo.text === text) return memo.result;
       const hits = [], sents = [], paras = [], allLws = [], tagRuns = [];
       let words = 0, adv = 0, syl = 0, dlgWords = 0, dlgParas = 0, tokBase = 0, past = 0, third = 0, second = 0, adj = 0, complex = 0, contr = 0, spec = 0, headings = 0, lists = 0;
@@ -5994,95 +6028,95 @@ var require_analyze = __commonJS({
           seen.set(t.key, { ...t, flagged: true });
         } else seen.set(t.key, { ...t, flagged: false });
       }
-      for (let i = 0; i < sents.length; ) {
-        let j = i;
-        while (j + 1 < sents.length && sents[j + 1].b === sents[i].b && sents[j + 1].first === sents[i].first) j++;
-        if (j - i + 1 >= OPENER_RUN) for (let k = i; k <= j; k++) flag(sents[k].from, sents[k].firstTo, "sl-opener", sents[k].b);
-        i = j + 1;
+      for (let i2 = 0; i2 < sents.length; ) {
+        let j = i2;
+        while (j + 1 < sents.length && sents[j + 1].b === sents[i2].b && sents[j + 1].first === sents[i2].first) j++;
+        if (j - i2 + 1 >= OPENER_RUN) for (let k = i2; k <= j; k++) flag(sents[k].from, sents[k].firstTo, "sl-opener", sents[k].b);
+        i2 = j + 1;
       }
       let longestEven = 0;
-      for (let i = 0; i < sents.length; ) {
-        let j = i, lo = sents[i].words, hi = lo;
-        while (j + 1 < sents.length && sents[j + 1].b === sents[i].b) {
+      for (let i2 = 0; i2 < sents.length; ) {
+        let j = i2, lo = sents[i2].words, hi = lo;
+        while (j + 1 < sents.length && sents[j + 1].b === sents[i2].b) {
           const w = sents[j + 1].words, nlo = Math.min(lo, w), nhi = Math.max(hi, w);
           if (nlo < 6 || nhi / nlo > 1.3) break;
           lo = nlo;
           hi = nhi;
           j++;
         }
-        if (j - i + 1 >= EVEN_RUN && lo >= 6) {
-          longestEven = Math.max(longestEven, j - i + 1);
-          for (let k = i; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-even", sents[k].b);
-          i = j + 1;
-        } else i++;
+        if (j - i2 + 1 >= EVEN_RUN && lo >= 6) {
+          longestEven = Math.max(longestEven, j - i2 + 1);
+          for (let k = i2; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-even", sents[k].b);
+          i2 = j + 1;
+        } else i2++;
       }
       let zigzags = 0;
-      for (let i = 0; i + 1 < sents.length; ) {
-        let j = i, sign = 0;
+      for (let i2 = 0; i2 + 1 < sents.length; ) {
+        let j = i2, sign = 0;
         while (j + 1 < sents.length) {
           const d = sents[j + 1].words - sents[j].words;
           if (Math.abs(d) < ZIGZAG_DIFF || sign && Math.sign(d) === sign) break;
           sign = Math.sign(d);
           j++;
         }
-        if (j - i + 1 >= ZIGZAG_RUN) {
+        if (j - i2 + 1 >= ZIGZAG_RUN) {
           zigzags++;
-          for (let k = i; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-zigzag", sents[k].b);
-          i = j + 1;
-        } else i = Math.max(j, i + 1);
+          for (let k = i2; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-zigzag", sents[k].b);
+          i2 = j + 1;
+        } else i2 = Math.max(j, i2 + 1);
       }
-      const punch = paras.map((p, i) => p.sents === 1 && p.words <= SHORT_PARA_WORDS ? i : -1).filter((i) => i >= 0);
-      for (let i = 0; i < punch.length; ) {
-        let j = i, gap = null;
+      const punch = paras.map((p, i2) => p.sents === 1 && p.words <= SHORT_PARA_WORDS ? i2 : -1).filter((i2) => i2 >= 0);
+      for (let i2 = 0; i2 < punch.length; ) {
+        let j = i2, gap = null;
         while (j + 1 < punch.length) {
           const g = punch[j + 1] - punch[j];
           if (g < 2 || gap !== null && Math.abs(g - gap) > 1) break;
           gap = g;
           j++;
         }
-        if (j - i + 1 >= METRO_RUN) {
-          for (let k = i; k <= j; k++) flag(paras[punch[k]].from, paras[punch[k]].to, "sl-metro", paras[punch[k]].b);
-          i = j + 1;
-        } else i++;
+        if (j - i2 + 1 >= METRO_RUN) {
+          for (let k = i2; k <= j; k++) flag(paras[punch[k]].from, paras[punch[k]].to, "sl-metro", paras[punch[k]].b);
+          i2 = j + 1;
+        } else i2++;
       }
-      for (let i = 0; i < sents.length; ) {
-        let j = i;
-        if (sents[i].words > SHORT_SENT2) {
-          i++;
+      for (let i2 = 0; i2 < sents.length; ) {
+        let j = i2;
+        if (sents[i2].words > SHORT_SENT) {
+          i2++;
           continue;
         }
-        while (j + 1 < sents.length && sents[j + 1].b === sents[i].b && sents[j + 1].words <= SHORT_SENT2) j++;
-        if (j - i + 1 >= STACC_RUN) for (let k = i; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-stacc", sents[k].b);
-        i = j + 1;
+        while (j + 1 < sents.length && sents[j + 1].b === sents[i2].b && sents[j + 1].words <= SHORT_SENT) j++;
+        if (j - i2 + 1 >= STACC_RUN) for (let k = i2; k <= j; k++) flag(sents[k].from, sents[k].to, "sl-stacc", sents[k].b);
+        i2 = j + 1;
       }
-      for (let i = 0; i < paras.length; ) {
-        const w0 = sents[paras[i].firstSent] && sents[paras[i].firstSent].first;
-        let j = i;
+      for (let i2 = 0; i2 < paras.length; ) {
+        const w0 = sents[paras[i2].firstSent] && sents[paras[i2].firstSent].first;
+        let j = i2;
         while (w0 && j + 1 < paras.length && sents[paras[j + 1].firstSent] && sents[paras[j + 1].firstSent].first === w0) j++;
-        if (j - i + 1 >= PARAOPEN_RUN) for (let k = i; k <= j; k++) {
+        if (j - i2 + 1 >= PARAOPEN_RUN) for (let k = i2; k <= j; k++) {
           const s0 = sents[paras[k].firstSent];
           flag(s0.from, s0.firstTo, "sl-paraopen", paras[k].b);
         }
-        i = j + 1;
+        i2 = j + 1;
       }
-      const pre = (x) => x.slice(0, 5);
-      for (let i = 1, seen2 = new Set((sents[0] ? sents[0].stems : []).map(pre)); i < sents.length; i++) {
-        const s0 = sents[i];
-        if (s0.b !== sents[i - 1].b) {
+      const pre = (x2) => x2.slice(0, 5);
+      for (let i2 = 1, seen2 = new Set((sents[0] ? sents[0].stems : []).map(pre)); i2 < sents.length; i2++) {
+        const s0 = sents[i2];
+        if (s0.b !== sents[i2 - 1].b) {
           seen2 = new Set(s0.stems.map(pre));
           continue;
         }
-        if (s0.words >= 8 && sents[i - 1].words >= 5 && !s0.link && s0.open.length && seen2.size >= 4 && !s0.open.some((x) => seen2.has(pre(x)))) flag(s0.from, s0.openTo, "sl-jump", s0.b);
-        for (const x of s0.stems) seen2.add(pre(x));
+        if (s0.words >= 8 && sents[i2 - 1].words >= 5 && !s0.link && s0.open.length && seen2.size >= 4 && !s0.open.some((x2) => seen2.has(pre(x2)))) flag(s0.from, s0.openTo, "sl-jump", s0.b);
+        for (const x2 of s0.stems) seen2.add(pre(x2));
       }
-      for (let i = 0; i < paras.length; ) {
-        if (!paras[i].dlg) {
-          i++;
+      for (let i2 = 0; i2 < paras.length; ) {
+        if (!paras[i2].dlg) {
+          i2++;
           continue;
         }
-        let j = i;
+        let j = i2;
         while (j + 1 < paras.length && paras[j + 1].dlg && paras[j + 1].b === paras[j].b + 1) j++;
-        const run = paras.slice(i, j + 1);
+        const run = paras.slice(i2, j + 1);
         let k = 0;
         while (k < run.length) {
           if (!run[k].tags.length) {
@@ -6105,7 +6139,7 @@ var require_analyze = __commonJS({
           if (e - k + 1 >= TALK_RUN) for (let q = k; q <= e; q++) flag(run[q].from, run[q].to, "sl-talk", run[q].b);
           k = e + 1;
         }
-        i = j + 1;
+        i2 = j + 1;
       }
       const lens = sents.map((s) => s.words);
       const mean = lens.length ? lens.reduce((a, b) => a + b, 0) / lens.length : 0;
@@ -6142,13 +6176,13 @@ var require_analyze = __commonJS({
         pastPct: words ? 100 * past / words : 0,
         thirdPct: words ? 100 * third / words : 0,
         secondPct: words ? 100 * second / words : 0,
-        lumpiness: lumpiness2(lens),
-        pacing: dfaExponent2(lens),
-        mattr: mattr2(allLws),
+        lumpiness: lumpiness(lens),
+        pacing: dfaExponent(lens),
+        mattr: mattr(allLws),
         complexPct: words ? 100 * complex / words : 0,
         fog: sents.length && words ? 0.4 * (words / sents.length + 100 * complex / words) : 0,
         adjPct: words ? 100 * adj / words : 0,
-        shortPct: sents.length ? 100 * sents.filter((x) => x.words <= SHORT_SENT2).length / sents.length : 0,
+        shortPct: sents.length ? 100 * sents.filter((x2) => x2.words <= SHORT_SENT).length / sents.length : 0,
         paraCV: paras.length > 1 ? Math.sqrt(paras.reduce((a, p) => a + (p.words - words / paras.length) ** 2, 0) / paras.length) / (words / paras.length) : 0,
         longestPara: paras.reduce((a, p) => Math.max(a, p.words), 0),
         headingsPer1000: words ? 1e3 * headings / words : 0,
@@ -6159,7 +6193,7 @@ var require_analyze = __commonJS({
           if (paras.length < 2 || paras[0].words < 15 || paras[paras.length - 1].words < 15) return 0;
           const a0 = paras[0].stems, z = paras[paras.length - 1].stems;
           let both = 0;
-          for (const x of a0) if (z.has(x)) both++;
+          for (const x2 of a0) if (z.has(x2)) both++;
           const un = a0.size + z.size - both;
           return un ? both / un : 0;
         })()
@@ -6168,7 +6202,7 @@ var require_analyze = __commonJS({
       memo = { text, result };
       return result;
     }
-    module2.exports = { analyzeDoc: analyzeDoc2, lumpiness: lumpiness2, dfaExponent: dfaExponent2, mattr: mattr2, syllables: syllables2, frontmatterEnd: frontmatterEnd2, meanOf: meanOf2, LONG_WORDS: LONG_WORDS2, VERY_LONG_WORDS: VERY_LONG_WORDS2, SHORT_SENT: SHORT_SENT2 };
+    module2.exports = { analyzeDoc, lumpiness, dfaExponent, mattr, syllables, frontmatterEnd, meanOf, LONG_WORDS, VERY_LONG_WORDS, SHORT_SENT };
   }
 });
 
@@ -6176,8 +6210,8 @@ var require_analyze = __commonJS({
 var require_registry = __commonJS({
   "engine/registry.js"(exports2, module2) {
     "use strict";
-    var RULES_VERSION2 = 4;
-    var ITEMS2 = [
+    var RULES_VERSION = 4;
+    var ITEMS = [
       ["Syntax", [
         ["sl-noun", "Nouns and pronouns", "#4f9dde", "People, places, things, and the words that stand in for them."],
         ["sl-verb", "Verbs", "#4caf7d", "Actions and states, including helpers like is, was, will."],
@@ -6243,18 +6277,18 @@ var require_registry = __commonJS({
         ["sl-filter", "Filter words (saw, felt, noticed)", "#4f9dde", "Narration that reports a perception instead of giving it."]
       ]]
     ];
-    var LABEL2 = {};
-    var HELP2 = {};
-    for (const [, rows] of ITEMS2) for (const [cls, label, , help] of rows) {
-      LABEL2[cls] = label;
-      HELP2[cls] = help;
+    var LABEL = {};
+    var HELP = {};
+    for (const [, rows] of ITEMS) for (const [cls, label, , help] of rows) {
+      LABEL[cls] = label;
+      HELP[cls] = help;
     }
-    var SYNTAX2 = /^sl-(noun|verb|adj|adv|conj)$/;
+    var SYNTAX = /^sl-(noun|verb|adj|adv|conj)$/;
     var STORY_ONLY = ["sl-dialogue", "sl-tagfancy", "sl-tagadv", "sl-tagrun", "sl-dlgsemi", "sl-talk", "sl-stock", "sl-person", "sl-filter", "sl-closer"];
     var ESSAY_ONLY = ["sl-throat", "sl-road", "sl-concede", "sl-nom", "sl-uncontr", "sl-jump"];
-    var MODE_HIDES2 = { story: ESSAY_ONLY, essay: STORY_ONLY };
-    var FLAG_CLASSES2 = ITEMS2.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX2.test(c));
-    module2.exports = { RULES_VERSION: RULES_VERSION2, ITEMS: ITEMS2, LABEL: LABEL2, HELP: HELP2, SYNTAX: SYNTAX2, STORY_ONLY, ESSAY_ONLY, MODE_HIDES: MODE_HIDES2, FLAG_CLASSES: FLAG_CLASSES2 };
+    var MODE_HIDES = { story: ESSAY_ONLY, essay: STORY_ONLY };
+    var FLAG_CLASSES = ITEMS.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX.test(c));
+    module2.exports = { RULES_VERSION, ITEMS, LABEL, HELP, SYNTAX, STORY_ONLY, ESSAY_ONLY, MODE_HIDES, FLAG_CLASSES };
     var CATEGORY_OVERRIDES = { "sl-misused": "grammar" };
     var categoryOf = (cls) => CATEGORY_OVERRIDES[cls] || "style";
     module2.exports.categoryOf = categoryOf;
@@ -6265,10 +6299,10 @@ var require_registry = __commonJS({
 var require_profile = __commonJS({
   "engine/profile.js"(exports2, module2) {
     "use strict";
-    var { RULES_VERSION: RULES_VERSION2, FLAG_CLASSES: FLAG_CLASSES2 } = require_registry();
-    var PROFILE_STATS2 = ["avgSentence", "variation", "lumpiness", "pacing", "grade", "adverbPct", "passivePct", "dialogueParaPct", "dialogueWordPct", "longestEven", "pastPct", "thirdPct", "secondPct", "mattr", "fog", "complexPct", "adjPct", "shortPct", "paraCV", "longestPara", "headingsPer1000", "listPer1000", "contractPer100", "specificsPer100", "openClose"];
+    var { RULES_VERSION, FLAG_CLASSES } = require_registry();
+    var PROFILE_STATS = ["avgSentence", "variation", "lumpiness", "pacing", "grade", "adverbPct", "passivePct", "dialogueParaPct", "dialogueWordPct", "longestEven", "pastPct", "thirdPct", "secondPct", "mattr", "fog", "complexPct", "adjPct", "shortPct", "paraCV", "longestPara", "headingsPer1000", "listPer1000", "contractPer100", "specificsPer100", "openClose"];
     var DETECT = ["pastPct", "thirdPct", "secondPct", "dialogueParaPct", "grade", "rate:sl-filter"];
-    function classify2(a, profiles) {
+    function classify(a, profiles) {
       const w = a.stats.words;
       if (w < 150 || !profiles.essay || !profiles.story) return null;
       const vals = { pastPct: a.stats.pastPct, thirdPct: a.stats.thirdPct, secondPct: a.stats.secondPct, dialogueParaPct: a.stats.dialogueParaPct, grade: a.stats.grade, "rate:sl-filter": (a.counts["sl-filter"] || 0) * 1e3 / w };
@@ -6282,20 +6316,123 @@ var require_profile = __commonJS({
       const pStory = 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, ll.story - ll.essay))));
       return { label: pStory >= 0.5 ? "story" : "essay", p: Math.max(pStory, 1 - pStory) };
     }
-    function quant2(arr) {
+    function quant(arr) {
       const v = [...arr].sort((a, b) => a - b);
       const q = (p) => v[Math.min(v.length - 1, Math.floor(p * v.length))];
       const mean = v.reduce((a, b) => a + b, 0) / v.length;
       const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length);
       return { p10: q(0.1), p90: q(0.9), mean, sd };
     }
-    function buildProfile2(kind, folder, rows) {
+    function buildProfile(kind, folder, rows) {
       const metrics = {};
-      for (const k of PROFILE_STATS2) metrics[k] = quant2(rows.map((a) => a.stats[k]).filter((v) => Number.isFinite(v)));
-      for (const c of FLAG_CLASSES2) metrics["rate:" + c] = quant2(rows.map((a) => (a.counts[c] || 0) * 1e3 / a.stats.words));
-      return { kind, folder, built: (/* @__PURE__ */ new Date()).toISOString(), rules: RULES_VERSION2, n: rows.length, metrics };
+      for (const k of PROFILE_STATS) metrics[k] = quant(rows.map((a) => a.stats[k]).filter((v) => Number.isFinite(v)));
+      for (const c of FLAG_CLASSES) metrics["rate:" + c] = quant(rows.map((a) => (a.counts[c] || 0) * 1e3 / a.stats.words));
+      return { kind, folder, built: (/* @__PURE__ */ new Date()).toISOString(), rules: RULES_VERSION, n: rows.length, metrics };
     }
-    module2.exports = { PROFILE_STATS: PROFILE_STATS2, DETECT, classify: classify2, quant: quant2, buildProfile: buildProfile2 };
+    module2.exports = { PROFILE_STATS, DETECT, classify, quant, buildProfile };
+  }
+});
+
+// engine/signals.js
+var require_signals = __commonJS({
+  "engine/signals.js"(exports2, module2) {
+    "use strict";
+    var { STORY_ONLY, ESSAY_ONLY } = require_registry();
+    var SKIP = /^sl-(noun|verb|adj|adv|conj|dialogue|spec|radar|passive)$/;
+    var PLAIN_MIN_HITS = 3;
+    function selectSignals(a, mode, profile) {
+      const W = a.stats.words, kw = W / 1e3;
+      const hidden = mode === "all" ? [] : mode === "story" ? ESSAY_ONLY : STORY_ONLY;
+      const mark = (key, v) => {
+        const p = profile && profile.metrics[key];
+        if (!p || !Number.isFinite(v)) return null;
+        return { lo: p.p10, hi: p.p90, st: v < p.p10 ? "lo" : v > p.p90 ? "hi" : "ok" };
+      };
+      const rows = [];
+      for (const cls of Object.keys(a.counts)) {
+        if (SKIP.test(cls) || hidden.includes(cls)) continue;
+        const n = a.counts[cls], rate = W ? n / kw : 0, u = mark("rate:" + cls, rate);
+        rows.push({ cls, n, paras: a.paraHits[cls] || 0, rate, u });
+      }
+      const interesting = rows.filter((r) => r.u ? r.u.st === "hi" : r.n >= PLAIN_MIN_HITS).sort((x2, y) => (y.u ? y.rate / (y.u.hi || 0.1) : 1) - (x2.u ? x2.rate / (x2.u.hi || 0.1) : 1));
+      return { rows, interesting, mark };
+    }
+    module2.exports = { selectSignals, SKIP, PLAIN_MIN_HITS };
+  }
+});
+
+// engine/proof.js
+var require_proof = __commonJS({
+  "engine/proof.js"(exports2, module2) {
+    "use strict";
+    var { ITEMS, LABEL, HELP } = require_registry();
+    var { selectSignals } = require_signals();
+    var { analyzeDoc } = require_analyze();
+    var nlp = require_nlp();
+    var GROUP_OF = {};
+    for (const [title, rows] of ITEMS) for (const [cls] of rows) GROUP_OF[cls] = title;
+    var CHECKS = [
+      ...ITEMS.filter(([t]) => t !== "Syntax").map(([title, rows]) => [title, rows.map(([cls, label, , help]) => [cls, label.split(" (")[0], help])]),
+      ["Proofreader", [["sl-lint", "Wording notes", 'Wording, redundancy and readability notes from the spelling and grammar checker, like "all of the" for "all the".']]]
+    ];
+    var DEFAULTS = {
+      cats: { spelling: true, grammar: true, style: true },
+      off: [],
+      // blue checks turned off for good: never run
+      muted: [],
+      // blue checks hidden for now: still counted, not drawn
+      ignored: [],
+      // marks dismissed: "rule|text" for a lint hit, the check's class for a style one
+      profile: null,
+      // the usual-range profile for this note, when there is one
+      head: -1
+      // caret position, so the word being typed is not called a typo
+    };
+    function collectMarks(text, config = {}, lintHits = [], analysis = null) {
+      const cfg = { ...DEFAULTS, ...config, cats: { ...DEFAULTS.cats, ...config.cats || {} } };
+      const ignored = new Set(cfg.ignored), off = new Set(cfg.off), muted = new Set(cfg.muted);
+      const items = [], counts = {}, summary = { spelling: 0, grammar: 0, style: 0 };
+      if (cfg.cats.style) {
+        const a = analysis || analyzeDoc(nlp, text);
+        const { interesting } = selectSignals(a, "all", cfg.profile);
+        const flagged = new Set(interesting.filter((r) => GROUP_OF[r.cls] && GROUP_OF[r.cls] !== "Syntax").map((r) => r.cls));
+        for (const h of a.hits) {
+          if (!flagged.has(h.cls) || ignored.has(h.cls) || off.has(h.cls) || h.to <= h.from || h.to > text.length) continue;
+          counts[h.cls] = (counts[h.cls] || 0) + 1;
+          if (muted.has(h.cls)) continue;
+          items.push({ from: h.from, to: h.to, cat: "style", cls: h.cls, rule: h.cls, label: LABEL[h.cls], message: HELP[h.cls], suggestions: [], text: text.slice(h.from, h.to) });
+          summary.style++;
+        }
+      }
+      for (const h of lintHits) {
+        const cat = h.category === "spelling" ? "spelling" : h.category === "grammar" ? "grammar" : "style";
+        if (!cfg.cats[cat] || h.to <= h.from || h.to > text.length) continue;
+        if (cat === "style") {
+          if (off.has(h.cls)) continue;
+          counts[h.cls] = (counts[h.cls] || 0) + 1;
+          if (muted.has(h.cls)) continue;
+        }
+        const word = text.slice(h.from, h.to);
+        if (ignored.has(h.rule + "|" + word)) continue;
+        if (cat === "spelling" && cfg.head >= h.from && cfg.head <= h.to) continue;
+        items.push({ from: h.from, to: h.to, cat, cls: h.cls, rule: h.rule, label: cat === "spelling" ? "Spelling" : cat === "grammar" ? "Grammar" : "Style", message: h.message, suggestions: h.suggestions || [], text: word });
+        summary[cat]++;
+      }
+      items.sort((a, b) => a.from - b.from || a.to - b.to);
+      return { items, counts, summary };
+    }
+    function suggestionEdit(item, s, docText) {
+      if (item.to > docText.length || docText.slice(item.from, item.to) !== item.text) return null;
+      let { from, to } = item, insert = s.text;
+      if (s.kind === "remove") {
+        insert = "";
+        if (docText.slice(from - 1, from) === " " && /[\s.,;:!?)]|^$/.test(docText.slice(to, to + 1))) from -= 1;
+      } else if (s.kind === "insert") {
+        from = to;
+      }
+      return { from, to, insert };
+    }
+    module2.exports = { CHECKS, GROUP_OF, DEFAULTS, collectMarks, suggestionEdit };
   }
 });
 
@@ -6307,117 +6444,3748 @@ var require_engine = __commonJS({
     var A = require_analyze();
     var R = require_registry();
     var P = require_profile();
-    var { SYNTAX: SYNTAX2 } = R;
-    function describeAt2(a, from, to) {
+    var G = require_signals();
+    var PR = require_proof();
+    var { SYNTAX } = R;
+    function describeAt(a, from, to) {
       const hit = a.hits.filter((h) => from === to ? h.from <= from && h.to >= from : h.to > from && h.from < to);
-      const sent = a.sents.find((x) => x.from <= to && x.to >= from);
+      const sent = a.sents.find((x2) => x2.from <= to && x2.to >= from);
       const para = a.paras.find((p) => p.from <= to && p.to >= from);
       return {
-        tags: [...new Set(hit.filter((h) => SYNTAX2.test(h.cls)).map((h) => h.cls))],
-        flags: [...new Set(hit.filter((h) => !SYNTAX2.test(h.cls)).map((h) => h.cls))],
+        tags: [...new Set(hit.filter((h) => SYNTAX.test(h.cls)).map((h) => h.cls))],
+        flags: [...new Set(hit.filter((h) => !SYNTAX.test(h.cls)).map((h) => h.cls))],
         sent,
         para
       };
     }
     var analyze = (text) => A.analyzeDoc(nlp, text);
-    module2.exports = { nlp, analyze, describeAt: describeAt2, ...A, ...R, ...P };
+    module2.exports = { nlp, analyze, describeAt, ...A, ...R, ...P, ...G, ...PR };
   }
 });
 
-// src/color.js
-var require_color = __commonJS({
-  "src/color.js"(exports2, module2) {
-    "use strict";
-    var toRgb2 = (h) => [1, 3, 5].map((i) => parseInt(h.replace("#", "").slice(i - 1, i + 1), 16) / 255);
-    var lumOf2 = (rgb) => {
-      const f = (c) => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
-    };
-    var contrastOf2 = (a, b) => {
-      const x = lumOf2(toRgb2(a)), y = lumOf2(toRgb2(b));
-      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-    };
-    function toHsl2([r, g, b]) {
-      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
-      if (!d) return [0, 0, l];
-      const sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
-      const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-      return [h * 60, sat, l];
+// src/marks.js
+var require_marks = __commonJS({
+  "src/marks.js"(exports2, module2) {
+    var { Decoration, ViewPlugin, EditorView } = require("@codemirror/view");
+    var { StateEffect } = require("@codemirror/state");
+    var E2 = require_engine();
+    var MAX_CHARS = 4e5;
+    var STYLE_DELAY = 450;
+    var LINT_DELAY = 900;
+    var CLASS = { spelling: "bp bp-spell", grammar: "bp bp-gram", style: "bp bp-note" };
+    var refresh2 = StateEffect.define();
+    function marksExtension2(plugin) {
+      const view = ViewPlugin.fromClass(class {
+        constructor(v) {
+          this.v = v;
+          this.decorations = Decoration.none;
+          this.items = [];
+          this.version = 0;
+          this.lintVersion = -1;
+          this.lintHits = [];
+          this.styleTimer = null;
+          this.lintTimer = null;
+          this.schedule(0);
+        }
+        update(u) {
+          if (u.docChanged) {
+            this.version++;
+            this.decorations = this.decorations.map(u.changes);
+            this.items = this.items.map((i2) => ({ ...i2, from: u.changes.mapPos(i2.from, 1), to: u.changes.mapPos(i2.to, -1) })).filter((i2) => i2.to > i2.from);
+          }
+          const poked = u.transactions.some((t) => t.effects.some((e) => e.is(refresh2)));
+          if (u.docChanged || poked) this.schedule(u.docChanged && !poked ? STYLE_DELAY : 0);
+        }
+        schedule(delay) {
+          clearTimeout(this.styleTimer);
+          clearTimeout(this.lintTimer);
+          if (!plugin.opts.on) {
+            this.decorations = Decoration.none;
+            this.items = [];
+            plugin.onMarks(this.v, { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } });
+            return;
+          }
+          this.styleTimer = setTimeout(() => this.build(), delay);
+          if (plugin.lintReady() && (plugin.opts.cats.spelling || plugin.opts.cats.grammar)) this.lintTimer = setTimeout(() => this.runLint(), Math.max(delay, LINT_DELAY));
+        }
+        async runLint() {
+          const v = this.version, text = this.v.state.doc.toString();
+          if (text.length > MAX_CHARS) return;
+          try {
+            this.lintHits = await plugin.lint(text);
+            this.lintVersion = v;
+          } catch (e) {
+            plugin.logError("lint", e);
+            this.lintHits = [];
+            this.lintVersion = -1;
+          }
+          if (this.version === v) this.build();
+        }
+        build() {
+          const doc = this.v.state.doc, text = doc.toString();
+          let result = { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } };
+          try {
+            if (text.length <= MAX_CHARS) {
+              const a = E2.analyze(text);
+              const head = this.v.hasFocus ? this.v.state.selection.main.head : -1;
+              const o = plugin.opts;
+              result = E2.collectMarks(text, { cats: o.cats, off: o.off, muted: o.muted, ignored: o.ignored, profile: plugin.profileFor(a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
+            }
+          } catch (e) {
+            plugin.logError("paint", e);
+          }
+          this.items = result.items;
+          this.decorations = Decoration.set(result.items.map((i2) => Decoration.mark({ class: CLASS[i2.cat], attributes: { title: i2.message } }).range(i2.from, i2.to)), true);
+          plugin.onMarks(this.v, result);
+        }
+        destroy() {
+          clearTimeout(this.styleTimer);
+          clearTimeout(this.lintTimer);
+        }
+      }, { decorations: (v) => v.decorations });
+      const tap = EditorView.domEventHandlers({
+        click(e, v) {
+          const pl = v.plugin(view);
+          if (!pl || !plugin.opts.on || !pl.items.length) return false;
+          const pos = v.posAtCoords({ x: e.clientX, y: e.clientY });
+          if (pos == null) return false;
+          const hit = pl.items.filter((i2) => pos >= i2.from && pos <= i2.to).sort((a2, b2) => a2.to - a2.from - (b2.to - b2.from))[0];
+          if (!hit) return false;
+          const a = v.coordsAtPos(hit.from), b = v.coordsAtPos(hit.to) || a;
+          if (!a) return false;
+          plugin.showCard(v, hit, { left: a.left, right: b.right, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) });
+          return false;
+        }
+      });
+      return [view, tap];
     }
-    function fromHsl2(h, sat, l) {
-      const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2;
-      const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-      return "#" + [r + m, g + m, b + m].map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, "0")).join("");
+    function applySuggestion2(v, item, s) {
+      const edit = E2.suggestionEdit(item, s, v.state.doc.toString());
+      if (!edit) return false;
+      v.dispatch({ changes: edit, selection: { anchor: edit.from + edit.insert.length }, userEvent: "input.complete" });
+      return true;
     }
-    function fitColor2(hex, bg, min = 4.5) {
-      const [h, sat, l0] = toHsl2(toRgb2(hex));
-      const darkBg = lumOf2(toRgb2(bg)) < 0.4;
-      let l = l0, out = hex;
-      for (let i = 0; i < 40 && contrastOf2(out, bg) < min; i++) {
-        l = darkBg ? Math.min(0.92, l + 0.02) : Math.max(0.08, l - 0.02);
-        out = fromHsl2(h, sat, l);
+    module2.exports = { marksExtension: marksExtension2, applySuggestion: applySuggestion2, refresh: refresh2 };
+  }
+});
+
+// node_modules/harper.js/dist/BinaryModule-S5UABkWQ.js
+function get_default_lint_config$1() {
+  const ret = wasm$1.get_default_lint_config();
+  return ret;
+}
+function get_default_lint_config_as_json$1() {
+  let deferred1_0;
+  let deferred1_1;
+  try {
+    const ret = wasm$1.get_default_lint_config_as_json();
+    deferred1_0 = ret[0];
+    deferred1_1 = ret[1];
+    return getStringFromWasm0$1(ret[0], ret[1]);
+  } finally {
+    wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+  }
+}
+function setup$1() {
+  wasm$1.setup();
+}
+function to_title_case$1(text) {
+  let deferred2_0;
+  let deferred2_1;
+  try {
+    const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN$1;
+    const ret = wasm$1.to_title_case(ptr0, len0);
+    deferred2_0 = ret[0];
+    deferred2_1 = ret[1];
+    return getStringFromWasm0$1(ret[0], ret[1]);
+  } finally {
+    wasm$1.__wbindgen_free(deferred2_0, deferred2_1, 1);
+  }
+}
+function __wbg_get_imports$1() {
+  const import0 = {
+    __proto__: null,
+    __wbg_Error_30c8987f7c2ed4e2: function(arg0, arg1) {
+      const ret = Error(getStringFromWasm0$1(arg0, arg1));
+      return ret;
+    },
+    __wbg_String_8564e559799eccda: function(arg0, arg1) {
+      const ret = String(arg1);
+      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN$1;
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_boolean_get_5b446f51afd21013: function(arg0) {
+      const v = arg0;
+      const ret = typeof v === "boolean" ? v : void 0;
+      return isLikeNone$1(ret) ? 16777215 : ret ? 1 : 0;
+    },
+    __wbg___wbindgen_debug_string_4687d8d8c2017d52: function(arg0, arg1) {
+      const ret = debugString$1(arg1);
+      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN$1;
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_is_function_1f9d30630b8b1d3d: function(arg0) {
+      const ret = typeof arg0 === "function";
+      return ret;
+    },
+    __wbg___wbindgen_is_object_3c45d4f2dde4e749: function(arg0) {
+      const val = arg0;
+      const ret = typeof val === "object" && val !== null;
+      return ret;
+    },
+    __wbg___wbindgen_is_string_90b56bc79aad6f6c: function(arg0) {
+      const ret = typeof arg0 === "string";
+      return ret;
+    },
+    __wbg___wbindgen_jsval_loose_eq_677f21e468d6b461: function(arg0, arg1) {
+      const ret = arg0 == arg1;
+      return ret;
+    },
+    __wbg___wbindgen_number_get_2e0e7dee9f701a71: function(arg0, arg1) {
+      const obj = arg1;
+      const ret = typeof obj === "number" ? obj : void 0;
+      getDataViewMemory0$1().setFloat64(arg0 + 8 * 1, isLikeNone$1(ret) ? 0 : ret, true);
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, !isLikeNone$1(ret), true);
+    },
+    __wbg___wbindgen_string_get_0380ccaa2f57f0d9: function(arg0, arg1) {
+      const obj = arg1;
+      const ret = typeof obj === "string" ? obj : void 0;
+      var ptr1 = isLikeNone$1(ret) ? 0 : passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+      var len1 = WASM_VECTOR_LEN$1;
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_throw_41e9ee4f547fc59a: function(arg0, arg1) {
+      throw new Error(getStringFromWasm0$1(arg0, arg1));
+    },
+    __wbg_call_6137034ef55c9d0f: function() {
+      return handleError$1(function(arg0, arg1) {
+        const ret = arg0.call(arg1);
+        return ret;
+      }, arguments);
+    },
+    __wbg_done_b41a1d26cdb37fb6: function(arg0) {
+      const ret = arg0.done;
+      return ret;
+    },
+    __wbg_entries_fb6397112b1de25f: function(arg0) {
+      const ret = Object.entries(arg0);
+      return ret;
+    },
+    __wbg_error_757e9472f8410341: function(arg0, arg1) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.error(getStringFromWasm0$1(arg0, arg1));
+      } finally {
+        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);
       }
-      return out;
+    },
+    __wbg_getRandomValues_973dabfb0ad1769f: function() {
+      return handleError$1(function(arg0, arg1) {
+        globalThis.crypto.getRandomValues(getArrayU8FromWasm0$1(arg0, arg1));
+      }, arguments);
+    },
+    __wbg_getRandomValues_a608c4436c19407a: function() {
+      return handleError$1(function(arg0, arg1) {
+        globalThis.crypto.getRandomValues(getArrayU8FromWasm0$1(arg0, arg1));
+      }, arguments);
+    },
+    __wbg_getTime_f5a55efff2585d5d: function(arg0) {
+      const ret = arg0.getTime();
+      return ret;
+    },
+    __wbg_get_658f6698067d9515: function() {
+      return handleError$1(function(arg0, arg1) {
+        const ret = Reflect.get(arg0, arg1);
+        return ret;
+      }, arguments);
+    },
+    __wbg_get_6c896e0571ddae51: function(arg0, arg1) {
+      const ret = arg0[arg1 >>> 0];
+      return ret;
+    },
+    __wbg_get_unchecked_288889d017702237: function(arg0, arg1) {
+      const ret = arg0[arg1 >>> 0];
+      return ret;
+    },
+    __wbg_instanceof_ArrayBuffer_a99f175873e5d9b8: function(arg0) {
+      let result;
+      try {
+        result = arg0 instanceof ArrayBuffer;
+      } catch (_) {
+        result = false;
+      }
+      const ret = result;
+      return ret;
+    },
+    __wbg_instanceof_Uint8Array_828cef2aaacafc31: function(arg0) {
+      let result;
+      try {
+        result = arg0 instanceof Uint8Array;
+      } catch (_) {
+        result = false;
+      }
+      const ret = result;
+      return ret;
+    },
+    __wbg_iterator_e3c31c892080e444: function() {
+      const ret = Symbol.iterator;
+      return ret;
+    },
+    __wbg_length_7f3c00c40364105e: function(arg0) {
+      const ret = arg0.length;
+      return ret;
+    },
+    __wbg_length_d4bdea10311bd9cf: function(arg0) {
+      const ret = arg0.length;
+      return ret;
+    },
+    __wbg_lint_new: function(arg0) {
+      const ret = Lint$1.__wrap(arg0);
+      return ret;
+    },
+    __wbg_lint_unwrap: function(arg0) {
+      const ret = Lint$1.__unwrap(arg0);
+      return ret;
+    },
+    __wbg_log_1f8cbb01c83d06c2: function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.log(getStringFromWasm0$1(arg0, arg1), getStringFromWasm0$1(arg2, arg3), getStringFromWasm0$1(arg4, arg5), getStringFromWasm0$1(arg6, arg7));
+      } finally {
+        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);
+      }
+    },
+    __wbg_log_a54ca6b45e09078a: function(arg0, arg1) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.log(getStringFromWasm0$1(arg0, arg1));
+      } finally {
+        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);
+      }
+    },
+    __wbg_mark_6b7f03786f5e4d61: function(arg0, arg1) {
+      performance.mark(getStringFromWasm0$1(arg0, arg1));
+    },
+    __wbg_measure_0e21b33a1c6e3a29: function() {
+      return handleError$1(function(arg0, arg1, arg2, arg3) {
+        let deferred0_0;
+        let deferred0_1;
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          deferred0_0 = arg0;
+          deferred0_1 = arg1;
+          deferred1_0 = arg2;
+          deferred1_1 = arg3;
+          performance.measure(getStringFromWasm0$1(arg0, arg1), getStringFromWasm0$1(arg2, arg3));
+        } finally {
+          wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }, arguments);
+    },
+    __wbg_new_0_72d020f0c63443d4: function() {
+      const ret = /* @__PURE__ */ new Date();
+      return ret;
+    },
+    __wbg_new_1dbf7428bba60a42: function(arg0) {
+      const ret = new Uint8Array(arg0);
+      return ret;
+    },
+    __wbg_new_227d7c05414eb861: function() {
+      const ret = new Error();
+      return ret;
+    },
+    __wbg_new_28744009d011f847: function() {
+      const ret = /* @__PURE__ */ new Map();
+      return ret;
+    },
+    __wbg_new_617a8cdb8bb1130e: function() {
+      const ret = new Object();
+      return ret;
+    },
+    __wbg_new_ee2291f50781bf1d: function() {
+      const ret = new Array();
+      return ret;
+    },
+    __wbg_next_33784799010f1bbe: function(arg0) {
+      const ret = arg0.next;
+      return ret;
+    },
+    __wbg_next_f4aac29c42af995c: function() {
+      return handleError$1(function(arg0) {
+        const ret = arg0.next();
+        return ret;
+      }, arguments);
+    },
+    __wbg_organizedgroup_new: function(arg0) {
+      const ret = OrganizedGroup$1.__wrap(arg0);
+      return ret;
+    },
+    __wbg_prototypesetcall_bc27214492979395: function(arg0, arg1, arg2) {
+      Uint8Array.prototype.set.call(getArrayU8FromWasm0$1(arg0, arg1), arg2);
+    },
+    __wbg_set_6ae97e73113c4f0b: function(arg0, arg1, arg2) {
+      const ret = arg0.set(arg1, arg2);
+      return ret;
+    },
+    __wbg_set_6be42768c690e380: function(arg0, arg1, arg2) {
+      arg0[arg1] = arg2;
+    },
+    __wbg_set_bea140a88be9b277: function(arg0, arg1, arg2) {
+      arg0[arg1 >>> 0] = arg2;
+    },
+    __wbg_stack_3b0d974bbf31e44f: function(arg0, arg1) {
+      const ret = arg1.stack;
+      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN$1;
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg_suggestion_new: function(arg0) {
+      const ret = Suggestion$1.__wrap(arg0);
+      return ret;
+    },
+    __wbg_value_f3c585ee8f5ba40c: function(arg0) {
+      const ret = arg0.value;
+      return ret;
+    },
+    __wbindgen_generic_0000000000000001: function(arg0) {
+      const ret = arg0;
+      return ret;
+    },
+    __wbindgen_generic_0000000000000002: function(arg0, arg1) {
+      const ret = getStringFromWasm0$1(arg0, arg1);
+      return ret;
+    },
+    __wbindgen_init_externref_table: function() {
+      const table = wasm$1.__wbindgen_externrefs;
+      const offset = table.grow(4);
+      table.set(0, void 0);
+      table.set(offset + 0, void 0);
+      table.set(offset + 1, null);
+      table.set(offset + 2, true);
+      table.set(offset + 3, false);
     }
-    module2.exports = { toRgb: toRgb2, lumOf: lumOf2, contrastOf: contrastOf2, toHsl: toHsl2, fromHsl: fromHsl2, fitColor: fitColor2 };
+  };
+  return {
+    __proto__: null,
+    "./harper_wasm_slim_bg.js": import0
+  };
+}
+function addToExternrefTable0$1(obj) {
+  const idx = wasm$1.__externref_table_alloc();
+  wasm$1.__wbindgen_externrefs.set(idx, obj);
+  return idx;
+}
+function _assertClass$1(instance, klass) {
+  if (!(instance instanceof klass)) {
+    throw new Error(`expected instance of ${klass.name}`);
+  }
+}
+function debugString$1(val) {
+  const type = typeof val;
+  if (type == "number" || type == "boolean" || val == null) {
+    return `${val}`;
+  }
+  if (type == "string") {
+    return `"${val}"`;
+  }
+  if (type == "symbol") {
+    const description = val.description;
+    if (description == null) {
+      return "Symbol";
+    } else {
+      return `Symbol(${description})`;
+    }
+  }
+  if (type == "function") {
+    const name = val.name;
+    if (typeof name == "string" && name.length > 0) {
+      return `Function(${name})`;
+    } else {
+      return "Function";
+    }
+  }
+  if (Array.isArray(val)) {
+    const length = val.length;
+    let debug = "[";
+    if (length > 0) {
+      debug += debugString$1(val[0]);
+    }
+    for (let i2 = 1; i2 < length; i2++) {
+      debug += ", " + debugString$1(val[i2]);
+    }
+    debug += "]";
+    return debug;
+  }
+  const builtInMatches = /\[object ([^\]]+)\]/.exec(toString.call(val));
+  let className;
+  if (builtInMatches && builtInMatches.length > 1) {
+    className = builtInMatches[1];
+  } else {
+    return toString.call(val);
+  }
+  if (className == "Object") {
+    try {
+      return "Object(" + JSON.stringify(val) + ")";
+    } catch (_) {
+      return "Object";
+    }
+  }
+  if (val instanceof Error) {
+    return `${val.name}: ${val.message}
+${val.stack}`;
+  }
+  return className;
+}
+function getArrayJsValueFromWasm0$1(ptr, len) {
+  ptr = ptr >>> 0;
+  const mem = getDataViewMemory0$1();
+  const result = [];
+  for (let i2 = ptr; i2 < ptr + 4 * len; i2 += 4) {
+    result.push(wasm$1.__wbindgen_externrefs.get(mem.getUint32(i2, true)));
+  }
+  wasm$1.__externref_drop_slice(ptr, len);
+  return result;
+}
+function getArrayU8FromWasm0$1(ptr, len) {
+  ptr = ptr >>> 0;
+  return getUint8ArrayMemory0$1().subarray(ptr / 1, ptr / 1 + len);
+}
+function getBigUint64ArrayMemory0$1() {
+  if (cachedBigUint64ArrayMemory0$1 === null || cachedBigUint64ArrayMemory0$1.byteLength === 0) {
+    cachedBigUint64ArrayMemory0$1 = new BigUint64Array(wasm$1.memory.buffer);
+  }
+  return cachedBigUint64ArrayMemory0$1;
+}
+function getDataViewMemory0$1() {
+  if (cachedDataViewMemory0$1 === null || cachedDataViewMemory0$1.buffer.detached === true || cachedDataViewMemory0$1.buffer.detached === void 0 && cachedDataViewMemory0$1.buffer !== wasm$1.memory.buffer) {
+    cachedDataViewMemory0$1 = new DataView(wasm$1.memory.buffer);
+  }
+  return cachedDataViewMemory0$1;
+}
+function getStringFromWasm0$1(ptr, len) {
+  return decodeText$1(ptr >>> 0, len);
+}
+function getUint8ArrayMemory0$1() {
+  if (cachedUint8ArrayMemory0$1 === null || cachedUint8ArrayMemory0$1.byteLength === 0) {
+    cachedUint8ArrayMemory0$1 = new Uint8Array(wasm$1.memory.buffer);
+  }
+  return cachedUint8ArrayMemory0$1;
+}
+function handleError$1(f, args) {
+  try {
+    return f.apply(this, args);
+  } catch (e) {
+    const idx = addToExternrefTable0$1(e);
+    wasm$1.__wbindgen_exn_store(idx);
+  }
+}
+function isLikeNone$1(x2) {
+  return x2 === void 0 || x2 === null;
+}
+function passArray64ToWasm0$1(arg, malloc) {
+  const ptr = malloc(arg.length * 8, 8) >>> 0;
+  getBigUint64ArrayMemory0$1().set(arg, ptr / 8);
+  WASM_VECTOR_LEN$1 = arg.length;
+  return ptr;
+}
+function passArray8ToWasm0$1(arg, malloc) {
+  const ptr = malloc(arg.length * 1, 1) >>> 0;
+  getUint8ArrayMemory0$1().set(arg, ptr / 1);
+  WASM_VECTOR_LEN$1 = arg.length;
+  return ptr;
+}
+function passArrayJsValueToWasm0$1(array, malloc) {
+  const ptr = malloc(array.length * 4, 4) >>> 0;
+  for (let i2 = 0; i2 < array.length; i2++) {
+    const add = addToExternrefTable0$1(array[i2]);
+    getDataViewMemory0$1().setUint32(ptr + 4 * i2, add, true);
+  }
+  WASM_VECTOR_LEN$1 = array.length;
+  return ptr;
+}
+function passStringToWasm0$1(arg, malloc, realloc) {
+  if (realloc === void 0) {
+    const buf = cachedTextEncoder$1.encode(arg);
+    const ptr2 = malloc(buf.length, 1) >>> 0;
+    getUint8ArrayMemory0$1().subarray(ptr2, ptr2 + buf.length).set(buf);
+    WASM_VECTOR_LEN$1 = buf.length;
+    return ptr2;
+  }
+  let len = arg.length;
+  let ptr = malloc(len, 1) >>> 0;
+  const mem = getUint8ArrayMemory0$1();
+  let offset = 0;
+  for (; offset < len; offset++) {
+    const code = arg.charCodeAt(offset);
+    if (code > 127) break;
+    mem[ptr + offset] = code;
+  }
+  if (offset !== len) {
+    if (offset !== 0) {
+      arg = arg.slice(offset);
+    }
+    ptr = realloc(ptr, len, len = offset + arg.length * 3, 1) >>> 0;
+    const view = getUint8ArrayMemory0$1().subarray(ptr + offset, ptr + len);
+    const ret = cachedTextEncoder$1.encodeInto(arg, view);
+    offset += ret.written;
+    ptr = realloc(ptr, len, offset, 1) >>> 0;
+  }
+  WASM_VECTOR_LEN$1 = offset;
+  return ptr;
+}
+function takeFromExternrefTable0$1(idx) {
+  const value = wasm$1.__wbindgen_externrefs.get(idx);
+  wasm$1.__externref_table_dealloc(idx);
+  return value;
+}
+function decodeText$1(ptr, len) {
+  numBytesDecoded$1 += len;
+  if (numBytesDecoded$1 >= MAX_SAFARI_DECODE_BYTES$1) {
+    cachedTextDecoder$1 = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });
+    cachedTextDecoder$1.decode();
+    numBytesDecoded$1 = len;
+  }
+  return cachedTextDecoder$1.decode(getUint8ArrayMemory0$1().subarray(ptr, ptr + len));
+}
+function __wbg_finalize_init$1(instance, module2) {
+  wasm$1 = instance.exports;
+  cachedBigUint64ArrayMemory0$1 = null;
+  cachedDataViewMemory0$1 = null;
+  cachedUint8ArrayMemory0$1 = null;
+  wasm$1.__wbindgen_start();
+  return wasm$1;
+}
+async function __wbg_load$1(module2, imports) {
+  if (typeof Response === "function" && module2 instanceof Response) {
+    if (!module2.ok) {
+      throw new Error(`failed to fetch Wasm: ${module2.status} ${module2.statusText} fetching '${module2.url}'`);
+    }
+    if (typeof WebAssembly.instantiateStreaming === "function") {
+      try {
+        return await WebAssembly.instantiateStreaming(module2, imports);
+      } catch (e) {
+        const validResponse = expectedResponseType(module2.type);
+        if (validResponse && module2.headers.get("Content-Type") !== "application/wasm") {
+          console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n", e);
+        } else {
+          throw e;
+        }
+      }
+    }
+    const bytes = await module2.arrayBuffer();
+    return await WebAssembly.instantiate(bytes, imports);
+  } else {
+    const instance = await WebAssembly.instantiate(module2, imports);
+    if (instance instanceof WebAssembly.Instance) {
+      return { instance, module: module2 };
+    } else {
+      return instance;
+    }
+  }
+  function expectedResponseType(type) {
+    switch (type) {
+      case "basic":
+      case "cors":
+      case "default":
+        return true;
+    }
+    return false;
+  }
+}
+function initSync$1(module2) {
+  if (wasm$1 !== void 0) return wasm$1;
+  if (module2 !== void 0) {
+    if (Object.getPrototypeOf(module2) === Object.prototype) {
+      ({ module: module2 } = module2);
+    } else {
+      console.warn("using deprecated parameters for `initSync()`; pass a single object instead");
+    }
+  }
+  const imports = __wbg_get_imports$1();
+  if (!(module2 instanceof WebAssembly.Module)) {
+    module2 = new WebAssembly.Module(module2);
+  }
+  const instance = new WebAssembly.Instance(module2, imports);
+  return __wbg_finalize_init$1(instance);
+}
+async function __wbg_init$1(module_or_path) {
+  if (wasm$1 !== void 0) return wasm$1;
+  if (module_or_path !== void 0) {
+    if (Object.getPrototypeOf(module_or_path) === Object.prototype) {
+      ({ module_or_path } = module_or_path);
+    } else {
+      console.warn("using deprecated parameters for the initialization function; pass a single object instead");
+    }
+  }
+  if (module_or_path === void 0) {
+    module_or_path = new URL();
+  }
+  const imports = __wbg_get_imports$1();
+  if (typeof module_or_path === "string" || typeof Request === "function" && module_or_path instanceof Request || typeof URL === "function" && module_or_path instanceof URL) {
+    module_or_path = fetch(module_or_path);
+  }
+  const { instance } = await __wbg_load$1(await module_or_path, imports);
+  return __wbg_finalize_init$1(instance);
+}
+function get_default_lint_config() {
+  const ret = wasm.get_default_lint_config();
+  return ret;
+}
+function get_default_lint_config_as_json() {
+  let deferred1_0;
+  let deferred1_1;
+  try {
+    const ret = wasm.get_default_lint_config_as_json();
+    deferred1_0 = ret[0];
+    deferred1_1 = ret[1];
+    return getStringFromWasm0(ret[0], ret[1]);
+  } finally {
+    wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+  }
+}
+function setup() {
+  wasm.setup();
+}
+function to_title_case(text) {
+  let deferred2_0;
+  let deferred2_1;
+  try {
+    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.to_title_case(ptr0, len0);
+    deferred2_0 = ret[0];
+    deferred2_1 = ret[1];
+    return getStringFromWasm0(ret[0], ret[1]);
+  } finally {
+    wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+  }
+}
+function __wbg_get_imports() {
+  const import0 = {
+    __proto__: null,
+    __wbg_Error_30c8987f7c2ed4e2: function(arg0, arg1) {
+      const ret = Error(getStringFromWasm0(arg0, arg1));
+      return ret;
+    },
+    __wbg_String_8564e559799eccda: function(arg0, arg1) {
+      const ret = String(arg1);
+      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN;
+      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_boolean_get_5b446f51afd21013: function(arg0) {
+      const v = arg0;
+      const ret = typeof v === "boolean" ? v : void 0;
+      return isLikeNone(ret) ? 16777215 : ret ? 1 : 0;
+    },
+    __wbg___wbindgen_debug_string_4687d8d8c2017d52: function(arg0, arg1) {
+      const ret = debugString(arg1);
+      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN;
+      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_is_function_1f9d30630b8b1d3d: function(arg0) {
+      const ret = typeof arg0 === "function";
+      return ret;
+    },
+    __wbg___wbindgen_is_object_3c45d4f2dde4e749: function(arg0) {
+      const val = arg0;
+      const ret = typeof val === "object" && val !== null;
+      return ret;
+    },
+    __wbg___wbindgen_is_string_90b56bc79aad6f6c: function(arg0) {
+      const ret = typeof arg0 === "string";
+      return ret;
+    },
+    __wbg___wbindgen_jsval_loose_eq_677f21e468d6b461: function(arg0, arg1) {
+      const ret = arg0 == arg1;
+      return ret;
+    },
+    __wbg___wbindgen_number_get_2e0e7dee9f701a71: function(arg0, arg1) {
+      const obj = arg1;
+      const ret = typeof obj === "number" ? obj : void 0;
+      getDataViewMemory0().setFloat64(arg0 + 8 * 1, isLikeNone(ret) ? 0 : ret, true);
+      getDataViewMemory0().setInt32(arg0 + 4 * 0, !isLikeNone(ret), true);
+    },
+    __wbg___wbindgen_string_get_0380ccaa2f57f0d9: function(arg0, arg1) {
+      const obj = arg1;
+      const ret = typeof obj === "string" ? obj : void 0;
+      var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+      var len1 = WASM_VECTOR_LEN;
+      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg___wbindgen_throw_41e9ee4f547fc59a: function(arg0, arg1) {
+      throw new Error(getStringFromWasm0(arg0, arg1));
+    },
+    __wbg_call_6137034ef55c9d0f: function() {
+      return handleError(function(arg0, arg1) {
+        const ret = arg0.call(arg1);
+        return ret;
+      }, arguments);
+    },
+    __wbg_done_b41a1d26cdb37fb6: function(arg0) {
+      const ret = arg0.done;
+      return ret;
+    },
+    __wbg_entries_fb6397112b1de25f: function(arg0) {
+      const ret = Object.entries(arg0);
+      return ret;
+    },
+    __wbg_error_757e9472f8410341: function(arg0, arg1) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.error(getStringFromWasm0(arg0, arg1));
+      } finally {
+        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
+      }
+    },
+    __wbg_getRandomValues_973dabfb0ad1769f: function() {
+      return handleError(function(arg0, arg1) {
+        globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
+      }, arguments);
+    },
+    __wbg_getRandomValues_a608c4436c19407a: function() {
+      return handleError(function(arg0, arg1) {
+        globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
+      }, arguments);
+    },
+    __wbg_getTime_f5a55efff2585d5d: function(arg0) {
+      const ret = arg0.getTime();
+      return ret;
+    },
+    __wbg_get_658f6698067d9515: function() {
+      return handleError(function(arg0, arg1) {
+        const ret = Reflect.get(arg0, arg1);
+        return ret;
+      }, arguments);
+    },
+    __wbg_get_6c896e0571ddae51: function(arg0, arg1) {
+      const ret = arg0[arg1 >>> 0];
+      return ret;
+    },
+    __wbg_get_unchecked_288889d017702237: function(arg0, arg1) {
+      const ret = arg0[arg1 >>> 0];
+      return ret;
+    },
+    __wbg_instanceof_ArrayBuffer_a99f175873e5d9b8: function(arg0) {
+      let result;
+      try {
+        result = arg0 instanceof ArrayBuffer;
+      } catch (_) {
+        result = false;
+      }
+      const ret = result;
+      return ret;
+    },
+    __wbg_instanceof_Uint8Array_828cef2aaacafc31: function(arg0) {
+      let result;
+      try {
+        result = arg0 instanceof Uint8Array;
+      } catch (_) {
+        result = false;
+      }
+      const ret = result;
+      return ret;
+    },
+    __wbg_iterator_e3c31c892080e444: function() {
+      const ret = Symbol.iterator;
+      return ret;
+    },
+    __wbg_length_7f3c00c40364105e: function(arg0) {
+      const ret = arg0.length;
+      return ret;
+    },
+    __wbg_length_d4bdea10311bd9cf: function(arg0) {
+      const ret = arg0.length;
+      return ret;
+    },
+    __wbg_lint_new: function(arg0) {
+      const ret = Lint2.__wrap(arg0);
+      return ret;
+    },
+    __wbg_lint_unwrap: function(arg0) {
+      const ret = Lint2.__unwrap(arg0);
+      return ret;
+    },
+    __wbg_log_1f8cbb01c83d06c2: function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.log(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3), getStringFromWasm0(arg4, arg5), getStringFromWasm0(arg6, arg7));
+      } finally {
+        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
+      }
+    },
+    __wbg_log_a54ca6b45e09078a: function(arg0, arg1) {
+      let deferred0_0;
+      let deferred0_1;
+      try {
+        deferred0_0 = arg0;
+        deferred0_1 = arg1;
+        console.log(getStringFromWasm0(arg0, arg1));
+      } finally {
+        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
+      }
+    },
+    __wbg_mark_6b7f03786f5e4d61: function(arg0, arg1) {
+      performance.mark(getStringFromWasm0(arg0, arg1));
+    },
+    __wbg_measure_0e21b33a1c6e3a29: function() {
+      return handleError(function(arg0, arg1, arg2, arg3) {
+        let deferred0_0;
+        let deferred0_1;
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          deferred0_0 = arg0;
+          deferred0_1 = arg1;
+          deferred1_0 = arg2;
+          deferred1_1 = arg3;
+          performance.measure(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
+        } finally {
+          wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }, arguments);
+    },
+    __wbg_new_0_72d020f0c63443d4: function() {
+      const ret = /* @__PURE__ */ new Date();
+      return ret;
+    },
+    __wbg_new_1dbf7428bba60a42: function(arg0) {
+      const ret = new Uint8Array(arg0);
+      return ret;
+    },
+    __wbg_new_227d7c05414eb861: function() {
+      const ret = new Error();
+      return ret;
+    },
+    __wbg_new_28744009d011f847: function() {
+      const ret = /* @__PURE__ */ new Map();
+      return ret;
+    },
+    __wbg_new_617a8cdb8bb1130e: function() {
+      const ret = new Object();
+      return ret;
+    },
+    __wbg_new_ee2291f50781bf1d: function() {
+      const ret = new Array();
+      return ret;
+    },
+    __wbg_next_33784799010f1bbe: function(arg0) {
+      const ret = arg0.next;
+      return ret;
+    },
+    __wbg_next_f4aac29c42af995c: function() {
+      return handleError(function(arg0) {
+        const ret = arg0.next();
+        return ret;
+      }, arguments);
+    },
+    __wbg_organizedgroup_new: function(arg0) {
+      const ret = OrganizedGroup2.__wrap(arg0);
+      return ret;
+    },
+    __wbg_prototypesetcall_bc27214492979395: function(arg0, arg1, arg2) {
+      Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);
+    },
+    __wbg_set_6ae97e73113c4f0b: function(arg0, arg1, arg2) {
+      const ret = arg0.set(arg1, arg2);
+      return ret;
+    },
+    __wbg_set_6be42768c690e380: function(arg0, arg1, arg2) {
+      arg0[arg1] = arg2;
+    },
+    __wbg_set_bea140a88be9b277: function(arg0, arg1, arg2) {
+      arg0[arg1 >>> 0] = arg2;
+    },
+    __wbg_stack_3b0d974bbf31e44f: function(arg0, arg1) {
+      const ret = arg1.stack;
+      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+      const len1 = WASM_VECTOR_LEN;
+      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+    },
+    __wbg_suggestion_new: function(arg0) {
+      const ret = Suggestion2.__wrap(arg0);
+      return ret;
+    },
+    __wbg_value_f3c585ee8f5ba40c: function(arg0) {
+      const ret = arg0.value;
+      return ret;
+    },
+    __wbindgen_generic_0000000000000001: function(arg0) {
+      const ret = arg0;
+      return ret;
+    },
+    __wbindgen_generic_0000000000000002: function(arg0, arg1) {
+      const ret = getStringFromWasm0(arg0, arg1);
+      return ret;
+    },
+    __wbindgen_init_externref_table: function() {
+      const table = wasm.__wbindgen_externrefs;
+      const offset = table.grow(4);
+      table.set(0, void 0);
+      table.set(offset + 0, void 0);
+      table.set(offset + 1, null);
+      table.set(offset + 2, true);
+      table.set(offset + 3, false);
+    }
+  };
+  return {
+    __proto__: null,
+    "./harper_wasm_bg.js": import0
+  };
+}
+function addToExternrefTable0(obj) {
+  const idx = wasm.__externref_table_alloc();
+  wasm.__wbindgen_externrefs.set(idx, obj);
+  return idx;
+}
+function _assertClass(instance, klass) {
+  if (!(instance instanceof klass)) {
+    throw new Error(`expected instance of ${klass.name}`);
+  }
+}
+function debugString(val) {
+  const type = typeof val;
+  if (type == "number" || type == "boolean" || val == null) {
+    return `${val}`;
+  }
+  if (type == "string") {
+    return `"${val}"`;
+  }
+  if (type == "symbol") {
+    const description = val.description;
+    if (description == null) {
+      return "Symbol";
+    } else {
+      return `Symbol(${description})`;
+    }
+  }
+  if (type == "function") {
+    const name = val.name;
+    if (typeof name == "string" && name.length > 0) {
+      return `Function(${name})`;
+    } else {
+      return "Function";
+    }
+  }
+  if (Array.isArray(val)) {
+    const length = val.length;
+    let debug = "[";
+    if (length > 0) {
+      debug += debugString(val[0]);
+    }
+    for (let i2 = 1; i2 < length; i2++) {
+      debug += ", " + debugString(val[i2]);
+    }
+    debug += "]";
+    return debug;
+  }
+  const builtInMatches = /\[object ([^\]]+)\]/.exec(toString.call(val));
+  let className;
+  if (builtInMatches && builtInMatches.length > 1) {
+    className = builtInMatches[1];
+  } else {
+    return toString.call(val);
+  }
+  if (className == "Object") {
+    try {
+      return "Object(" + JSON.stringify(val) + ")";
+    } catch (_) {
+      return "Object";
+    }
+  }
+  if (val instanceof Error) {
+    return `${val.name}: ${val.message}
+${val.stack}`;
+  }
+  return className;
+}
+function getArrayJsValueFromWasm0(ptr, len) {
+  ptr = ptr >>> 0;
+  const mem = getDataViewMemory0();
+  const result = [];
+  for (let i2 = ptr; i2 < ptr + 4 * len; i2 += 4) {
+    result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i2, true)));
+  }
+  wasm.__externref_drop_slice(ptr, len);
+  return result;
+}
+function getArrayU8FromWasm0(ptr, len) {
+  ptr = ptr >>> 0;
+  return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
+}
+function getBigUint64ArrayMemory0() {
+  if (cachedBigUint64ArrayMemory0 === null || cachedBigUint64ArrayMemory0.byteLength === 0) {
+    cachedBigUint64ArrayMemory0 = new BigUint64Array(wasm.memory.buffer);
+  }
+  return cachedBigUint64ArrayMemory0;
+}
+function getDataViewMemory0() {
+  if (cachedDataViewMemory0 === null || cachedDataViewMemory0.buffer.detached === true || cachedDataViewMemory0.buffer.detached === void 0 && cachedDataViewMemory0.buffer !== wasm.memory.buffer) {
+    cachedDataViewMemory0 = new DataView(wasm.memory.buffer);
+  }
+  return cachedDataViewMemory0;
+}
+function getStringFromWasm0(ptr, len) {
+  return decodeText(ptr >>> 0, len);
+}
+function getUint8ArrayMemory0() {
+  if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {
+    cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
+  }
+  return cachedUint8ArrayMemory0;
+}
+function handleError(f, args) {
+  try {
+    return f.apply(this, args);
+  } catch (e) {
+    const idx = addToExternrefTable0(e);
+    wasm.__wbindgen_exn_store(idx);
+  }
+}
+function isLikeNone(x2) {
+  return x2 === void 0 || x2 === null;
+}
+function passArray64ToWasm0(arg, malloc) {
+  const ptr = malloc(arg.length * 8, 8) >>> 0;
+  getBigUint64ArrayMemory0().set(arg, ptr / 8);
+  WASM_VECTOR_LEN = arg.length;
+  return ptr;
+}
+function passArray8ToWasm0(arg, malloc) {
+  const ptr = malloc(arg.length * 1, 1) >>> 0;
+  getUint8ArrayMemory0().set(arg, ptr / 1);
+  WASM_VECTOR_LEN = arg.length;
+  return ptr;
+}
+function passArrayJsValueToWasm0(array, malloc) {
+  const ptr = malloc(array.length * 4, 4) >>> 0;
+  for (let i2 = 0; i2 < array.length; i2++) {
+    const add = addToExternrefTable0(array[i2]);
+    getDataViewMemory0().setUint32(ptr + 4 * i2, add, true);
+  }
+  WASM_VECTOR_LEN = array.length;
+  return ptr;
+}
+function passStringToWasm0(arg, malloc, realloc) {
+  if (realloc === void 0) {
+    const buf = cachedTextEncoder.encode(arg);
+    const ptr2 = malloc(buf.length, 1) >>> 0;
+    getUint8ArrayMemory0().subarray(ptr2, ptr2 + buf.length).set(buf);
+    WASM_VECTOR_LEN = buf.length;
+    return ptr2;
+  }
+  let len = arg.length;
+  let ptr = malloc(len, 1) >>> 0;
+  const mem = getUint8ArrayMemory0();
+  let offset = 0;
+  for (; offset < len; offset++) {
+    const code = arg.charCodeAt(offset);
+    if (code > 127) break;
+    mem[ptr + offset] = code;
+  }
+  if (offset !== len) {
+    if (offset !== 0) {
+      arg = arg.slice(offset);
+    }
+    ptr = realloc(ptr, len, len = offset + arg.length * 3, 1) >>> 0;
+    const view = getUint8ArrayMemory0().subarray(ptr + offset, ptr + len);
+    const ret = cachedTextEncoder.encodeInto(arg, view);
+    offset += ret.written;
+    ptr = realloc(ptr, len, offset, 1) >>> 0;
+  }
+  WASM_VECTOR_LEN = offset;
+  return ptr;
+}
+function takeFromExternrefTable0(idx) {
+  const value = wasm.__wbindgen_externrefs.get(idx);
+  wasm.__externref_table_dealloc(idx);
+  return value;
+}
+function decodeText(ptr, len) {
+  numBytesDecoded += len;
+  if (numBytesDecoded >= MAX_SAFARI_DECODE_BYTES) {
+    cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });
+    cachedTextDecoder.decode();
+    numBytesDecoded = len;
+  }
+  return cachedTextDecoder.decode(getUint8ArrayMemory0().subarray(ptr, ptr + len));
+}
+function __wbg_finalize_init(instance, module2) {
+  wasm = instance.exports;
+  cachedBigUint64ArrayMemory0 = null;
+  cachedDataViewMemory0 = null;
+  cachedUint8ArrayMemory0 = null;
+  wasm.__wbindgen_start();
+  return wasm;
+}
+async function __wbg_load(module2, imports) {
+  if (typeof Response === "function" && module2 instanceof Response) {
+    if (!module2.ok) {
+      throw new Error(`failed to fetch Wasm: ${module2.status} ${module2.statusText} fetching '${module2.url}'`);
+    }
+    if (typeof WebAssembly.instantiateStreaming === "function") {
+      try {
+        return await WebAssembly.instantiateStreaming(module2, imports);
+      } catch (e) {
+        const validResponse = expectedResponseType(module2.type);
+        if (validResponse && module2.headers.get("Content-Type") !== "application/wasm") {
+          console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n", e);
+        } else {
+          throw e;
+        }
+      }
+    }
+    const bytes = await module2.arrayBuffer();
+    return await WebAssembly.instantiate(bytes, imports);
+  } else {
+    const instance = await WebAssembly.instantiate(module2, imports);
+    if (instance instanceof WebAssembly.Instance) {
+      return { instance, module: module2 };
+    } else {
+      return instance;
+    }
+  }
+  function expectedResponseType(type) {
+    switch (type) {
+      case "basic":
+      case "cors":
+      case "default":
+        return true;
+    }
+    return false;
+  }
+}
+function initSync(module2) {
+  if (wasm !== void 0) return wasm;
+  if (module2 !== void 0) {
+    if (Object.getPrototypeOf(module2) === Object.prototype) {
+      ({ module: module2 } = module2);
+    } else {
+      console.warn("using deprecated parameters for `initSync()`; pass a single object instead");
+    }
+  }
+  const imports = __wbg_get_imports();
+  if (!(module2 instanceof WebAssembly.Module)) {
+    module2 = new WebAssembly.Module(module2);
+  }
+  const instance = new WebAssembly.Instance(module2, imports);
+  return __wbg_finalize_init(instance);
+}
+async function __wbg_init(module_or_path) {
+  if (wasm !== void 0) return wasm;
+  if (module_or_path !== void 0) {
+    if (Object.getPrototypeOf(module_or_path) === Object.prototype) {
+      ({ module_or_path } = module_or_path);
+    } else {
+      console.warn("using deprecated parameters for the initialization function; pass a single object instead");
+    }
+  }
+  if (module_or_path === void 0) {
+    module_or_path = new URL();
+  }
+  const imports = __wbg_get_imports();
+  if (typeof module_or_path === "string" || typeof Request === "function" && module_or_path instanceof Request || typeof URL === "function" && module_or_path instanceof URL) {
+    module_or_path = fetch(module_or_path);
+  }
+  const { instance } = await __wbg_load(await module_or_path, imports);
+  return __wbg_finalize_init(instance);
+}
+function mimicFunction(to, from, { ignoreNonConfigurable = false } = {}) {
+  const { name } = to;
+  for (const property of Reflect.ownKeys(from)) {
+    copyProperty(to, from, property, ignoreNonConfigurable);
+  }
+  changePrototype(to, from);
+  changeToString(to, from, name);
+  return to;
+}
+function pMemoize(fn, { cacheKey = ([firstArgument]) => firstArgument, cache = /* @__PURE__ */ new Map() } = {}) {
+  const promiseCache = /* @__PURE__ */ new Map();
+  const memoized = function(...arguments_) {
+    const key = cacheKey(arguments_);
+    if (promiseCache.has(key)) {
+      return promiseCache.get(key);
+    }
+    const promise = (async () => {
+      try {
+        if (cache && await cache.has(key)) {
+          return await cache.get(key);
+        }
+        const promise2 = fn.apply(this, arguments_);
+        const result = await promise2;
+        try {
+          return result;
+        } finally {
+          if (cache) {
+            await cache.set(key, result);
+          }
+        }
+      } finally {
+        promiseCache.delete(key);
+      }
+    })();
+    promiseCache.set(key, promise);
+    return promise;
+  };
+  mimicFunction(memoized, fn, {
+    ignoreNonConfigurable: true
+  });
+  cacheStore.set(memoized, cache);
+  return memoized;
+}
+function inferGlueFlavor(binary) {
+  return binary.includes("harper_wasm_slim") ? "slim" : "full";
+}
+function loadGlue(glueFlavor) {
+  if (glueFlavor === "slim") {
+    return defaultGlue;
+  }
+  return fullGlue;
+}
+function getDefaultGlueBinary(binary, glueFlavor) {
+  if (glueFlavor === "slim") {
+    return binary;
+  }
+  if (binary.includes("harper_wasm_bg.wasm")) {
+    return binary.replace("harper_wasm_bg.wasm", "harper_wasm_slim_bg.wasm");
+  }
+  return null;
+}
+function getInitInput(binary) {
+  if (typeof process !== "undefined" && binary.startsWith("file://")) {
+    return import(
+      /* webpackIgnore: true */
+      /* @vite-ignore */
+      "fs"
+    ).then(
+      (fs) => new Promise((resolve, reject) => {
+        fs.readFile(new URL(binary).pathname, (err, data) => {
+          if (err) reject(err);
+          resolve(data);
+        });
+      })
+    );
+  }
+  return binary;
+}
+async function loadBinaryUncached(binary, glueFlavor) {
+  const exports2 = loadGlue(glueFlavor);
+  const defaultGlueBinary = getDefaultGlueBinary(binary, glueFlavor);
+  if (defaultGlueBinary != null) {
+    try {
+      await __wbg_init$1({ module_or_path: getInitInput(defaultGlueBinary) });
+    } catch (err) {
+      if (glueFlavor === "slim") {
+        throw err;
+      }
+    }
+  }
+  await exports2.default({ module_or_path: getInitInput(binary) });
+  return exports2;
+}
+function loadBinary(binary, glueFlavor) {
+  return loadBinaryByFlavor[glueFlavor](binary);
+}
+function createBinaryModuleFromUrl(url, glueFlavor) {
+  return BinaryModuleImpl.create(url, glueFlavor);
+}
+var __defProp2, __typeError, __defNormalProp, __publicField, __accessCheck, __privateGet, __privateAdd, __privateSet, _executor, _promise, Dialect$1, Language$1, Lint$1, Linter$1, OrganizedGroup$1, Span$1, Suggestion$1, SuggestionKind$1, LintFinalization$1, LinterFinalization$1, OrganizedGroupFinalization$1, SpanFinalization$1, SuggestionFinalization$1, cachedBigUint64ArrayMemory0$1, cachedDataViewMemory0$1, cachedUint8ArrayMemory0$1, cachedTextDecoder$1, MAX_SAFARI_DECODE_BYTES$1, numBytesDecoded$1, cachedTextEncoder$1, WASM_VECTOR_LEN$1, wasm$1, defaultGlue, Dialect, Language, Lint2, Linter2, OrganizedGroup2, Span2, Suggestion2, SuggestionKind, LintFinalization, LinterFinalization, OrganizedGroupFinalization, SpanFinalization, SuggestionFinalization, cachedBigUint64ArrayMemory0, cachedDataViewMemory0, cachedUint8ArrayMemory0, cachedTextDecoder, MAX_SAFARI_DECODE_BYTES, numBytesDecoded, cachedTextEncoder, WASM_VECTOR_LEN, wasm, fullGlue, _PLazy, PLazy, copyProperty, canCopyProperty, changePrototype, wrappedToString, toStringDescriptor, toStringName, changeToString, cacheStore, loadBinaryByFlavor, BinaryModuleImpl, SuperBinaryModule;
+var init_BinaryModule_S5UABkWQ = __esm({
+  "node_modules/harper.js/dist/BinaryModule-S5UABkWQ.js"() {
+    __defProp2 = Object.defineProperty;
+    __typeError = (msg) => {
+      throw TypeError(msg);
+    };
+    __defNormalProp = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+    __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+    __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+    __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+    __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+    __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+    Dialect$1 = Object.freeze({
+      American: 0,
+      "0": "American",
+      British: 1,
+      "1": "British",
+      Australian: 2,
+      "2": "Australian",
+      Canadian: 3,
+      "3": "Canadian",
+      Indian: 4,
+      "4": "Indian"
+    });
+    Language$1 = Object.freeze({
+      Plain: 0,
+      "0": "Plain",
+      Markdown: 1,
+      "1": "Markdown",
+      Typst: 2,
+      "2": "Typst"
+    });
+    Lint$1 = class Lint {
+      static __wrap(ptr) {
+        const obj = Object.create(Lint.prototype);
+        obj.__wbg_ptr = ptr;
+        LintFinalization$1.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      static __unwrap(jsValue) {
+        if (!(jsValue instanceof Lint)) {
+          return 0;
+        }
+        return jsValue.__destroy_into_raw();
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        LintFinalization$1.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm$1.__wbg_lint_free(ptr, 0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Lint}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.lint_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0$1(ret[1]);
+        }
+        return Lint.__wrap(ret[0]);
+      }
+      /**
+       * Get the content of the source material pointed to by [`Self::span`]
+       * @returns {string}
+       */
+      get_problem_text() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_get_problem_text(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a string representing the general category of the lint.
+       * @returns {string}
+       */
+      lint_kind() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_lint_kind(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a string representing the general category of the lint.
+       * @returns {string}
+       */
+      lint_kind_pretty() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_lint_kind_pretty(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a description of the error.
+       * @returns {string}
+       */
+      message() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_message(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a description of the error as HTML.
+       * @returns {string}
+       */
+      message_html() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_message_html(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get the location of the problematic text.
+       * @returns {Span}
+       */
+      span() {
+        const ret = wasm$1.lint_span(this.__wbg_ptr);
+        return Span$1.__wrap(ret);
+      }
+      /**
+       * Equivalent to calling `.length` on the result of `suggestions()`.
+       * @returns {number}
+       */
+      suggestion_count() {
+        const ret = wasm$1.lint_suggestion_count(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * Get an array of any suggestions that may resolve the issue.
+       * @returns {Suggestion[]}
+       */
+      suggestions() {
+        const ret = wasm$1.lint_suggestions(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);
+        wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.lint_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Lint$1.prototype[Symbol.dispose] = Lint$1.prototype.free;
+    Linter$1 = class Linter {
+      static __wrap(ptr) {
+        const obj = Object.create(Linter.prototype);
+        obj.__wbg_ptr = ptr;
+        LinterFinalization$1.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        LinterFinalization$1.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm$1.__wbg_linter_free(ptr, 0);
+      }
+      /**
+       * Apply a suggestion from a given lint.
+       * This action will be logged to the Linter's statistics.
+       * @param {string} source_text
+       * @param {Lint} lint
+       * @param {Suggestion} suggestion
+       * @returns {string}
+       */
+      apply_suggestion(source_text, lint, suggestion) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+          const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+          const len0 = WASM_VECTOR_LEN$1;
+          _assertClass$1(lint, Lint$1);
+          _assertClass$1(suggestion, Suggestion$1);
+          const ret = wasm$1.linter_apply_suggestion(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr, suggestion.__wbg_ptr);
+          var ptr2 = ret[0];
+          var len2 = ret[1];
+          if (ret[3]) {
+            ptr2 = 0;
+            len2 = 0;
+            throw takeFromExternrefTable0$1(ret[2]);
+          }
+          deferred3_0 = ptr2;
+          deferred3_1 = len2;
+          return getStringFromWasm0$1(ptr2, len2);
+        } finally {
+          wasm$1.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+      }
+      clear_ignored_lints() {
+        wasm$1.linter_clear_ignored_lints(this.__wbg_ptr);
+      }
+      /**
+       * Clear the user dictionary.
+       */
+      clear_words() {
+        wasm$1.linter_clear_words(this.__wbg_ptr);
+      }
+      /**
+       * Compute the context hash of a given lint.
+       * @param {string} source_text
+       * @param {Lint} lint
+       * @returns {bigint}
+       */
+      context_hash(source_text, lint) {
+        const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        _assertClass$1(lint, Lint$1);
+        const ret = wasm$1.linter_context_hash(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr);
+        return BigInt.asUintN(64, ret);
+      }
+      /**
+       * Export the linter's ignored lints as a privacy-respecting JSON list of hashes.
+       * @returns {string}
+       */
+      export_ignored_lints() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_export_ignored_lints(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Export words from the dictionary.
+       * Note: this will only return words previously added by [`Self::import_words`].
+       * @returns {string[]}
+       */
+      export_words() {
+        const ret = wasm$1.linter_export_words(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);
+        wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @returns {string}
+       */
+      generate_stats_file() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_generate_stats_file(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get the dialect this struct was constructed for.
+       * @returns {Dialect}
+       */
+      get_dialect() {
+        const ret = wasm$1.linter_get_dialect(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      get_lint_config_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_get_lint_config_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {any}
+       */
+      get_lint_config_as_object() {
+        const ret = wasm$1.linter_get_lint_config_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Get a JSON map containing the descriptions of all the linting rules, formatted as Markdown.
+       * @returns {string}
+       */
+      get_lint_descriptions_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_get_lint_descriptions_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a Record containing the descriptions of all the linting rules, formatted as Markdown.
+       * @returns {any}
+       */
+      get_lint_descriptions_as_object() {
+        const ret = wasm$1.linter_get_lint_descriptions_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Get a JSON map containing the descriptions of all the linting rules, formatted as HTML.
+       * @returns {string}
+       */
+      get_lint_descriptions_html_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_get_lint_descriptions_html_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a Record containing the descriptions of all the linting rules, formatted as HTML.
+       * @returns {any}
+       */
+      get_lint_descriptions_html_as_object() {
+        const ret = wasm$1.linter_get_lint_descriptions_html_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      get_structured_lint_config_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.linter_get_structured_lint_config_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {any}
+       */
+      get_structured_lint_config_as_object() {
+        const ret = wasm$1.linter_get_structured_lint_config_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Add a specific context hash to the ignored lints list.
+       * @param {BigUint64Array} hashes
+       */
+      ignore_hashes(hashes) {
+        const ptr0 = passArray64ToWasm0$1(hashes, wasm$1.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        wasm$1.linter_ignore_hashes(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * @param {string} source_text
+       * @param {Lint[]} lints
+       */
+      ignore_lints(source_text, lints) {
+        const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ptr1 = passArrayJsValueToWasm0$1(lints, wasm$1.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN$1;
+        wasm$1.linter_ignore_lints(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+      }
+      /**
+       * Import into the linter's ignored lints from a privacy-respecting JSON list of hashes.
+       * @param {string} json
+       */
+      import_ignored_lints(json) {
+        const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_import_ignored_lints(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0$1(ret[0]);
+        }
+      }
+      /**
+       * @param {string} file
+       */
+      import_stats_file(file) {
+        const ptr0 = passStringToWasm0$1(file, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_import_stats_file(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0$1(ret[0]);
+        }
+      }
+      /**
+       * Load a Weirpack from raw bytes, merging its rules into the current linter.
+       * Returns test failures if any are found, and does not import in that case.
+       * @param {Uint8Array} bytes
+       * @returns {any}
+       */
+      import_weirpack(bytes) {
+        const ptr0 = passArray8ToWasm0$1(bytes, wasm$1.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_import_weirpack(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0$1(ret[1]);
+        }
+        return takeFromExternrefTable0$1(ret[0]);
+      }
+      /**
+       * Import words into the dictionary.
+       * @param {string[]} additional_words
+       */
+      import_words(additional_words) {
+        const ptr0 = passArrayJsValueToWasm0$1(additional_words, wasm$1.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        wasm$1.linter_import_words(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * Helper method to quickly check if a plain string is likely intended to be English
+       * @param {string} text
+       * @returns {boolean}
+       */
+      is_likely_english(text) {
+        const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_is_likely_english(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
+      }
+      /**
+       * Helper method to remove non-English text from a plain English document.
+       * @param {string} text
+       * @returns {string}
+       */
+      isolate_english(text) {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+          const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+          const len0 = WASM_VECTOR_LEN$1;
+          const ret = wasm$1.linter_isolate_english(this.__wbg_ptr, ptr0, len0);
+          deferred2_0 = ret[0];
+          deferred2_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+      }
+      /**
+       * Perform the configured linting on the provided text.
+       *
+       * If the provided regex mask cannot be parsed, this method will return an empty array.
+       * @param {string} text
+       * @param {Language} language
+       * @param {boolean} all_headings
+       * @param {string | null | undefined} regex_mask
+       * @param {boolean} dedup
+       * @param {boolean} isolate_english
+       * @returns {Lint[]}
+       */
+      lint(text, language, all_headings, regex_mask, dedup, isolate_english) {
+        const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        var ptr1 = isLikeNone$1(regex_mask) ? 0 : passStringToWasm0$1(regex_mask, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        var len1 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_lint(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);
+        var v3 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);
+        wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v3;
+      }
+      /**
+       * Construct a new `Linter`.
+       * Note that this can mean constructing the curated dictionary, which is the most expensive operation
+       * in Harper.
+       * @param {Dialect} dialect
+       * @returns {Linter}
+       */
+      static new(dialect) {
+        const ret = wasm$1.linter_new(dialect);
+        return Linter.__wrap(ret);
+      }
+      /**
+       * @param {string} text
+       * @param {Language} language
+       * @param {boolean} all_headings
+       * @param {string | null | undefined} regex_mask
+       * @param {boolean} dedup
+       * @param {boolean} isolate_english
+       * @returns {OrganizedGroup[]}
+       */
+      organized_lints(text, language, all_headings, regex_mask, dedup, isolate_english) {
+        const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        var ptr1 = isLikeNone$1(regex_mask) ? 0 : passStringToWasm0$1(regex_mask, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        var len1 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_organized_lints(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);
+        var v3 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);
+        wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v3;
+      }
+      /**
+       * @param {string} json
+       */
+      set_lint_config_from_json(json) {
+        const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.linter_set_lint_config_from_json(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0$1(ret[0]);
+        }
+      }
+      /**
+       * @param {any} object
+       */
+      set_lint_config_from_object(object) {
+        const ret = wasm$1.linter_set_lint_config_from_object(this.__wbg_ptr, object);
+        if (ret[1]) {
+          throw takeFromExternrefTable0$1(ret[0]);
+        }
+      }
+      /**
+       * @param {bigint | null} [start_time]
+       * @param {bigint | null} [end_time]
+       * @returns {any}
+       */
+      summarize_stats(start_time, end_time) {
+        const ret = wasm$1.linter_summarize_stats(this.__wbg_ptr, !isLikeNone$1(start_time), isLikeNone$1(start_time) ? BigInt(0) : start_time, !isLikeNone$1(end_time), isLikeNone$1(end_time) ? BigInt(0) : end_time);
+        return ret;
+      }
+    };
+    if (Symbol.dispose) Linter$1.prototype[Symbol.dispose] = Linter$1.prototype.free;
+    OrganizedGroup$1 = class OrganizedGroup {
+      static __wrap(ptr) {
+        const obj = Object.create(OrganizedGroup.prototype);
+        obj.__wbg_ptr = ptr;
+        OrganizedGroupFinalization$1.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        OrganizedGroupFinalization$1.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm$1.__wbg_organizedgroup_free(ptr, 0);
+      }
+      /**
+       * @returns {string}
+       */
+      get group() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.__wbg_get_organizedgroup_group(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {Lint[]}
+       */
+      get lints() {
+        const ret = wasm$1.__wbg_get_organizedgroup_lints(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);
+        wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @param {string} arg0
+       */
+      set group(arg0) {
+        const ptr0 = passStringToWasm0$1(arg0, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        wasm$1.__wbg_set_organizedgroup_group(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * @param {Lint[]} arg0
+       */
+      set lints(arg0) {
+        const ptr0 = passArrayJsValueToWasm0$1(arg0, wasm$1.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        wasm$1.__wbg_set_organizedgroup_lints(this.__wbg_ptr, ptr0, len0);
+      }
+    };
+    if (Symbol.dispose) OrganizedGroup$1.prototype[Symbol.dispose] = OrganizedGroup$1.prototype.free;
+    Span$1 = class Span {
+      static __wrap(ptr) {
+        const obj = Object.create(Span.prototype);
+        obj.__wbg_ptr = ptr;
+        SpanFinalization$1.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        SpanFinalization$1.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm$1.__wbg_span_free(ptr, 0);
+      }
+      /**
+       * @returns {number}
+       */
+      get end() {
+        const ret = wasm$1.__wbg_get_span_end(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @returns {number}
+       */
+      get start() {
+        const ret = wasm$1.__wbg_get_span_start(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @param {number} arg0
+       */
+      set end(arg0) {
+        wasm$1.__wbg_set_span_end(this.__wbg_ptr, arg0);
+      }
+      /**
+       * @param {number} arg0
+       */
+      set start(arg0) {
+        wasm$1.__wbg_set_span_start(this.__wbg_ptr, arg0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Span}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.span_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0$1(ret[1]);
+        }
+        return Span.__wrap(ret[0]);
+      }
+      /**
+       * @returns {boolean}
+       */
+      is_empty() {
+        const ret = wasm$1.span_is_empty(this.__wbg_ptr);
+        return ret !== 0;
+      }
+      /**
+       * @returns {number}
+       */
+      len() {
+        const ret = wasm$1.span_len(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @param {number} start
+       * @param {number} end
+       * @returns {Span}
+       */
+      static new(start, end) {
+        const ret = wasm$1.span_new(start, end);
+        return Span.__wrap(ret);
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.span_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Span$1.prototype[Symbol.dispose] = Span$1.prototype.free;
+    Suggestion$1 = class Suggestion {
+      static __wrap(ptr) {
+        const obj = Object.create(Suggestion.prototype);
+        obj.__wbg_ptr = ptr;
+        SuggestionFinalization$1.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        SuggestionFinalization$1.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm$1.__wbg_suggestion_free(ptr, 0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Suggestion}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN$1;
+        const ret = wasm$1.suggestion_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0$1(ret[1]);
+        }
+        return Suggestion.__wrap(ret[0]);
+      }
+      /**
+       * Get the text that is going to replace the problematic section.
+       * If [`Self::kind`] is `SuggestionKind::Remove`, this will return an empty
+       * string.
+       * @returns {string}
+       */
+      get_replacement_text() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.suggestion_get_replacement_text(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {SuggestionKind}
+       */
+      kind() {
+        const ret = wasm$1.suggestion_kind(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm$1.suggestion_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0$1(ret[0], ret[1]);
+        } finally {
+          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Suggestion$1.prototype[Symbol.dispose] = Suggestion$1.prototype.free;
+    SuggestionKind$1 = Object.freeze({
+      /**
+       * Replace the problematic text.
+       */
+      Replace: 0,
+      "0": "Replace",
+      /**
+       * Remove the problematic text.
+       */
+      Remove: 1,
+      "1": "Remove",
+      /**
+       * Insert additional text after the error.
+       */
+      InsertAfter: 2,
+      "2": "InsertAfter"
+    });
+    LintFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm$1.__wbg_lint_free(ptr, 1));
+    LinterFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm$1.__wbg_linter_free(ptr, 1));
+    OrganizedGroupFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm$1.__wbg_organizedgroup_free(ptr, 1));
+    SpanFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm$1.__wbg_span_free(ptr, 1));
+    SuggestionFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm$1.__wbg_suggestion_free(ptr, 1));
+    cachedBigUint64ArrayMemory0$1 = null;
+    cachedDataViewMemory0$1 = null;
+    cachedUint8ArrayMemory0$1 = null;
+    cachedTextDecoder$1 = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });
+    cachedTextDecoder$1.decode();
+    MAX_SAFARI_DECODE_BYTES$1 = 2146435072;
+    numBytesDecoded$1 = 0;
+    cachedTextEncoder$1 = new TextEncoder();
+    if (!("encodeInto" in cachedTextEncoder$1)) {
+      cachedTextEncoder$1.encodeInto = function(arg, view) {
+        const buf = cachedTextEncoder$1.encode(arg);
+        view.set(buf);
+        return {
+          read: arg.length,
+          written: buf.length
+        };
+      };
+    }
+    WASM_VECTOR_LEN$1 = 0;
+    defaultGlue = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+      __proto__: null,
+      Dialect: Dialect$1,
+      Language: Language$1,
+      Lint: Lint$1,
+      Linter: Linter$1,
+      OrganizedGroup: OrganizedGroup$1,
+      Span: Span$1,
+      Suggestion: Suggestion$1,
+      SuggestionKind: SuggestionKind$1,
+      default: __wbg_init$1,
+      get_default_lint_config: get_default_lint_config$1,
+      get_default_lint_config_as_json: get_default_lint_config_as_json$1,
+      initSync: initSync$1,
+      setup: setup$1,
+      to_title_case: to_title_case$1
+    }, Symbol.toStringTag, { value: "Module" }));
+    Dialect = Object.freeze({
+      American: 0,
+      "0": "American",
+      British: 1,
+      "1": "British",
+      Australian: 2,
+      "2": "Australian",
+      Canadian: 3,
+      "3": "Canadian",
+      Indian: 4,
+      "4": "Indian"
+    });
+    Language = Object.freeze({
+      Plain: 0,
+      "0": "Plain",
+      Markdown: 1,
+      "1": "Markdown",
+      Typst: 2,
+      "2": "Typst"
+    });
+    Lint2 = class _Lint2 {
+      static __wrap(ptr) {
+        const obj = Object.create(_Lint2.prototype);
+        obj.__wbg_ptr = ptr;
+        LintFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      static __unwrap(jsValue) {
+        if (!(jsValue instanceof _Lint2)) {
+          return 0;
+        }
+        return jsValue.__destroy_into_raw();
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        LintFinalization.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_lint_free(ptr, 0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Lint}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.lint_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0(ret[1]);
+        }
+        return _Lint2.__wrap(ret[0]);
+      }
+      /**
+       * Get the content of the source material pointed to by [`Self::span`]
+       * @returns {string}
+       */
+      get_problem_text() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_get_problem_text(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a string representing the general category of the lint.
+       * @returns {string}
+       */
+      lint_kind() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_lint_kind(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a string representing the general category of the lint.
+       * @returns {string}
+       */
+      lint_kind_pretty() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_lint_kind_pretty(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a description of the error.
+       * @returns {string}
+       */
+      message() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_message(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a description of the error as HTML.
+       * @returns {string}
+       */
+      message_html() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_message_html(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get the location of the problematic text.
+       * @returns {Span}
+       */
+      span() {
+        const ret = wasm.lint_span(this.__wbg_ptr);
+        return Span2.__wrap(ret);
+      }
+      /**
+       * Equivalent to calling `.length` on the result of `suggestions()`.
+       * @returns {number}
+       */
+      suggestion_count() {
+        const ret = wasm.lint_suggestion_count(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * Get an array of any suggestions that may resolve the issue.
+       * @returns {Suggestion[]}
+       */
+      suggestions() {
+        const ret = wasm.lint_suggestions(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.lint_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Lint2.prototype[Symbol.dispose] = Lint2.prototype.free;
+    Linter2 = class _Linter2 {
+      static __wrap(ptr) {
+        const obj = Object.create(_Linter2.prototype);
+        obj.__wbg_ptr = ptr;
+        LinterFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        LinterFinalization.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_linter_free(ptr, 0);
+      }
+      /**
+       * Apply a suggestion from a given lint.
+       * This action will be logged to the Linter's statistics.
+       * @param {string} source_text
+       * @param {Lint} lint
+       * @param {Suggestion} suggestion
+       * @returns {string}
+       */
+      apply_suggestion(source_text, lint, suggestion) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+          const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+          const len0 = WASM_VECTOR_LEN;
+          _assertClass(lint, Lint2);
+          _assertClass(suggestion, Suggestion2);
+          const ret = wasm.linter_apply_suggestion(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr, suggestion.__wbg_ptr);
+          var ptr2 = ret[0];
+          var len2 = ret[1];
+          if (ret[3]) {
+            ptr2 = 0;
+            len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+          }
+          deferred3_0 = ptr2;
+          deferred3_1 = len2;
+          return getStringFromWasm0(ptr2, len2);
+        } finally {
+          wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+      }
+      clear_ignored_lints() {
+        wasm.linter_clear_ignored_lints(this.__wbg_ptr);
+      }
+      /**
+       * Clear the user dictionary.
+       */
+      clear_words() {
+        wasm.linter_clear_words(this.__wbg_ptr);
+      }
+      /**
+       * Compute the context hash of a given lint.
+       * @param {string} source_text
+       * @param {Lint} lint
+       * @returns {bigint}
+       */
+      context_hash(source_text, lint) {
+        const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        _assertClass(lint, Lint2);
+        const ret = wasm.linter_context_hash(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr);
+        return BigInt.asUintN(64, ret);
+      }
+      /**
+       * Export the linter's ignored lints as a privacy-respecting JSON list of hashes.
+       * @returns {string}
+       */
+      export_ignored_lints() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_export_ignored_lints(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Export words from the dictionary.
+       * Note: this will only return words previously added by [`Self::import_words`].
+       * @returns {string[]}
+       */
+      export_words() {
+        const ret = wasm.linter_export_words(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @returns {string}
+       */
+      generate_stats_file() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_generate_stats_file(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get the dialect this struct was constructed for.
+       * @returns {Dialect}
+       */
+      get_dialect() {
+        const ret = wasm.linter_get_dialect(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      get_lint_config_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_get_lint_config_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {any}
+       */
+      get_lint_config_as_object() {
+        const ret = wasm.linter_get_lint_config_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Get a JSON map containing the descriptions of all the linting rules, formatted as Markdown.
+       * @returns {string}
+       */
+      get_lint_descriptions_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_get_lint_descriptions_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a Record containing the descriptions of all the linting rules, formatted as Markdown.
+       * @returns {any}
+       */
+      get_lint_descriptions_as_object() {
+        const ret = wasm.linter_get_lint_descriptions_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Get a JSON map containing the descriptions of all the linting rules, formatted as HTML.
+       * @returns {string}
+       */
+      get_lint_descriptions_html_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_get_lint_descriptions_html_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * Get a Record containing the descriptions of all the linting rules, formatted as HTML.
+       * @returns {any}
+       */
+      get_lint_descriptions_html_as_object() {
+        const ret = wasm.linter_get_lint_descriptions_html_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      get_structured_lint_config_as_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.linter_get_structured_lint_config_as_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {any}
+       */
+      get_structured_lint_config_as_object() {
+        const ret = wasm.linter_get_structured_lint_config_as_object(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * Add a specific context hash to the ignored lints list.
+       * @param {BigUint64Array} hashes
+       */
+      ignore_hashes(hashes) {
+        const ptr0 = passArray64ToWasm0(hashes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.linter_ignore_hashes(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * @param {string} source_text
+       * @param {Lint[]} lints
+       */
+      ignore_lints(source_text, lints) {
+        const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArrayJsValueToWasm0(lints, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        wasm.linter_ignore_lints(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+      }
+      /**
+       * Import into the linter's ignored lints from a privacy-respecting JSON list of hashes.
+       * @param {string} json
+       */
+      import_ignored_lints(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_import_ignored_lints(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0(ret[0]);
+        }
+      }
+      /**
+       * @param {string} file
+       */
+      import_stats_file(file) {
+        const ptr0 = passStringToWasm0(file, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_import_stats_file(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0(ret[0]);
+        }
+      }
+      /**
+       * Load a Weirpack from raw bytes, merging its rules into the current linter.
+       * Returns test failures if any are found, and does not import in that case.
+       * @param {Uint8Array} bytes
+       * @returns {any}
+       */
+      import_weirpack(bytes) {
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_import_weirpack(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+      }
+      /**
+       * Import words into the dictionary.
+       * @param {string[]} additional_words
+       */
+      import_words(additional_words) {
+        const ptr0 = passArrayJsValueToWasm0(additional_words, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.linter_import_words(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * Helper method to quickly check if a plain string is likely intended to be English
+       * @param {string} text
+       * @returns {boolean}
+       */
+      is_likely_english(text) {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_is_likely_english(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
+      }
+      /**
+       * Helper method to remove non-English text from a plain English document.
+       * @param {string} text
+       * @returns {string}
+       */
+      isolate_english(text) {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+          const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+          const len0 = WASM_VECTOR_LEN;
+          const ret = wasm.linter_isolate_english(this.__wbg_ptr, ptr0, len0);
+          deferred2_0 = ret[0];
+          deferred2_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+      }
+      /**
+       * Perform the configured linting on the provided text.
+       *
+       * If the provided regex mask cannot be parsed, this method will return an empty array.
+       * @param {string} text
+       * @param {Language} language
+       * @param {boolean} all_headings
+       * @param {string | null | undefined} regex_mask
+       * @param {boolean} dedup
+       * @param {boolean} isolate_english
+       * @returns {Lint[]}
+       */
+      lint(text, language, all_headings, regex_mask, dedup, isolate_english) {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        var ptr1 = isLikeNone(regex_mask) ? 0 : passStringToWasm0(regex_mask, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var len1 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_lint(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);
+        var v3 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v3;
+      }
+      /**
+       * Construct a new `Linter`.
+       * Note that this can mean constructing the curated dictionary, which is the most expensive operation
+       * in Harper.
+       * @param {Dialect} dialect
+       * @returns {Linter}
+       */
+      static new(dialect) {
+        const ret = wasm.linter_new(dialect);
+        return _Linter2.__wrap(ret);
+      }
+      /**
+       * @param {string} text
+       * @param {Language} language
+       * @param {boolean} all_headings
+       * @param {string | null | undefined} regex_mask
+       * @param {boolean} dedup
+       * @param {boolean} isolate_english
+       * @returns {OrganizedGroup[]}
+       */
+      organized_lints(text, language, all_headings, regex_mask, dedup, isolate_english) {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        var ptr1 = isLikeNone(regex_mask) ? 0 : passStringToWasm0(regex_mask, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var len1 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_organized_lints(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);
+        var v3 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v3;
+      }
+      /**
+       * @param {string} json
+       */
+      set_lint_config_from_json(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.linter_set_lint_config_from_json(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+          throw takeFromExternrefTable0(ret[0]);
+        }
+      }
+      /**
+       * @param {any} object
+       */
+      set_lint_config_from_object(object) {
+        const ret = wasm.linter_set_lint_config_from_object(this.__wbg_ptr, object);
+        if (ret[1]) {
+          throw takeFromExternrefTable0(ret[0]);
+        }
+      }
+      /**
+       * @param {bigint | null} [start_time]
+       * @param {bigint | null} [end_time]
+       * @returns {any}
+       */
+      summarize_stats(start_time, end_time) {
+        const ret = wasm.linter_summarize_stats(this.__wbg_ptr, !isLikeNone(start_time), isLikeNone(start_time) ? BigInt(0) : start_time, !isLikeNone(end_time), isLikeNone(end_time) ? BigInt(0) : end_time);
+        return ret;
+      }
+    };
+    if (Symbol.dispose) Linter2.prototype[Symbol.dispose] = Linter2.prototype.free;
+    OrganizedGroup2 = class _OrganizedGroup2 {
+      static __wrap(ptr) {
+        const obj = Object.create(_OrganizedGroup2.prototype);
+        obj.__wbg_ptr = ptr;
+        OrganizedGroupFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        OrganizedGroupFinalization.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_organizedgroup_free(ptr, 0);
+      }
+      /**
+       * @returns {string}
+       */
+      get group() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.__wbg_get_organizedgroup_group(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {Lint[]}
+       */
+      get lints() {
+        const ret = wasm.__wbg_get_organizedgroup_lints(this.__wbg_ptr);
+        var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+      }
+      /**
+       * @param {string} arg0
+       */
+      set group(arg0) {
+        const ptr0 = passStringToWasm0(arg0, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.__wbg_set_organizedgroup_group(this.__wbg_ptr, ptr0, len0);
+      }
+      /**
+       * @param {Lint[]} arg0
+       */
+      set lints(arg0) {
+        const ptr0 = passArrayJsValueToWasm0(arg0, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.__wbg_set_organizedgroup_lints(this.__wbg_ptr, ptr0, len0);
+      }
+    };
+    if (Symbol.dispose) OrganizedGroup2.prototype[Symbol.dispose] = OrganizedGroup2.prototype.free;
+    Span2 = class _Span2 {
+      static __wrap(ptr) {
+        const obj = Object.create(_Span2.prototype);
+        obj.__wbg_ptr = ptr;
+        SpanFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        SpanFinalization.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_span_free(ptr, 0);
+      }
+      /**
+       * @returns {number}
+       */
+      get end() {
+        const ret = wasm.__wbg_get_span_end(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @returns {number}
+       */
+      get start() {
+        const ret = wasm.__wbg_get_span_start(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @param {number} arg0
+       */
+      set end(arg0) {
+        wasm.__wbg_set_span_end(this.__wbg_ptr, arg0);
+      }
+      /**
+       * @param {number} arg0
+       */
+      set start(arg0) {
+        wasm.__wbg_set_span_start(this.__wbg_ptr, arg0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Span}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.span_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0(ret[1]);
+        }
+        return _Span2.__wrap(ret[0]);
+      }
+      /**
+       * @returns {boolean}
+       */
+      is_empty() {
+        const ret = wasm.span_is_empty(this.__wbg_ptr);
+        return ret !== 0;
+      }
+      /**
+       * @returns {number}
+       */
+      len() {
+        const ret = wasm.span_len(this.__wbg_ptr);
+        return ret >>> 0;
+      }
+      /**
+       * @param {number} start
+       * @param {number} end
+       * @returns {Span}
+       */
+      static new(start, end) {
+        const ret = wasm.span_new(start, end);
+        return _Span2.__wrap(ret);
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.span_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Span2.prototype[Symbol.dispose] = Span2.prototype.free;
+    Suggestion2 = class _Suggestion2 {
+      static __wrap(ptr) {
+        const obj = Object.create(_Suggestion2.prototype);
+        obj.__wbg_ptr = ptr;
+        SuggestionFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+      }
+      __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        SuggestionFinalization.unregister(this);
+        return ptr;
+      }
+      free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_suggestion_free(ptr, 0);
+      }
+      /**
+       * @param {string} json
+       * @returns {Suggestion}
+       */
+      static from_json(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.suggestion_from_json(ptr0, len0);
+        if (ret[2]) {
+          throw takeFromExternrefTable0(ret[1]);
+        }
+        return _Suggestion2.__wrap(ret[0]);
+      }
+      /**
+       * Get the text that is going to replace the problematic section.
+       * If [`Self::kind`] is `SuggestionKind::Remove`, this will return an empty
+       * string.
+       * @returns {string}
+       */
+      get_replacement_text() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.suggestion_get_replacement_text(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+      /**
+       * @returns {SuggestionKind}
+       */
+      kind() {
+        const ret = wasm.suggestion_kind(this.__wbg_ptr);
+        return ret;
+      }
+      /**
+       * @returns {string}
+       */
+      to_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+          const ret = wasm.suggestion_to_json(this.__wbg_ptr);
+          deferred1_0 = ret[0];
+          deferred1_1 = ret[1];
+          return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+      }
+    };
+    if (Symbol.dispose) Suggestion2.prototype[Symbol.dispose] = Suggestion2.prototype.free;
+    SuggestionKind = Object.freeze({
+      /**
+       * Replace the problematic text.
+       */
+      Replace: 0,
+      "0": "Replace",
+      /**
+       * Remove the problematic text.
+       */
+      Remove: 1,
+      "1": "Remove",
+      /**
+       * Insert additional text after the error.
+       */
+      InsertAfter: 2,
+      "2": "InsertAfter"
+    });
+    LintFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm.__wbg_lint_free(ptr, 1));
+    LinterFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm.__wbg_linter_free(ptr, 1));
+    OrganizedGroupFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm.__wbg_organizedgroup_free(ptr, 1));
+    SpanFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm.__wbg_span_free(ptr, 1));
+    SuggestionFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+    }, unregister: () => {
+    } } : new FinalizationRegistry((ptr) => wasm.__wbg_suggestion_free(ptr, 1));
+    cachedBigUint64ArrayMemory0 = null;
+    cachedDataViewMemory0 = null;
+    cachedUint8ArrayMemory0 = null;
+    cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });
+    cachedTextDecoder.decode();
+    MAX_SAFARI_DECODE_BYTES = 2146435072;
+    numBytesDecoded = 0;
+    cachedTextEncoder = new TextEncoder();
+    if (!("encodeInto" in cachedTextEncoder)) {
+      cachedTextEncoder.encodeInto = function(arg, view) {
+        const buf = cachedTextEncoder.encode(arg);
+        view.set(buf);
+        return {
+          read: arg.length,
+          written: buf.length
+        };
+      };
+    }
+    WASM_VECTOR_LEN = 0;
+    fullGlue = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+      __proto__: null,
+      Dialect,
+      Language,
+      Lint: Lint2,
+      Linter: Linter2,
+      OrganizedGroup: OrganizedGroup2,
+      Span: Span2,
+      Suggestion: Suggestion2,
+      SuggestionKind,
+      default: __wbg_init,
+      get_default_lint_config,
+      get_default_lint_config_as_json,
+      initSync,
+      setup,
+      to_title_case
+    }, Symbol.toStringTag, { value: "Module" }));
+    _PLazy = class _PLazy2 extends Promise {
+      constructor(executor) {
+        super((resolve) => {
+          resolve();
+        });
+        __privateAdd(this, _executor);
+        __privateAdd(this, _promise);
+        __privateSet(this, _executor, executor);
+      }
+      static from(function_) {
+        return new _PLazy2((resolve) => {
+          resolve(function_());
+        });
+      }
+      static resolve(value) {
+        return new _PLazy2((resolve) => {
+          resolve(value);
+        });
+      }
+      static reject(error) {
+        return new _PLazy2((resolve, reject) => {
+          reject(error);
+        });
+      }
+      then(onFulfilled, onRejected) {
+        __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));
+        return __privateGet(this, _promise).then(onFulfilled, onRejected);
+      }
+      catch(onRejected) {
+        __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));
+        return __privateGet(this, _promise).catch(onRejected);
+      }
+      finally(onFinally) {
+        __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));
+        return __privateGet(this, _promise).finally(onFinally);
+      }
+    };
+    _executor = /* @__PURE__ */ new WeakMap();
+    _promise = /* @__PURE__ */ new WeakMap();
+    PLazy = _PLazy;
+    copyProperty = (to, from, property, ignoreNonConfigurable) => {
+      if (property === "length" || property === "prototype") {
+        return;
+      }
+      if (property === "arguments" || property === "caller") {
+        return;
+      }
+      const toDescriptor = Object.getOwnPropertyDescriptor(to, property);
+      const fromDescriptor = Object.getOwnPropertyDescriptor(from, property);
+      if (!canCopyProperty(toDescriptor, fromDescriptor) && ignoreNonConfigurable) {
+        return;
+      }
+      Object.defineProperty(to, property, fromDescriptor);
+    };
+    canCopyProperty = function(toDescriptor, fromDescriptor) {
+      return toDescriptor === void 0 || toDescriptor.configurable || toDescriptor.writable === fromDescriptor.writable && toDescriptor.enumerable === fromDescriptor.enumerable && toDescriptor.configurable === fromDescriptor.configurable && (toDescriptor.writable || toDescriptor.value === fromDescriptor.value);
+    };
+    changePrototype = (to, from) => {
+      const fromPrototype = Object.getPrototypeOf(from);
+      if (fromPrototype === Object.getPrototypeOf(to)) {
+        return;
+      }
+      Object.setPrototypeOf(to, fromPrototype);
+    };
+    wrappedToString = (withName, fromBody) => `/* Wrapped ${withName}*/
+${fromBody}`;
+    toStringDescriptor = Object.getOwnPropertyDescriptor(Function.prototype, "toString");
+    toStringName = Object.getOwnPropertyDescriptor(Function.prototype.toString, "name");
+    changeToString = (to, from, name) => {
+      const withName = name === "" ? "" : `with ${name.trim()}() `;
+      const newToString = wrappedToString.bind(null, withName, from.toString());
+      Object.defineProperty(newToString, "name", toStringName);
+      Object.defineProperty(to, "toString", { ...toStringDescriptor, value: newToString });
+    };
+    cacheStore = /* @__PURE__ */ new WeakMap();
+    loadBinaryByFlavor = {
+      full: pMemoize((binary) => loadBinaryUncached(binary, "full")),
+      slim: pMemoize((binary) => loadBinaryUncached(binary, "slim"))
+    };
+    BinaryModuleImpl = class {
+      constructor() {
+        __publicField(this, "url", "");
+        __publicField(this, "glueFlavor", "full");
+        __publicField(this, "inner", null);
+      }
+      /** Load a binary from a specified URL. This is the only recommended way to construct this type. */
+      static create(url, glueFlavor) {
+        const module2 = new SuperBinaryModule();
+        module2.url = url;
+        module2.glueFlavor = glueFlavor ?? inferGlueFlavor(typeof url === "string" ? url : url.href);
+        module2.inner = PLazy.from(
+          () => loadBinary(typeof module2.url === "string" ? module2.url : module2.url.href, module2.glueFlavor)
+        );
+        return module2;
+      }
+      async getDefaultLintConfigAsJSON() {
+        const exported = await this.inner;
+        return exported.get_default_lint_config_as_json();
+      }
+      async getDefaultLintConfig() {
+        const exported = await this.inner;
+        return exported.get_default_lint_config();
+      }
+      async toTitleCase(text) {
+        const exported = await this.inner;
+        return exported.to_title_case(text);
+      }
+      async setup() {
+        const exported = await this.inner;
+        exported.setup();
+      }
+    };
+    SuperBinaryModule = class extends BinaryModuleImpl {
+      async createLinter(dialect) {
+        const exported = await this.getBinaryModule();
+        return exported.Linter.new(dialect ?? Dialect$1.American);
+      }
+      async getBinaryModule() {
+        return await PLazy.from(
+          () => loadBinary(typeof this.url === "string" ? this.url : this.url.href, this.glueFlavor)
+        );
+      }
+    };
+  }
+});
+
+// node_modules/harper.js/dist/index.js
+function toWasmLanguage(language) {
+  switch (language) {
+    case "plaintext":
+      return Language$1.Plain;
+    case "typst":
+      return Language$1.Typst;
+    case "markdown":
+    case void 0:
+      return Language$1.Markdown;
+    default:
+      console.warn(`Unknown Harper language '${String(language)}'; using markdown.`);
+      return Language$1.Markdown;
+  }
+}
+function toWasmLintArgs(text, options) {
+  return [
+    text,
+    toWasmLanguage(options == null ? void 0 : options.language),
+    (options == null ? void 0 : options.forceAllHeadings) ?? false,
+    options == null ? void 0 : options.regex_mask,
+    (options == null ? void 0 : options.dedup) ?? true,
+    (options == null ? void 0 : options.isolateEnglish) ?? false
+  ];
+}
+var __defProp3, __defNormalProp2, __publicField2, LocalLinter, jsContent, blob, u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, flt, i, i, i, i, fdt, i, et, td, tds;
+var init_dist = __esm({
+  "node_modules/harper.js/dist/index.js"() {
+    init_BinaryModule_S5UABkWQ();
+    init_BinaryModule_S5UABkWQ();
+    __defProp3 = Object.defineProperty;
+    __defNormalProp2 = (obj, key, value) => key in obj ? __defProp3(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+    __publicField2 = (obj, key, value) => __defNormalProp2(obj, typeof key !== "symbol" ? key + "" : key, value);
+    LocalLinter = class {
+      constructor(init) {
+        __publicField2(this, "binary");
+        __publicField2(this, "inner");
+        __publicField2(this, "disposed", false);
+        this.binary = init.binary;
+        this.binary.setup();
+        this.inner = this.createInner(init.dialect);
+      }
+      createInner(dialect) {
+        return PLazy.from(async () => {
+          await this.binary.setup();
+          return this.binary.createLinter(dialect);
+        });
+      }
+      async setup() {
+        await this.lint("", { language: "plaintext" });
+        const exported = await this.exportIgnoredLints();
+        await this.importIgnoredLints(exported);
+      }
+      async lint(text, options) {
+        const inner = await this.inner;
+        return inner.lint(...toWasmLintArgs(text, options));
+      }
+      async organizedLints(text, options) {
+        const inner = await this.inner;
+        const lintGroups = inner.organized_lints(...toWasmLintArgs(text, options));
+        const output = {};
+        for (const group of lintGroups) {
+          output[group.group] = group.lints;
+          group.free();
+        }
+        return output;
+      }
+      async applySuggestion(text, lint, suggestion) {
+        const inner = await this.inner;
+        return inner.apply_suggestion(text, lint, suggestion);
+      }
+      async isLikelyEnglish(text) {
+        const inner = await this.inner;
+        return inner.is_likely_english(text);
+      }
+      async isolateEnglish(text) {
+        const inner = await this.inner;
+        return inner.isolate_english(text);
+      }
+      async getLintConfig() {
+        const inner = await this.inner;
+        return inner.get_lint_config_as_object();
+      }
+      async getDefaultLintConfigAsJSON() {
+        return await this.binary.getDefaultLintConfigAsJSON();
+      }
+      async getDefaultLintConfig() {
+        return await this.binary.getDefaultLintConfig();
+      }
+      async getStructuredLintConfig() {
+        const inner = await this.inner;
+        return inner.get_structured_lint_config_as_object();
+      }
+      async getStructuredLintConfigJSON() {
+        const inner = await this.inner;
+        return inner.get_structured_lint_config_as_json();
+      }
+      async setLintConfig(config) {
+        const inner = await this.inner;
+        inner.set_lint_config_from_object(config);
+      }
+      async getLintConfigAsJSON() {
+        const inner = await this.inner;
+        return inner.get_lint_config_as_json();
+      }
+      async setLintConfigWithJSON(config) {
+        const inner = await this.inner;
+        inner.set_lint_config_from_json(config);
+      }
+      async toTitleCase(text) {
+        return await this.binary.toTitleCase(text);
+      }
+      async getLintDescriptions() {
+        const inner = await this.inner;
+        return inner.get_lint_descriptions_as_object();
+      }
+      async getLintDescriptionsAsJSON() {
+        const inner = await this.inner;
+        return inner.get_lint_descriptions_as_json();
+      }
+      async getLintDescriptionsHTML() {
+        const inner = await this.inner;
+        return inner.get_lint_descriptions_html_as_object();
+      }
+      async getLintDescriptionsHTMLAsJSON() {
+        const inner = await this.inner;
+        return inner.get_lint_descriptions_html_as_json();
+      }
+      async ignoreLint(source, lint) {
+        return await this.ignoreLints(source, [lint]);
+      }
+      async ignoreLints(source, lints) {
+        const inner = await this.inner;
+        inner.ignore_lints(source, lints);
+      }
+      async ignoreLintHash(hash) {
+        const inner = await this.inner;
+        inner.ignore_hashes(new BigUint64Array([hash]));
+      }
+      async exportIgnoredLints() {
+        const inner = await this.inner;
+        return inner.export_ignored_lints();
+      }
+      async importIgnoredLints(json) {
+        const inner = await this.inner;
+        inner.import_ignored_lints(json);
+      }
+      async contextHash(source, lint) {
+        const inner = await this.inner;
+        return inner.context_hash(source, lint);
+      }
+      async clearIgnoredLints() {
+        const inner = await this.inner;
+        inner.clear_ignored_lints();
+      }
+      async clearWords() {
+        const inner = await this.inner;
+        return inner.clear_words();
+      }
+      async importWords(words) {
+        const inner = await this.inner;
+        return inner.import_words(words);
+      }
+      async exportWords() {
+        const inner = await this.inner;
+        return inner.export_words();
+      }
+      async getDialect() {
+        const inner = await this.inner;
+        return inner.get_dialect();
+      }
+      async setDialect(dialect) {
+        const inner = await this.inner;
+        if (inner.get_dialect() !== dialect) {
+          inner.free();
+          this.inner = this.createInner(dialect);
+        }
+        return Promise.resolve();
+      }
+      async summarizeStats(start, end) {
+        const inner = await this.inner;
+        return inner.summarize_stats(start, end);
+      }
+      async generateStatsFile() {
+        const inner = await this.inner;
+        return inner.generate_stats_file();
+      }
+      async importStatsFile(statsFile) {
+        const inner = await this.inner;
+        return inner.import_stats_file(statsFile);
+      }
+      /**
+       * Load a Weirpack from a Blob.
+       *
+       * Returns `undefined` if tests pass and rules are imported, otherwise returns
+       * the Weirpack test failures.
+       */
+      async loadWeirpackFromBlob(blob2) {
+        const bytes = new Uint8Array(await blob2.arrayBuffer());
+        return this.loadWeirpackFromBytes(bytes);
+      }
+      /**
+       * Load a Weirpack from a byte array.
+       *
+       * Returns `undefined` if tests pass and rules are imported, otherwise returns
+       * the Weirpack test failures.
+       */
+      async loadWeirpackFromBytes(bytes) {
+        const inner = await this.inner;
+        const data = bytes instanceof Uint8Array ? bytes : Uint8Array.from(bytes);
+        const result = inner.import_weirpack(data);
+        return result;
+      }
+      async dispose() {
+        if (this.disposed) {
+          return;
+        }
+        this.disposed = true;
+        const inner = await this.inner;
+        inner.free();
+      }
+    };
+    jsContent = 'var __defProp = Object.defineProperty;\nvar __typeError = (msg) => {\n  throw TypeError(msg);\n};\nvar __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;\nvar __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);\nvar __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);\nvar __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));\nvar __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);\nvar __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);\nvar _executor, _promise;\nconst Dialect$1 = Object.freeze({\n  American: 0,\n  "0": "American",\n  British: 1,\n  "1": "British",\n  Australian: 2,\n  "2": "Australian",\n  Canadian: 3,\n  "3": "Canadian",\n  Indian: 4,\n  "4": "Indian"\n});\nconst Language$1 = Object.freeze({\n  Plain: 0,\n  "0": "Plain",\n  Markdown: 1,\n  "1": "Markdown",\n  Typst: 2,\n  "2": "Typst"\n});\nlet Lint$1 = class Lint {\n  static __wrap(ptr) {\n    const obj = Object.create(Lint.prototype);\n    obj.__wbg_ptr = ptr;\n    LintFinalization$1.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  static __unwrap(jsValue) {\n    if (!(jsValue instanceof Lint)) {\n      return 0;\n    }\n    return jsValue.__destroy_into_raw();\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    LintFinalization$1.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm$1.__wbg_lint_free(ptr, 0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Lint}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.lint_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0$1(ret[1]);\n    }\n    return Lint.__wrap(ret[0]);\n  }\n  /**\n   * Get the content of the source material pointed to by [`Self::span`]\n   * @returns {string}\n   */\n  get_problem_text() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_get_problem_text(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a string representing the general category of the lint.\n   * @returns {string}\n   */\n  lint_kind() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_lint_kind(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a string representing the general category of the lint.\n   * @returns {string}\n   */\n  lint_kind_pretty() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_lint_kind_pretty(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a description of the error.\n   * @returns {string}\n   */\n  message() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_message(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a description of the error as HTML.\n   * @returns {string}\n   */\n  message_html() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_message_html(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get the location of the problematic text.\n   * @returns {Span}\n   */\n  span() {\n    const ret = wasm$1.lint_span(this.__wbg_ptr);\n    return Span$1.__wrap(ret);\n  }\n  /**\n   * Equivalent to calling `.length` on the result of `suggestions()`.\n   * @returns {number}\n   */\n  suggestion_count() {\n    const ret = wasm$1.lint_suggestion_count(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * Get an array of any suggestions that may resolve the issue.\n   * @returns {Suggestion[]}\n   */\n  suggestions() {\n    const ret = wasm$1.lint_suggestions(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);\n    wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.lint_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n};\nif (Symbol.dispose) Lint$1.prototype[Symbol.dispose] = Lint$1.prototype.free;\nlet Linter$1 = class Linter {\n  static __wrap(ptr) {\n    const obj = Object.create(Linter.prototype);\n    obj.__wbg_ptr = ptr;\n    LinterFinalization$1.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    LinterFinalization$1.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm$1.__wbg_linter_free(ptr, 0);\n  }\n  /**\n   * Apply a suggestion from a given lint.\n   * This action will be logged to the Linter\'s statistics.\n   * @param {string} source_text\n   * @param {Lint} lint\n   * @param {Suggestion} suggestion\n   * @returns {string}\n   */\n  apply_suggestion(source_text, lint, suggestion) {\n    let deferred3_0;\n    let deferred3_1;\n    try {\n      const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      const len0 = WASM_VECTOR_LEN$1;\n      _assertClass$1(lint, Lint$1);\n      _assertClass$1(suggestion, Suggestion$1);\n      const ret = wasm$1.linter_apply_suggestion(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr, suggestion.__wbg_ptr);\n      var ptr2 = ret[0];\n      var len2 = ret[1];\n      if (ret[3]) {\n        ptr2 = 0;\n        len2 = 0;\n        throw takeFromExternrefTable0$1(ret[2]);\n      }\n      deferred3_0 = ptr2;\n      deferred3_1 = len2;\n      return getStringFromWasm0$1(ptr2, len2);\n    } finally {\n      wasm$1.__wbindgen_free(deferred3_0, deferred3_1, 1);\n    }\n  }\n  clear_ignored_lints() {\n    wasm$1.linter_clear_ignored_lints(this.__wbg_ptr);\n  }\n  /**\n   * Clear the user dictionary.\n   */\n  clear_words() {\n    wasm$1.linter_clear_words(this.__wbg_ptr);\n  }\n  /**\n   * Compute the context hash of a given lint.\n   * @param {string} source_text\n   * @param {Lint} lint\n   * @returns {bigint}\n   */\n  context_hash(source_text, lint) {\n    const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    _assertClass$1(lint, Lint$1);\n    const ret = wasm$1.linter_context_hash(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr);\n    return BigInt.asUintN(64, ret);\n  }\n  /**\n   * Export the linter\'s ignored lints as a privacy-respecting JSON list of hashes.\n   * @returns {string}\n   */\n  export_ignored_lints() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_export_ignored_lints(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Export words from the dictionary.\n   * Note: this will only return words previously added by [`Self::import_words`].\n   * @returns {string[]}\n   */\n  export_words() {\n    const ret = wasm$1.linter_export_words(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);\n    wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @returns {string}\n   */\n  generate_stats_file() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_generate_stats_file(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get the dialect this struct was constructed for.\n   * @returns {Dialect}\n   */\n  get_dialect() {\n    const ret = wasm$1.linter_get_dialect(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  get_lint_config_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_get_lint_config_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {any}\n   */\n  get_lint_config_as_object() {\n    const ret = wasm$1.linter_get_lint_config_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Get a JSON map containing the descriptions of all the linting rules, formatted as Markdown.\n   * @returns {string}\n   */\n  get_lint_descriptions_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_get_lint_descriptions_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a Record containing the descriptions of all the linting rules, formatted as Markdown.\n   * @returns {any}\n   */\n  get_lint_descriptions_as_object() {\n    const ret = wasm$1.linter_get_lint_descriptions_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Get a JSON map containing the descriptions of all the linting rules, formatted as HTML.\n   * @returns {string}\n   */\n  get_lint_descriptions_html_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_get_lint_descriptions_html_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a Record containing the descriptions of all the linting rules, formatted as HTML.\n   * @returns {any}\n   */\n  get_lint_descriptions_html_as_object() {\n    const ret = wasm$1.linter_get_lint_descriptions_html_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  get_structured_lint_config_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.linter_get_structured_lint_config_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {any}\n   */\n  get_structured_lint_config_as_object() {\n    const ret = wasm$1.linter_get_structured_lint_config_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Add a specific context hash to the ignored lints list.\n   * @param {BigUint64Array} hashes\n   */\n  ignore_hashes(hashes) {\n    const ptr0 = passArray64ToWasm0$1(hashes, wasm$1.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    wasm$1.linter_ignore_hashes(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * @param {string} source_text\n   * @param {Lint[]} lints\n   */\n  ignore_lints(source_text, lints) {\n    const ptr0 = passStringToWasm0$1(source_text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ptr1 = passArrayJsValueToWasm0$1(lints, wasm$1.__wbindgen_malloc);\n    const len1 = WASM_VECTOR_LEN$1;\n    wasm$1.linter_ignore_lints(this.__wbg_ptr, ptr0, len0, ptr1, len1);\n  }\n  /**\n   * Import into the linter\'s ignored lints from a privacy-respecting JSON list of hashes.\n   * @param {string} json\n   */\n  import_ignored_lints(json) {\n    const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_import_ignored_lints(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0$1(ret[0]);\n    }\n  }\n  /**\n   * @param {string} file\n   */\n  import_stats_file(file) {\n    const ptr0 = passStringToWasm0$1(file, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_import_stats_file(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0$1(ret[0]);\n    }\n  }\n  /**\n   * Load a Weirpack from raw bytes, merging its rules into the current linter.\n   * Returns test failures if any are found, and does not import in that case.\n   * @param {Uint8Array} bytes\n   * @returns {any}\n   */\n  import_weirpack(bytes) {\n    const ptr0 = passArray8ToWasm0$1(bytes, wasm$1.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_import_weirpack(this.__wbg_ptr, ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0$1(ret[1]);\n    }\n    return takeFromExternrefTable0$1(ret[0]);\n  }\n  /**\n   * Import words into the dictionary.\n   * @param {string[]} additional_words\n   */\n  import_words(additional_words) {\n    const ptr0 = passArrayJsValueToWasm0$1(additional_words, wasm$1.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    wasm$1.linter_import_words(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * Helper method to quickly check if a plain string is likely intended to be English\n   * @param {string} text\n   * @returns {boolean}\n   */\n  is_likely_english(text) {\n    const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_is_likely_english(this.__wbg_ptr, ptr0, len0);\n    return ret !== 0;\n  }\n  /**\n   * Helper method to remove non-English text from a plain English document.\n   * @param {string} text\n   * @returns {string}\n   */\n  isolate_english(text) {\n    let deferred2_0;\n    let deferred2_1;\n    try {\n      const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      const len0 = WASM_VECTOR_LEN$1;\n      const ret = wasm$1.linter_isolate_english(this.__wbg_ptr, ptr0, len0);\n      deferred2_0 = ret[0];\n      deferred2_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred2_0, deferred2_1, 1);\n    }\n  }\n  /**\n   * Perform the configured linting on the provided text.\n   *\n   * If the provided regex mask cannot be parsed, this method will return an empty array.\n   * @param {string} text\n   * @param {Language} language\n   * @param {boolean} all_headings\n   * @param {string | null | undefined} regex_mask\n   * @param {boolean} dedup\n   * @param {boolean} isolate_english\n   * @returns {Lint[]}\n   */\n  lint(text, language, all_headings, regex_mask, dedup, isolate_english) {\n    const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    var ptr1 = isLikeNone$1(regex_mask) ? 0 : passStringToWasm0$1(regex_mask, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    var len1 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_lint(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);\n    var v3 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);\n    wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v3;\n  }\n  /**\n   * Construct a new `Linter`.\n   * Note that this can mean constructing the curated dictionary, which is the most expensive operation\n   * in Harper.\n   * @param {Dialect} dialect\n   * @returns {Linter}\n   */\n  static new(dialect) {\n    const ret = wasm$1.linter_new(dialect);\n    return Linter.__wrap(ret);\n  }\n  /**\n   * @param {string} text\n   * @param {Language} language\n   * @param {boolean} all_headings\n   * @param {string | null | undefined} regex_mask\n   * @param {boolean} dedup\n   * @param {boolean} isolate_english\n   * @returns {OrganizedGroup[]}\n   */\n  organized_lints(text, language, all_headings, regex_mask, dedup, isolate_english) {\n    const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    var ptr1 = isLikeNone$1(regex_mask) ? 0 : passStringToWasm0$1(regex_mask, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    var len1 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_organized_lints(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);\n    var v3 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);\n    wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v3;\n  }\n  /**\n   * @param {string} json\n   */\n  set_lint_config_from_json(json) {\n    const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.linter_set_lint_config_from_json(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0$1(ret[0]);\n    }\n  }\n  /**\n   * @param {any} object\n   */\n  set_lint_config_from_object(object) {\n    const ret = wasm$1.linter_set_lint_config_from_object(this.__wbg_ptr, object);\n    if (ret[1]) {\n      throw takeFromExternrefTable0$1(ret[0]);\n    }\n  }\n  /**\n   * @param {bigint | null} [start_time]\n   * @param {bigint | null} [end_time]\n   * @returns {any}\n   */\n  summarize_stats(start_time, end_time) {\n    const ret = wasm$1.linter_summarize_stats(this.__wbg_ptr, !isLikeNone$1(start_time), isLikeNone$1(start_time) ? BigInt(0) : start_time, !isLikeNone$1(end_time), isLikeNone$1(end_time) ? BigInt(0) : end_time);\n    return ret;\n  }\n};\nif (Symbol.dispose) Linter$1.prototype[Symbol.dispose] = Linter$1.prototype.free;\nlet OrganizedGroup$1 = class OrganizedGroup {\n  static __wrap(ptr) {\n    const obj = Object.create(OrganizedGroup.prototype);\n    obj.__wbg_ptr = ptr;\n    OrganizedGroupFinalization$1.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    OrganizedGroupFinalization$1.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm$1.__wbg_organizedgroup_free(ptr, 0);\n  }\n  /**\n   * @returns {string}\n   */\n  get group() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.__wbg_get_organizedgroup_group(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {Lint[]}\n   */\n  get lints() {\n    const ret = wasm$1.__wbg_get_organizedgroup_lints(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0$1(ret[0], ret[1]);\n    wasm$1.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @param {string} arg0\n   */\n  set group(arg0) {\n    const ptr0 = passStringToWasm0$1(arg0, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    wasm$1.__wbg_set_organizedgroup_group(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * @param {Lint[]} arg0\n   */\n  set lints(arg0) {\n    const ptr0 = passArrayJsValueToWasm0$1(arg0, wasm$1.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    wasm$1.__wbg_set_organizedgroup_lints(this.__wbg_ptr, ptr0, len0);\n  }\n};\nif (Symbol.dispose) OrganizedGroup$1.prototype[Symbol.dispose] = OrganizedGroup$1.prototype.free;\nlet Span$1 = class Span {\n  static __wrap(ptr) {\n    const obj = Object.create(Span.prototype);\n    obj.__wbg_ptr = ptr;\n    SpanFinalization$1.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    SpanFinalization$1.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm$1.__wbg_span_free(ptr, 0);\n  }\n  /**\n   * @returns {number}\n   */\n  get end() {\n    const ret = wasm$1.__wbg_get_span_end(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @returns {number}\n   */\n  get start() {\n    const ret = wasm$1.__wbg_get_span_start(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @param {number} arg0\n   */\n  set end(arg0) {\n    wasm$1.__wbg_set_span_end(this.__wbg_ptr, arg0);\n  }\n  /**\n   * @param {number} arg0\n   */\n  set start(arg0) {\n    wasm$1.__wbg_set_span_start(this.__wbg_ptr, arg0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Span}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.span_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0$1(ret[1]);\n    }\n    return Span.__wrap(ret[0]);\n  }\n  /**\n   * @returns {boolean}\n   */\n  is_empty() {\n    const ret = wasm$1.span_is_empty(this.__wbg_ptr);\n    return ret !== 0;\n  }\n  /**\n   * @returns {number}\n   */\n  len() {\n    const ret = wasm$1.span_len(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @param {number} start\n   * @param {number} end\n   * @returns {Span}\n   */\n  static new(start, end) {\n    const ret = wasm$1.span_new(start, end);\n    return Span.__wrap(ret);\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.span_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n};\nif (Symbol.dispose) Span$1.prototype[Symbol.dispose] = Span$1.prototype.free;\nlet Suggestion$1 = class Suggestion {\n  static __wrap(ptr) {\n    const obj = Object.create(Suggestion.prototype);\n    obj.__wbg_ptr = ptr;\n    SuggestionFinalization$1.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    SuggestionFinalization$1.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm$1.__wbg_suggestion_free(ptr, 0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Suggestion}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0$1(json, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.suggestion_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0$1(ret[1]);\n    }\n    return Suggestion.__wrap(ret[0]);\n  }\n  /**\n   * Get the text that is going to replace the problematic section.\n   * If [`Self::kind`] is `SuggestionKind::Remove`, this will return an empty\n   * string.\n   * @returns {string}\n   */\n  get_replacement_text() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.suggestion_get_replacement_text(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {SuggestionKind}\n   */\n  kind() {\n    const ret = wasm$1.suggestion_kind(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm$1.suggestion_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0$1(ret[0], ret[1]);\n    } finally {\n      wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n};\nif (Symbol.dispose) Suggestion$1.prototype[Symbol.dispose] = Suggestion$1.prototype.free;\nconst SuggestionKind$1 = Object.freeze({\n  /**\n   * Replace the problematic text.\n   */\n  Replace: 0,\n  "0": "Replace",\n  /**\n   * Remove the problematic text.\n   */\n  Remove: 1,\n  "1": "Remove",\n  /**\n   * Insert additional text after the error.\n   */\n  InsertAfter: 2,\n  "2": "InsertAfter"\n});\nfunction get_default_lint_config$1() {\n  const ret = wasm$1.get_default_lint_config();\n  return ret;\n}\nfunction get_default_lint_config_as_json$1() {\n  let deferred1_0;\n  let deferred1_1;\n  try {\n    const ret = wasm$1.get_default_lint_config_as_json();\n    deferred1_0 = ret[0];\n    deferred1_1 = ret[1];\n    return getStringFromWasm0$1(ret[0], ret[1]);\n  } finally {\n    wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n  }\n}\nfunction setup$1() {\n  wasm$1.setup();\n}\nfunction to_title_case$1(text) {\n  let deferred2_0;\n  let deferred2_1;\n  try {\n    const ptr0 = passStringToWasm0$1(text, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN$1;\n    const ret = wasm$1.to_title_case(ptr0, len0);\n    deferred2_0 = ret[0];\n    deferred2_1 = ret[1];\n    return getStringFromWasm0$1(ret[0], ret[1]);\n  } finally {\n    wasm$1.__wbindgen_free(deferred2_0, deferred2_1, 1);\n  }\n}\nfunction __wbg_get_imports$1() {\n  const import0 = {\n    __proto__: null,\n    __wbg_Error_30c8987f7c2ed4e2: function(arg0, arg1) {\n      const ret = Error(getStringFromWasm0$1(arg0, arg1));\n      return ret;\n    },\n    __wbg_String_8564e559799eccda: function(arg0, arg1) {\n      const ret = String(arg1);\n      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN$1;\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_boolean_get_5b446f51afd21013: function(arg0) {\n      const v = arg0;\n      const ret = typeof v === "boolean" ? v : void 0;\n      return isLikeNone$1(ret) ? 16777215 : ret ? 1 : 0;\n    },\n    __wbg___wbindgen_debug_string_4687d8d8c2017d52: function(arg0, arg1) {\n      const ret = debugString$1(arg1);\n      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN$1;\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_is_function_1f9d30630b8b1d3d: function(arg0) {\n      const ret = typeof arg0 === "function";\n      return ret;\n    },\n    __wbg___wbindgen_is_object_3c45d4f2dde4e749: function(arg0) {\n      const val = arg0;\n      const ret = typeof val === "object" && val !== null;\n      return ret;\n    },\n    __wbg___wbindgen_is_string_90b56bc79aad6f6c: function(arg0) {\n      const ret = typeof arg0 === "string";\n      return ret;\n    },\n    __wbg___wbindgen_jsval_loose_eq_677f21e468d6b461: function(arg0, arg1) {\n      const ret = arg0 == arg1;\n      return ret;\n    },\n    __wbg___wbindgen_number_get_2e0e7dee9f701a71: function(arg0, arg1) {\n      const obj = arg1;\n      const ret = typeof obj === "number" ? obj : void 0;\n      getDataViewMemory0$1().setFloat64(arg0 + 8 * 1, isLikeNone$1(ret) ? 0 : ret, true);\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, !isLikeNone$1(ret), true);\n    },\n    __wbg___wbindgen_string_get_0380ccaa2f57f0d9: function(arg0, arg1) {\n      const obj = arg1;\n      const ret = typeof obj === "string" ? obj : void 0;\n      var ptr1 = isLikeNone$1(ret) ? 0 : passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      var len1 = WASM_VECTOR_LEN$1;\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_throw_41e9ee4f547fc59a: function(arg0, arg1) {\n      throw new Error(getStringFromWasm0$1(arg0, arg1));\n    },\n    __wbg_call_6137034ef55c9d0f: function() {\n      return handleError$1(function(arg0, arg1) {\n        const ret = arg0.call(arg1);\n        return ret;\n      }, arguments);\n    },\n    __wbg_done_b41a1d26cdb37fb6: function(arg0) {\n      const ret = arg0.done;\n      return ret;\n    },\n    __wbg_entries_fb6397112b1de25f: function(arg0) {\n      const ret = Object.entries(arg0);\n      return ret;\n    },\n    __wbg_error_757e9472f8410341: function(arg0, arg1) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.error(getStringFromWasm0$1(arg0, arg1));\n      } finally {\n        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_getRandomValues_973dabfb0ad1769f: function() {\n      return handleError$1(function(arg0, arg1) {\n        globalThis.crypto.getRandomValues(getArrayU8FromWasm0$1(arg0, arg1));\n      }, arguments);\n    },\n    __wbg_getRandomValues_a608c4436c19407a: function() {\n      return handleError$1(function(arg0, arg1) {\n        globalThis.crypto.getRandomValues(getArrayU8FromWasm0$1(arg0, arg1));\n      }, arguments);\n    },\n    __wbg_getTime_f5a55efff2585d5d: function(arg0) {\n      const ret = arg0.getTime();\n      return ret;\n    },\n    __wbg_get_658f6698067d9515: function() {\n      return handleError$1(function(arg0, arg1) {\n        const ret = Reflect.get(arg0, arg1);\n        return ret;\n      }, arguments);\n    },\n    __wbg_get_6c896e0571ddae51: function(arg0, arg1) {\n      const ret = arg0[arg1 >>> 0];\n      return ret;\n    },\n    __wbg_get_unchecked_288889d017702237: function(arg0, arg1) {\n      const ret = arg0[arg1 >>> 0];\n      return ret;\n    },\n    __wbg_instanceof_ArrayBuffer_a99f175873e5d9b8: function(arg0) {\n      let result;\n      try {\n        result = arg0 instanceof ArrayBuffer;\n      } catch (_) {\n        result = false;\n      }\n      const ret = result;\n      return ret;\n    },\n    __wbg_instanceof_Uint8Array_828cef2aaacafc31: function(arg0) {\n      let result;\n      try {\n        result = arg0 instanceof Uint8Array;\n      } catch (_) {\n        result = false;\n      }\n      const ret = result;\n      return ret;\n    },\n    __wbg_iterator_e3c31c892080e444: function() {\n      const ret = Symbol.iterator;\n      return ret;\n    },\n    __wbg_length_7f3c00c40364105e: function(arg0) {\n      const ret = arg0.length;\n      return ret;\n    },\n    __wbg_length_d4bdea10311bd9cf: function(arg0) {\n      const ret = arg0.length;\n      return ret;\n    },\n    __wbg_lint_new: function(arg0) {\n      const ret = Lint$1.__wrap(arg0);\n      return ret;\n    },\n    __wbg_lint_unwrap: function(arg0) {\n      const ret = Lint$1.__unwrap(arg0);\n      return ret;\n    },\n    __wbg_log_1f8cbb01c83d06c2: function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.log(getStringFromWasm0$1(arg0, arg1), getStringFromWasm0$1(arg2, arg3), getStringFromWasm0$1(arg4, arg5), getStringFromWasm0$1(arg6, arg7));\n      } finally {\n        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_log_a54ca6b45e09078a: function(arg0, arg1) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.log(getStringFromWasm0$1(arg0, arg1));\n      } finally {\n        wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_mark_6b7f03786f5e4d61: function(arg0, arg1) {\n      performance.mark(getStringFromWasm0$1(arg0, arg1));\n    },\n    __wbg_measure_0e21b33a1c6e3a29: function() {\n      return handleError$1(function(arg0, arg1, arg2, arg3) {\n        let deferred0_0;\n        let deferred0_1;\n        let deferred1_0;\n        let deferred1_1;\n        try {\n          deferred0_0 = arg0;\n          deferred0_1 = arg1;\n          deferred1_0 = arg2;\n          deferred1_1 = arg3;\n          performance.measure(getStringFromWasm0$1(arg0, arg1), getStringFromWasm0$1(arg2, arg3));\n        } finally {\n          wasm$1.__wbindgen_free(deferred0_0, deferred0_1, 1);\n          wasm$1.__wbindgen_free(deferred1_0, deferred1_1, 1);\n        }\n      }, arguments);\n    },\n    __wbg_new_0_72d020f0c63443d4: function() {\n      const ret = /* @__PURE__ */ new Date();\n      return ret;\n    },\n    __wbg_new_1dbf7428bba60a42: function(arg0) {\n      const ret = new Uint8Array(arg0);\n      return ret;\n    },\n    __wbg_new_227d7c05414eb861: function() {\n      const ret = new Error();\n      return ret;\n    },\n    __wbg_new_28744009d011f847: function() {\n      const ret = /* @__PURE__ */ new Map();\n      return ret;\n    },\n    __wbg_new_617a8cdb8bb1130e: function() {\n      const ret = new Object();\n      return ret;\n    },\n    __wbg_new_ee2291f50781bf1d: function() {\n      const ret = new Array();\n      return ret;\n    },\n    __wbg_next_33784799010f1bbe: function(arg0) {\n      const ret = arg0.next;\n      return ret;\n    },\n    __wbg_next_f4aac29c42af995c: function() {\n      return handleError$1(function(arg0) {\n        const ret = arg0.next();\n        return ret;\n      }, arguments);\n    },\n    __wbg_organizedgroup_new: function(arg0) {\n      const ret = OrganizedGroup$1.__wrap(arg0);\n      return ret;\n    },\n    __wbg_prototypesetcall_bc27214492979395: function(arg0, arg1, arg2) {\n      Uint8Array.prototype.set.call(getArrayU8FromWasm0$1(arg0, arg1), arg2);\n    },\n    __wbg_set_6ae97e73113c4f0b: function(arg0, arg1, arg2) {\n      const ret = arg0.set(arg1, arg2);\n      return ret;\n    },\n    __wbg_set_6be42768c690e380: function(arg0, arg1, arg2) {\n      arg0[arg1] = arg2;\n    },\n    __wbg_set_bea140a88be9b277: function(arg0, arg1, arg2) {\n      arg0[arg1 >>> 0] = arg2;\n    },\n    __wbg_stack_3b0d974bbf31e44f: function(arg0, arg1) {\n      const ret = arg1.stack;\n      const ptr1 = passStringToWasm0$1(ret, wasm$1.__wbindgen_malloc, wasm$1.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN$1;\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0$1().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg_suggestion_new: function(arg0) {\n      const ret = Suggestion$1.__wrap(arg0);\n      return ret;\n    },\n    __wbg_value_f3c585ee8f5ba40c: function(arg0) {\n      const ret = arg0.value;\n      return ret;\n    },\n    __wbindgen_generic_0000000000000001: function(arg0) {\n      const ret = arg0;\n      return ret;\n    },\n    __wbindgen_generic_0000000000000002: function(arg0, arg1) {\n      const ret = getStringFromWasm0$1(arg0, arg1);\n      return ret;\n    },\n    __wbindgen_init_externref_table: function() {\n      const table = wasm$1.__wbindgen_externrefs;\n      const offset = table.grow(4);\n      table.set(0, void 0);\n      table.set(offset + 0, void 0);\n      table.set(offset + 1, null);\n      table.set(offset + 2, true);\n      table.set(offset + 3, false);\n    }\n  };\n  return {\n    __proto__: null,\n    "./harper_wasm_slim_bg.js": import0\n  };\n}\nconst LintFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm$1.__wbg_lint_free(ptr, 1));\nconst LinterFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm$1.__wbg_linter_free(ptr, 1));\nconst OrganizedGroupFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm$1.__wbg_organizedgroup_free(ptr, 1));\nconst SpanFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm$1.__wbg_span_free(ptr, 1));\nconst SuggestionFinalization$1 = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm$1.__wbg_suggestion_free(ptr, 1));\nfunction addToExternrefTable0$1(obj) {\n  const idx = wasm$1.__externref_table_alloc();\n  wasm$1.__wbindgen_externrefs.set(idx, obj);\n  return idx;\n}\nfunction _assertClass$1(instance, klass) {\n  if (!(instance instanceof klass)) {\n    throw new Error(`expected instance of ${klass.name}`);\n  }\n}\nfunction debugString$1(val) {\n  const type = typeof val;\n  if (type == "number" || type == "boolean" || val == null) {\n    return `${val}`;\n  }\n  if (type == "string") {\n    return `"${val}"`;\n  }\n  if (type == "symbol") {\n    const description = val.description;\n    if (description == null) {\n      return "Symbol";\n    } else {\n      return `Symbol(${description})`;\n    }\n  }\n  if (type == "function") {\n    const name = val.name;\n    if (typeof name == "string" && name.length > 0) {\n      return `Function(${name})`;\n    } else {\n      return "Function";\n    }\n  }\n  if (Array.isArray(val)) {\n    const length = val.length;\n    let debug = "[";\n    if (length > 0) {\n      debug += debugString$1(val[0]);\n    }\n    for (let i = 1; i < length; i++) {\n      debug += ", " + debugString$1(val[i]);\n    }\n    debug += "]";\n    return debug;\n  }\n  const builtInMatches = /\\[object ([^\\]]+)\\]/.exec(toString.call(val));\n  let className;\n  if (builtInMatches && builtInMatches.length > 1) {\n    className = builtInMatches[1];\n  } else {\n    return toString.call(val);\n  }\n  if (className == "Object") {\n    try {\n      return "Object(" + JSON.stringify(val) + ")";\n    } catch (_) {\n      return "Object";\n    }\n  }\n  if (val instanceof Error) {\n    return `${val.name}: ${val.message}\n${val.stack}`;\n  }\n  return className;\n}\nfunction getArrayJsValueFromWasm0$1(ptr, len) {\n  ptr = ptr >>> 0;\n  const mem = getDataViewMemory0$1();\n  const result = [];\n  for (let i = ptr; i < ptr + 4 * len; i += 4) {\n    result.push(wasm$1.__wbindgen_externrefs.get(mem.getUint32(i, true)));\n  }\n  wasm$1.__externref_drop_slice(ptr, len);\n  return result;\n}\nfunction getArrayU8FromWasm0$1(ptr, len) {\n  ptr = ptr >>> 0;\n  return getUint8ArrayMemory0$1().subarray(ptr / 1, ptr / 1 + len);\n}\nlet cachedBigUint64ArrayMemory0$1 = null;\nfunction getBigUint64ArrayMemory0$1() {\n  if (cachedBigUint64ArrayMemory0$1 === null || cachedBigUint64ArrayMemory0$1.byteLength === 0) {\n    cachedBigUint64ArrayMemory0$1 = new BigUint64Array(wasm$1.memory.buffer);\n  }\n  return cachedBigUint64ArrayMemory0$1;\n}\nlet cachedDataViewMemory0$1 = null;\nfunction getDataViewMemory0$1() {\n  if (cachedDataViewMemory0$1 === null || cachedDataViewMemory0$1.buffer.detached === true || cachedDataViewMemory0$1.buffer.detached === void 0 && cachedDataViewMemory0$1.buffer !== wasm$1.memory.buffer) {\n    cachedDataViewMemory0$1 = new DataView(wasm$1.memory.buffer);\n  }\n  return cachedDataViewMemory0$1;\n}\nfunction getStringFromWasm0$1(ptr, len) {\n  return decodeText$1(ptr >>> 0, len);\n}\nlet cachedUint8ArrayMemory0$1 = null;\nfunction getUint8ArrayMemory0$1() {\n  if (cachedUint8ArrayMemory0$1 === null || cachedUint8ArrayMemory0$1.byteLength === 0) {\n    cachedUint8ArrayMemory0$1 = new Uint8Array(wasm$1.memory.buffer);\n  }\n  return cachedUint8ArrayMemory0$1;\n}\nfunction handleError$1(f, args) {\n  try {\n    return f.apply(this, args);\n  } catch (e) {\n    const idx = addToExternrefTable0$1(e);\n    wasm$1.__wbindgen_exn_store(idx);\n  }\n}\nfunction isLikeNone$1(x) {\n  return x === void 0 || x === null;\n}\nfunction passArray64ToWasm0$1(arg, malloc) {\n  const ptr = malloc(arg.length * 8, 8) >>> 0;\n  getBigUint64ArrayMemory0$1().set(arg, ptr / 8);\n  WASM_VECTOR_LEN$1 = arg.length;\n  return ptr;\n}\nfunction passArray8ToWasm0$1(arg, malloc) {\n  const ptr = malloc(arg.length * 1, 1) >>> 0;\n  getUint8ArrayMemory0$1().set(arg, ptr / 1);\n  WASM_VECTOR_LEN$1 = arg.length;\n  return ptr;\n}\nfunction passArrayJsValueToWasm0$1(array, malloc) {\n  const ptr = malloc(array.length * 4, 4) >>> 0;\n  for (let i = 0; i < array.length; i++) {\n    const add = addToExternrefTable0$1(array[i]);\n    getDataViewMemory0$1().setUint32(ptr + 4 * i, add, true);\n  }\n  WASM_VECTOR_LEN$1 = array.length;\n  return ptr;\n}\nfunction passStringToWasm0$1(arg, malloc, realloc) {\n  if (realloc === void 0) {\n    const buf = cachedTextEncoder$1.encode(arg);\n    const ptr2 = malloc(buf.length, 1) >>> 0;\n    getUint8ArrayMemory0$1().subarray(ptr2, ptr2 + buf.length).set(buf);\n    WASM_VECTOR_LEN$1 = buf.length;\n    return ptr2;\n  }\n  let len = arg.length;\n  let ptr = malloc(len, 1) >>> 0;\n  const mem = getUint8ArrayMemory0$1();\n  let offset = 0;\n  for (; offset < len; offset++) {\n    const code = arg.charCodeAt(offset);\n    if (code > 127) break;\n    mem[ptr + offset] = code;\n  }\n  if (offset !== len) {\n    if (offset !== 0) {\n      arg = arg.slice(offset);\n    }\n    ptr = realloc(ptr, len, len = offset + arg.length * 3, 1) >>> 0;\n    const view = getUint8ArrayMemory0$1().subarray(ptr + offset, ptr + len);\n    const ret = cachedTextEncoder$1.encodeInto(arg, view);\n    offset += ret.written;\n    ptr = realloc(ptr, len, offset, 1) >>> 0;\n  }\n  WASM_VECTOR_LEN$1 = offset;\n  return ptr;\n}\nfunction takeFromExternrefTable0$1(idx) {\n  const value = wasm$1.__wbindgen_externrefs.get(idx);\n  wasm$1.__externref_table_dealloc(idx);\n  return value;\n}\nlet cachedTextDecoder$1 = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });\ncachedTextDecoder$1.decode();\nconst MAX_SAFARI_DECODE_BYTES$1 = 2146435072;\nlet numBytesDecoded$1 = 0;\nfunction decodeText$1(ptr, len) {\n  numBytesDecoded$1 += len;\n  if (numBytesDecoded$1 >= MAX_SAFARI_DECODE_BYTES$1) {\n    cachedTextDecoder$1 = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });\n    cachedTextDecoder$1.decode();\n    numBytesDecoded$1 = len;\n  }\n  return cachedTextDecoder$1.decode(getUint8ArrayMemory0$1().subarray(ptr, ptr + len));\n}\nconst cachedTextEncoder$1 = new TextEncoder();\nif (!("encodeInto" in cachedTextEncoder$1)) {\n  cachedTextEncoder$1.encodeInto = function(arg, view) {\n    const buf = cachedTextEncoder$1.encode(arg);\n    view.set(buf);\n    return {\n      read: arg.length,\n      written: buf.length\n    };\n  };\n}\nlet WASM_VECTOR_LEN$1 = 0;\nlet wasm$1;\nfunction __wbg_finalize_init$1(instance, module) {\n  wasm$1 = instance.exports;\n  cachedBigUint64ArrayMemory0$1 = null;\n  cachedDataViewMemory0$1 = null;\n  cachedUint8ArrayMemory0$1 = null;\n  wasm$1.__wbindgen_start();\n  return wasm$1;\n}\nasync function __wbg_load$1(module, imports) {\n  if (typeof Response === "function" && module instanceof Response) {\n    if (!module.ok) {\n      throw new Error(`failed to fetch Wasm: ${module.status} ${module.statusText} fetching \'${module.url}\'`);\n    }\n    if (typeof WebAssembly.instantiateStreaming === "function") {\n      try {\n        return await WebAssembly.instantiateStreaming(module, imports);\n      } catch (e) {\n        const validResponse = expectedResponseType(module.type);\n        if (validResponse && module.headers.get("Content-Type") !== "application/wasm") {\n          console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\\n", e);\n        } else {\n          throw e;\n        }\n      }\n    }\n    const bytes = await module.arrayBuffer();\n    return await WebAssembly.instantiate(bytes, imports);\n  } else {\n    const instance = await WebAssembly.instantiate(module, imports);\n    if (instance instanceof WebAssembly.Instance) {\n      return { instance, module };\n    } else {\n      return instance;\n    }\n  }\n  function expectedResponseType(type) {\n    switch (type) {\n      case "basic":\n      case "cors":\n      case "default":\n        return true;\n    }\n    return false;\n  }\n}\nfunction initSync$1(module) {\n  if (wasm$1 !== void 0) return wasm$1;\n  if (module !== void 0) {\n    if (Object.getPrototypeOf(module) === Object.prototype) {\n      ({ module } = module);\n    } else {\n      console.warn("using deprecated parameters for `initSync()`; pass a single object instead");\n    }\n  }\n  const imports = __wbg_get_imports$1();\n  if (!(module instanceof WebAssembly.Module)) {\n    module = new WebAssembly.Module(module);\n  }\n  const instance = new WebAssembly.Instance(module, imports);\n  return __wbg_finalize_init$1(instance);\n}\nasync function __wbg_init$1(module_or_path) {\n  if (wasm$1 !== void 0) return wasm$1;\n  if (module_or_path !== void 0) {\n    if (Object.getPrototypeOf(module_or_path) === Object.prototype) {\n      ({ module_or_path } = module_or_path);\n    } else {\n      console.warn("using deprecated parameters for the initialization function; pass a single object instead");\n    }\n  }\n  if (module_or_path === void 0) {\n    module_or_path = new URL();\n  }\n  const imports = __wbg_get_imports$1();\n  if (typeof module_or_path === "string" || typeof Request === "function" && module_or_path instanceof Request || typeof URL === "function" && module_or_path instanceof URL) {\n    module_or_path = fetch(module_or_path);\n  }\n  const { instance, module } = await __wbg_load$1(await module_or_path, imports);\n  return __wbg_finalize_init$1(instance);\n}\nvar defaultGlue = /* @__PURE__ */ Object.freeze({\n  __proto__: null,\n  Dialect: Dialect$1,\n  Language: Language$1,\n  Lint: Lint$1,\n  Linter: Linter$1,\n  OrganizedGroup: OrganizedGroup$1,\n  Span: Span$1,\n  Suggestion: Suggestion$1,\n  SuggestionKind: SuggestionKind$1,\n  default: __wbg_init$1,\n  get_default_lint_config: get_default_lint_config$1,\n  get_default_lint_config_as_json: get_default_lint_config_as_json$1,\n  initSync: initSync$1,\n  setup: setup$1,\n  to_title_case: to_title_case$1\n});\nconst Dialect = Object.freeze({\n  American: 0,\n  "0": "American",\n  British: 1,\n  "1": "British",\n  Australian: 2,\n  "2": "Australian",\n  Canadian: 3,\n  "3": "Canadian",\n  Indian: 4,\n  "4": "Indian"\n});\nconst Language = Object.freeze({\n  Plain: 0,\n  "0": "Plain",\n  Markdown: 1,\n  "1": "Markdown",\n  Typst: 2,\n  "2": "Typst"\n});\nclass Lint2 {\n  static __wrap(ptr) {\n    const obj = Object.create(Lint2.prototype);\n    obj.__wbg_ptr = ptr;\n    LintFinalization.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  static __unwrap(jsValue) {\n    if (!(jsValue instanceof Lint2)) {\n      return 0;\n    }\n    return jsValue.__destroy_into_raw();\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    LintFinalization.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm.__wbg_lint_free(ptr, 0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Lint}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.lint_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0(ret[1]);\n    }\n    return Lint2.__wrap(ret[0]);\n  }\n  /**\n   * Get the content of the source material pointed to by [`Self::span`]\n   * @returns {string}\n   */\n  get_problem_text() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_get_problem_text(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a string representing the general category of the lint.\n   * @returns {string}\n   */\n  lint_kind() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_lint_kind(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a string representing the general category of the lint.\n   * @returns {string}\n   */\n  lint_kind_pretty() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_lint_kind_pretty(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a description of the error.\n   * @returns {string}\n   */\n  message() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_message(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a description of the error as HTML.\n   * @returns {string}\n   */\n  message_html() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_message_html(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get the location of the problematic text.\n   * @returns {Span}\n   */\n  span() {\n    const ret = wasm.lint_span(this.__wbg_ptr);\n    return Span2.__wrap(ret);\n  }\n  /**\n   * Equivalent to calling `.length` on the result of `suggestions()`.\n   * @returns {number}\n   */\n  suggestion_count() {\n    const ret = wasm.lint_suggestion_count(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * Get an array of any suggestions that may resolve the issue.\n   * @returns {Suggestion[]}\n   */\n  suggestions() {\n    const ret = wasm.lint_suggestions(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);\n    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.lint_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n}\nif (Symbol.dispose) Lint2.prototype[Symbol.dispose] = Lint2.prototype.free;\nclass Linter2 {\n  static __wrap(ptr) {\n    const obj = Object.create(Linter2.prototype);\n    obj.__wbg_ptr = ptr;\n    LinterFinalization.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    LinterFinalization.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm.__wbg_linter_free(ptr, 0);\n  }\n  /**\n   * Apply a suggestion from a given lint.\n   * This action will be logged to the Linter\'s statistics.\n   * @param {string} source_text\n   * @param {Lint} lint\n   * @param {Suggestion} suggestion\n   * @returns {string}\n   */\n  apply_suggestion(source_text, lint, suggestion) {\n    let deferred3_0;\n    let deferred3_1;\n    try {\n      const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      const len0 = WASM_VECTOR_LEN;\n      _assertClass(lint, Lint2);\n      _assertClass(suggestion, Suggestion2);\n      const ret = wasm.linter_apply_suggestion(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr, suggestion.__wbg_ptr);\n      var ptr2 = ret[0];\n      var len2 = ret[1];\n      if (ret[3]) {\n        ptr2 = 0;\n        len2 = 0;\n        throw takeFromExternrefTable0(ret[2]);\n      }\n      deferred3_0 = ptr2;\n      deferred3_1 = len2;\n      return getStringFromWasm0(ptr2, len2);\n    } finally {\n      wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);\n    }\n  }\n  clear_ignored_lints() {\n    wasm.linter_clear_ignored_lints(this.__wbg_ptr);\n  }\n  /**\n   * Clear the user dictionary.\n   */\n  clear_words() {\n    wasm.linter_clear_words(this.__wbg_ptr);\n  }\n  /**\n   * Compute the context hash of a given lint.\n   * @param {string} source_text\n   * @param {Lint} lint\n   * @returns {bigint}\n   */\n  context_hash(source_text, lint) {\n    const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    _assertClass(lint, Lint2);\n    const ret = wasm.linter_context_hash(this.__wbg_ptr, ptr0, len0, lint.__wbg_ptr);\n    return BigInt.asUintN(64, ret);\n  }\n  /**\n   * Export the linter\'s ignored lints as a privacy-respecting JSON list of hashes.\n   * @returns {string}\n   */\n  export_ignored_lints() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_export_ignored_lints(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Export words from the dictionary.\n   * Note: this will only return words previously added by [`Self::import_words`].\n   * @returns {string[]}\n   */\n  export_words() {\n    const ret = wasm.linter_export_words(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);\n    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @returns {string}\n   */\n  generate_stats_file() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_generate_stats_file(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get the dialect this struct was constructed for.\n   * @returns {Dialect}\n   */\n  get_dialect() {\n    const ret = wasm.linter_get_dialect(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  get_lint_config_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_get_lint_config_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {any}\n   */\n  get_lint_config_as_object() {\n    const ret = wasm.linter_get_lint_config_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Get a JSON map containing the descriptions of all the linting rules, formatted as Markdown.\n   * @returns {string}\n   */\n  get_lint_descriptions_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_get_lint_descriptions_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a Record containing the descriptions of all the linting rules, formatted as Markdown.\n   * @returns {any}\n   */\n  get_lint_descriptions_as_object() {\n    const ret = wasm.linter_get_lint_descriptions_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Get a JSON map containing the descriptions of all the linting rules, formatted as HTML.\n   * @returns {string}\n   */\n  get_lint_descriptions_html_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_get_lint_descriptions_html_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * Get a Record containing the descriptions of all the linting rules, formatted as HTML.\n   * @returns {any}\n   */\n  get_lint_descriptions_html_as_object() {\n    const ret = wasm.linter_get_lint_descriptions_html_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  get_structured_lint_config_as_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.linter_get_structured_lint_config_as_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {any}\n   */\n  get_structured_lint_config_as_object() {\n    const ret = wasm.linter_get_structured_lint_config_as_object(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * Add a specific context hash to the ignored lints list.\n   * @param {BigUint64Array} hashes\n   */\n  ignore_hashes(hashes) {\n    const ptr0 = passArray64ToWasm0(hashes, wasm.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN;\n    wasm.linter_ignore_hashes(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * @param {string} source_text\n   * @param {Lint[]} lints\n   */\n  ignore_lints(source_text, lints) {\n    const ptr0 = passStringToWasm0(source_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ptr1 = passArrayJsValueToWasm0(lints, wasm.__wbindgen_malloc);\n    const len1 = WASM_VECTOR_LEN;\n    wasm.linter_ignore_lints(this.__wbg_ptr, ptr0, len0, ptr1, len1);\n  }\n  /**\n   * Import into the linter\'s ignored lints from a privacy-respecting JSON list of hashes.\n   * @param {string} json\n   */\n  import_ignored_lints(json) {\n    const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_import_ignored_lints(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0(ret[0]);\n    }\n  }\n  /**\n   * @param {string} file\n   */\n  import_stats_file(file) {\n    const ptr0 = passStringToWasm0(file, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_import_stats_file(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0(ret[0]);\n    }\n  }\n  /**\n   * Load a Weirpack from raw bytes, merging its rules into the current linter.\n   * Returns test failures if any are found, and does not import in that case.\n   * @param {Uint8Array} bytes\n   * @returns {any}\n   */\n  import_weirpack(bytes) {\n    const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_import_weirpack(this.__wbg_ptr, ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0(ret[1]);\n    }\n    return takeFromExternrefTable0(ret[0]);\n  }\n  /**\n   * Import words into the dictionary.\n   * @param {string[]} additional_words\n   */\n  import_words(additional_words) {\n    const ptr0 = passArrayJsValueToWasm0(additional_words, wasm.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN;\n    wasm.linter_import_words(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * Helper method to quickly check if a plain string is likely intended to be English\n   * @param {string} text\n   * @returns {boolean}\n   */\n  is_likely_english(text) {\n    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_is_likely_english(this.__wbg_ptr, ptr0, len0);\n    return ret !== 0;\n  }\n  /**\n   * Helper method to remove non-English text from a plain English document.\n   * @param {string} text\n   * @returns {string}\n   */\n  isolate_english(text) {\n    let deferred2_0;\n    let deferred2_1;\n    try {\n      const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      const len0 = WASM_VECTOR_LEN;\n      const ret = wasm.linter_isolate_english(this.__wbg_ptr, ptr0, len0);\n      deferred2_0 = ret[0];\n      deferred2_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);\n    }\n  }\n  /**\n   * Perform the configured linting on the provided text.\n   *\n   * If the provided regex mask cannot be parsed, this method will return an empty array.\n   * @param {string} text\n   * @param {Language} language\n   * @param {boolean} all_headings\n   * @param {string | null | undefined} regex_mask\n   * @param {boolean} dedup\n   * @param {boolean} isolate_english\n   * @returns {Lint[]}\n   */\n  lint(text, language, all_headings, regex_mask, dedup, isolate_english) {\n    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    var ptr1 = isLikeNone(regex_mask) ? 0 : passStringToWasm0(regex_mask, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    var len1 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_lint(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);\n    var v3 = getArrayJsValueFromWasm0(ret[0], ret[1]);\n    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v3;\n  }\n  /**\n   * Construct a new `Linter`.\n   * Note that this can mean constructing the curated dictionary, which is the most expensive operation\n   * in Harper.\n   * @param {Dialect} dialect\n   * @returns {Linter}\n   */\n  static new(dialect) {\n    const ret = wasm.linter_new(dialect);\n    return Linter2.__wrap(ret);\n  }\n  /**\n   * @param {string} text\n   * @param {Language} language\n   * @param {boolean} all_headings\n   * @param {string | null | undefined} regex_mask\n   * @param {boolean} dedup\n   * @param {boolean} isolate_english\n   * @returns {OrganizedGroup[]}\n   */\n  organized_lints(text, language, all_headings, regex_mask, dedup, isolate_english) {\n    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    var ptr1 = isLikeNone(regex_mask) ? 0 : passStringToWasm0(regex_mask, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    var len1 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_organized_lints(this.__wbg_ptr, ptr0, len0, language, all_headings, ptr1, len1, dedup, isolate_english);\n    var v3 = getArrayJsValueFromWasm0(ret[0], ret[1]);\n    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v3;\n  }\n  /**\n   * @param {string} json\n   */\n  set_lint_config_from_json(json) {\n    const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.linter_set_lint_config_from_json(this.__wbg_ptr, ptr0, len0);\n    if (ret[1]) {\n      throw takeFromExternrefTable0(ret[0]);\n    }\n  }\n  /**\n   * @param {any} object\n   */\n  set_lint_config_from_object(object) {\n    const ret = wasm.linter_set_lint_config_from_object(this.__wbg_ptr, object);\n    if (ret[1]) {\n      throw takeFromExternrefTable0(ret[0]);\n    }\n  }\n  /**\n   * @param {bigint | null} [start_time]\n   * @param {bigint | null} [end_time]\n   * @returns {any}\n   */\n  summarize_stats(start_time, end_time) {\n    const ret = wasm.linter_summarize_stats(this.__wbg_ptr, !isLikeNone(start_time), isLikeNone(start_time) ? BigInt(0) : start_time, !isLikeNone(end_time), isLikeNone(end_time) ? BigInt(0) : end_time);\n    return ret;\n  }\n}\nif (Symbol.dispose) Linter2.prototype[Symbol.dispose] = Linter2.prototype.free;\nclass OrganizedGroup2 {\n  static __wrap(ptr) {\n    const obj = Object.create(OrganizedGroup2.prototype);\n    obj.__wbg_ptr = ptr;\n    OrganizedGroupFinalization.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    OrganizedGroupFinalization.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm.__wbg_organizedgroup_free(ptr, 0);\n  }\n  /**\n   * @returns {string}\n   */\n  get group() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.__wbg_get_organizedgroup_group(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {Lint[]}\n   */\n  get lints() {\n    const ret = wasm.__wbg_get_organizedgroup_lints(this.__wbg_ptr);\n    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);\n    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);\n    return v1;\n  }\n  /**\n   * @param {string} arg0\n   */\n  set group(arg0) {\n    const ptr0 = passStringToWasm0(arg0, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    wasm.__wbg_set_organizedgroup_group(this.__wbg_ptr, ptr0, len0);\n  }\n  /**\n   * @param {Lint[]} arg0\n   */\n  set lints(arg0) {\n    const ptr0 = passArrayJsValueToWasm0(arg0, wasm.__wbindgen_malloc);\n    const len0 = WASM_VECTOR_LEN;\n    wasm.__wbg_set_organizedgroup_lints(this.__wbg_ptr, ptr0, len0);\n  }\n}\nif (Symbol.dispose) OrganizedGroup2.prototype[Symbol.dispose] = OrganizedGroup2.prototype.free;\nclass Span2 {\n  static __wrap(ptr) {\n    const obj = Object.create(Span2.prototype);\n    obj.__wbg_ptr = ptr;\n    SpanFinalization.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    SpanFinalization.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm.__wbg_span_free(ptr, 0);\n  }\n  /**\n   * @returns {number}\n   */\n  get end() {\n    const ret = wasm.__wbg_get_span_end(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @returns {number}\n   */\n  get start() {\n    const ret = wasm.__wbg_get_span_start(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @param {number} arg0\n   */\n  set end(arg0) {\n    wasm.__wbg_set_span_end(this.__wbg_ptr, arg0);\n  }\n  /**\n   * @param {number} arg0\n   */\n  set start(arg0) {\n    wasm.__wbg_set_span_start(this.__wbg_ptr, arg0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Span}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.span_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0(ret[1]);\n    }\n    return Span2.__wrap(ret[0]);\n  }\n  /**\n   * @returns {boolean}\n   */\n  is_empty() {\n    const ret = wasm.span_is_empty(this.__wbg_ptr);\n    return ret !== 0;\n  }\n  /**\n   * @returns {number}\n   */\n  len() {\n    const ret = wasm.span_len(this.__wbg_ptr);\n    return ret >>> 0;\n  }\n  /**\n   * @param {number} start\n   * @param {number} end\n   * @returns {Span}\n   */\n  static new(start, end) {\n    const ret = wasm.span_new(start, end);\n    return Span2.__wrap(ret);\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.span_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n}\nif (Symbol.dispose) Span2.prototype[Symbol.dispose] = Span2.prototype.free;\nclass Suggestion2 {\n  static __wrap(ptr) {\n    const obj = Object.create(Suggestion2.prototype);\n    obj.__wbg_ptr = ptr;\n    SuggestionFinalization.register(obj, obj.__wbg_ptr, obj);\n    return obj;\n  }\n  __destroy_into_raw() {\n    const ptr = this.__wbg_ptr;\n    this.__wbg_ptr = 0;\n    SuggestionFinalization.unregister(this);\n    return ptr;\n  }\n  free() {\n    const ptr = this.__destroy_into_raw();\n    wasm.__wbg_suggestion_free(ptr, 0);\n  }\n  /**\n   * @param {string} json\n   * @returns {Suggestion}\n   */\n  static from_json(json) {\n    const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.suggestion_from_json(ptr0, len0);\n    if (ret[2]) {\n      throw takeFromExternrefTable0(ret[1]);\n    }\n    return Suggestion2.__wrap(ret[0]);\n  }\n  /**\n   * Get the text that is going to replace the problematic section.\n   * If [`Self::kind`] is `SuggestionKind::Remove`, this will return an empty\n   * string.\n   * @returns {string}\n   */\n  get_replacement_text() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.suggestion_get_replacement_text(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n  /**\n   * @returns {SuggestionKind}\n   */\n  kind() {\n    const ret = wasm.suggestion_kind(this.__wbg_ptr);\n    return ret;\n  }\n  /**\n   * @returns {string}\n   */\n  to_json() {\n    let deferred1_0;\n    let deferred1_1;\n    try {\n      const ret = wasm.suggestion_to_json(this.__wbg_ptr);\n      deferred1_0 = ret[0];\n      deferred1_1 = ret[1];\n      return getStringFromWasm0(ret[0], ret[1]);\n    } finally {\n      wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n    }\n  }\n}\nif (Symbol.dispose) Suggestion2.prototype[Symbol.dispose] = Suggestion2.prototype.free;\nconst SuggestionKind = Object.freeze({\n  /**\n   * Replace the problematic text.\n   */\n  Replace: 0,\n  "0": "Replace",\n  /**\n   * Remove the problematic text.\n   */\n  Remove: 1,\n  "1": "Remove",\n  /**\n   * Insert additional text after the error.\n   */\n  InsertAfter: 2,\n  "2": "InsertAfter"\n});\nfunction get_default_lint_config() {\n  const ret = wasm.get_default_lint_config();\n  return ret;\n}\nfunction get_default_lint_config_as_json() {\n  let deferred1_0;\n  let deferred1_1;\n  try {\n    const ret = wasm.get_default_lint_config_as_json();\n    deferred1_0 = ret[0];\n    deferred1_1 = ret[1];\n    return getStringFromWasm0(ret[0], ret[1]);\n  } finally {\n    wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n  }\n}\nfunction setup() {\n  wasm.setup();\n}\nfunction to_title_case(text) {\n  let deferred2_0;\n  let deferred2_1;\n  try {\n    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n    const len0 = WASM_VECTOR_LEN;\n    const ret = wasm.to_title_case(ptr0, len0);\n    deferred2_0 = ret[0];\n    deferred2_1 = ret[1];\n    return getStringFromWasm0(ret[0], ret[1]);\n  } finally {\n    wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);\n  }\n}\nfunction __wbg_get_imports() {\n  const import0 = {\n    __proto__: null,\n    __wbg_Error_30c8987f7c2ed4e2: function(arg0, arg1) {\n      const ret = Error(getStringFromWasm0(arg0, arg1));\n      return ret;\n    },\n    __wbg_String_8564e559799eccda: function(arg0, arg1) {\n      const ret = String(arg1);\n      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN;\n      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_boolean_get_5b446f51afd21013: function(arg0) {\n      const v = arg0;\n      const ret = typeof v === "boolean" ? v : void 0;\n      return isLikeNone(ret) ? 16777215 : ret ? 1 : 0;\n    },\n    __wbg___wbindgen_debug_string_4687d8d8c2017d52: function(arg0, arg1) {\n      const ret = debugString(arg1);\n      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN;\n      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_is_function_1f9d30630b8b1d3d: function(arg0) {\n      const ret = typeof arg0 === "function";\n      return ret;\n    },\n    __wbg___wbindgen_is_object_3c45d4f2dde4e749: function(arg0) {\n      const val = arg0;\n      const ret = typeof val === "object" && val !== null;\n      return ret;\n    },\n    __wbg___wbindgen_is_string_90b56bc79aad6f6c: function(arg0) {\n      const ret = typeof arg0 === "string";\n      return ret;\n    },\n    __wbg___wbindgen_jsval_loose_eq_677f21e468d6b461: function(arg0, arg1) {\n      const ret = arg0 == arg1;\n      return ret;\n    },\n    __wbg___wbindgen_number_get_2e0e7dee9f701a71: function(arg0, arg1) {\n      const obj = arg1;\n      const ret = typeof obj === "number" ? obj : void 0;\n      getDataViewMemory0().setFloat64(arg0 + 8 * 1, isLikeNone(ret) ? 0 : ret, true);\n      getDataViewMemory0().setInt32(arg0 + 4 * 0, !isLikeNone(ret), true);\n    },\n    __wbg___wbindgen_string_get_0380ccaa2f57f0d9: function(arg0, arg1) {\n      const obj = arg1;\n      const ret = typeof obj === "string" ? obj : void 0;\n      var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      var len1 = WASM_VECTOR_LEN;\n      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg___wbindgen_throw_41e9ee4f547fc59a: function(arg0, arg1) {\n      throw new Error(getStringFromWasm0(arg0, arg1));\n    },\n    __wbg_call_6137034ef55c9d0f: function() {\n      return handleError(function(arg0, arg1) {\n        const ret = arg0.call(arg1);\n        return ret;\n      }, arguments);\n    },\n    __wbg_done_b41a1d26cdb37fb6: function(arg0) {\n      const ret = arg0.done;\n      return ret;\n    },\n    __wbg_entries_fb6397112b1de25f: function(arg0) {\n      const ret = Object.entries(arg0);\n      return ret;\n    },\n    __wbg_error_757e9472f8410341: function(arg0, arg1) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.error(getStringFromWasm0(arg0, arg1));\n      } finally {\n        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_getRandomValues_973dabfb0ad1769f: function() {\n      return handleError(function(arg0, arg1) {\n        globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));\n      }, arguments);\n    },\n    __wbg_getRandomValues_a608c4436c19407a: function() {\n      return handleError(function(arg0, arg1) {\n        globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));\n      }, arguments);\n    },\n    __wbg_getTime_f5a55efff2585d5d: function(arg0) {\n      const ret = arg0.getTime();\n      return ret;\n    },\n    __wbg_get_658f6698067d9515: function() {\n      return handleError(function(arg0, arg1) {\n        const ret = Reflect.get(arg0, arg1);\n        return ret;\n      }, arguments);\n    },\n    __wbg_get_6c896e0571ddae51: function(arg0, arg1) {\n      const ret = arg0[arg1 >>> 0];\n      return ret;\n    },\n    __wbg_get_unchecked_288889d017702237: function(arg0, arg1) {\n      const ret = arg0[arg1 >>> 0];\n      return ret;\n    },\n    __wbg_instanceof_ArrayBuffer_a99f175873e5d9b8: function(arg0) {\n      let result;\n      try {\n        result = arg0 instanceof ArrayBuffer;\n      } catch (_) {\n        result = false;\n      }\n      const ret = result;\n      return ret;\n    },\n    __wbg_instanceof_Uint8Array_828cef2aaacafc31: function(arg0) {\n      let result;\n      try {\n        result = arg0 instanceof Uint8Array;\n      } catch (_) {\n        result = false;\n      }\n      const ret = result;\n      return ret;\n    },\n    __wbg_iterator_e3c31c892080e444: function() {\n      const ret = Symbol.iterator;\n      return ret;\n    },\n    __wbg_length_7f3c00c40364105e: function(arg0) {\n      const ret = arg0.length;\n      return ret;\n    },\n    __wbg_length_d4bdea10311bd9cf: function(arg0) {\n      const ret = arg0.length;\n      return ret;\n    },\n    __wbg_lint_new: function(arg0) {\n      const ret = Lint2.__wrap(arg0);\n      return ret;\n    },\n    __wbg_lint_unwrap: function(arg0) {\n      const ret = Lint2.__unwrap(arg0);\n      return ret;\n    },\n    __wbg_log_1f8cbb01c83d06c2: function(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.log(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3), getStringFromWasm0(arg4, arg5), getStringFromWasm0(arg6, arg7));\n      } finally {\n        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_log_a54ca6b45e09078a: function(arg0, arg1) {\n      let deferred0_0;\n      let deferred0_1;\n      try {\n        deferred0_0 = arg0;\n        deferred0_1 = arg1;\n        console.log(getStringFromWasm0(arg0, arg1));\n      } finally {\n        wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);\n      }\n    },\n    __wbg_mark_6b7f03786f5e4d61: function(arg0, arg1) {\n      performance.mark(getStringFromWasm0(arg0, arg1));\n    },\n    __wbg_measure_0e21b33a1c6e3a29: function() {\n      return handleError(function(arg0, arg1, arg2, arg3) {\n        let deferred0_0;\n        let deferred0_1;\n        let deferred1_0;\n        let deferred1_1;\n        try {\n          deferred0_0 = arg0;\n          deferred0_1 = arg1;\n          deferred1_0 = arg2;\n          deferred1_1 = arg3;\n          performance.measure(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));\n        } finally {\n          wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);\n          wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);\n        }\n      }, arguments);\n    },\n    __wbg_new_0_72d020f0c63443d4: function() {\n      const ret = /* @__PURE__ */ new Date();\n      return ret;\n    },\n    __wbg_new_1dbf7428bba60a42: function(arg0) {\n      const ret = new Uint8Array(arg0);\n      return ret;\n    },\n    __wbg_new_227d7c05414eb861: function() {\n      const ret = new Error();\n      return ret;\n    },\n    __wbg_new_28744009d011f847: function() {\n      const ret = /* @__PURE__ */ new Map();\n      return ret;\n    },\n    __wbg_new_617a8cdb8bb1130e: function() {\n      const ret = new Object();\n      return ret;\n    },\n    __wbg_new_ee2291f50781bf1d: function() {\n      const ret = new Array();\n      return ret;\n    },\n    __wbg_next_33784799010f1bbe: function(arg0) {\n      const ret = arg0.next;\n      return ret;\n    },\n    __wbg_next_f4aac29c42af995c: function() {\n      return handleError(function(arg0) {\n        const ret = arg0.next();\n        return ret;\n      }, arguments);\n    },\n    __wbg_organizedgroup_new: function(arg0) {\n      const ret = OrganizedGroup2.__wrap(arg0);\n      return ret;\n    },\n    __wbg_prototypesetcall_bc27214492979395: function(arg0, arg1, arg2) {\n      Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);\n    },\n    __wbg_set_6ae97e73113c4f0b: function(arg0, arg1, arg2) {\n      const ret = arg0.set(arg1, arg2);\n      return ret;\n    },\n    __wbg_set_6be42768c690e380: function(arg0, arg1, arg2) {\n      arg0[arg1] = arg2;\n    },\n    __wbg_set_bea140a88be9b277: function(arg0, arg1, arg2) {\n      arg0[arg1 >>> 0] = arg2;\n    },\n    __wbg_stack_3b0d974bbf31e44f: function(arg0, arg1) {\n      const ret = arg1.stack;\n      const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);\n      const len1 = WASM_VECTOR_LEN;\n      getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);\n      getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);\n    },\n    __wbg_suggestion_new: function(arg0) {\n      const ret = Suggestion2.__wrap(arg0);\n      return ret;\n    },\n    __wbg_value_f3c585ee8f5ba40c: function(arg0) {\n      const ret = arg0.value;\n      return ret;\n    },\n    __wbindgen_generic_0000000000000001: function(arg0) {\n      const ret = arg0;\n      return ret;\n    },\n    __wbindgen_generic_0000000000000002: function(arg0, arg1) {\n      const ret = getStringFromWasm0(arg0, arg1);\n      return ret;\n    },\n    __wbindgen_init_externref_table: function() {\n      const table = wasm.__wbindgen_externrefs;\n      const offset = table.grow(4);\n      table.set(0, void 0);\n      table.set(offset + 0, void 0);\n      table.set(offset + 1, null);\n      table.set(offset + 2, true);\n      table.set(offset + 3, false);\n    }\n  };\n  return {\n    __proto__: null,\n    "./harper_wasm_bg.js": import0\n  };\n}\nconst LintFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm.__wbg_lint_free(ptr, 1));\nconst LinterFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm.__wbg_linter_free(ptr, 1));\nconst OrganizedGroupFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm.__wbg_organizedgroup_free(ptr, 1));\nconst SpanFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm.__wbg_span_free(ptr, 1));\nconst SuggestionFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {\n}, unregister: () => {\n} } : new FinalizationRegistry((ptr) => wasm.__wbg_suggestion_free(ptr, 1));\nfunction addToExternrefTable0(obj) {\n  const idx = wasm.__externref_table_alloc();\n  wasm.__wbindgen_externrefs.set(idx, obj);\n  return idx;\n}\nfunction _assertClass(instance, klass) {\n  if (!(instance instanceof klass)) {\n    throw new Error(`expected instance of ${klass.name}`);\n  }\n}\nfunction debugString(val) {\n  const type = typeof val;\n  if (type == "number" || type == "boolean" || val == null) {\n    return `${val}`;\n  }\n  if (type == "string") {\n    return `"${val}"`;\n  }\n  if (type == "symbol") {\n    const description = val.description;\n    if (description == null) {\n      return "Symbol";\n    } else {\n      return `Symbol(${description})`;\n    }\n  }\n  if (type == "function") {\n    const name = val.name;\n    if (typeof name == "string" && name.length > 0) {\n      return `Function(${name})`;\n    } else {\n      return "Function";\n    }\n  }\n  if (Array.isArray(val)) {\n    const length = val.length;\n    let debug = "[";\n    if (length > 0) {\n      debug += debugString(val[0]);\n    }\n    for (let i = 1; i < length; i++) {\n      debug += ", " + debugString(val[i]);\n    }\n    debug += "]";\n    return debug;\n  }\n  const builtInMatches = /\\[object ([^\\]]+)\\]/.exec(toString.call(val));\n  let className;\n  if (builtInMatches && builtInMatches.length > 1) {\n    className = builtInMatches[1];\n  } else {\n    return toString.call(val);\n  }\n  if (className == "Object") {\n    try {\n      return "Object(" + JSON.stringify(val) + ")";\n    } catch (_) {\n      return "Object";\n    }\n  }\n  if (val instanceof Error) {\n    return `${val.name}: ${val.message}\n${val.stack}`;\n  }\n  return className;\n}\nfunction getArrayJsValueFromWasm0(ptr, len) {\n  ptr = ptr >>> 0;\n  const mem = getDataViewMemory0();\n  const result = [];\n  for (let i = ptr; i < ptr + 4 * len; i += 4) {\n    result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i, true)));\n  }\n  wasm.__externref_drop_slice(ptr, len);\n  return result;\n}\nfunction getArrayU8FromWasm0(ptr, len) {\n  ptr = ptr >>> 0;\n  return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);\n}\nlet cachedBigUint64ArrayMemory0 = null;\nfunction getBigUint64ArrayMemory0() {\n  if (cachedBigUint64ArrayMemory0 === null || cachedBigUint64ArrayMemory0.byteLength === 0) {\n    cachedBigUint64ArrayMemory0 = new BigUint64Array(wasm.memory.buffer);\n  }\n  return cachedBigUint64ArrayMemory0;\n}\nlet cachedDataViewMemory0 = null;\nfunction getDataViewMemory0() {\n  if (cachedDataViewMemory0 === null || cachedDataViewMemory0.buffer.detached === true || cachedDataViewMemory0.buffer.detached === void 0 && cachedDataViewMemory0.buffer !== wasm.memory.buffer) {\n    cachedDataViewMemory0 = new DataView(wasm.memory.buffer);\n  }\n  return cachedDataViewMemory0;\n}\nfunction getStringFromWasm0(ptr, len) {\n  return decodeText(ptr >>> 0, len);\n}\nlet cachedUint8ArrayMemory0 = null;\nfunction getUint8ArrayMemory0() {\n  if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {\n    cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);\n  }\n  return cachedUint8ArrayMemory0;\n}\nfunction handleError(f, args) {\n  try {\n    return f.apply(this, args);\n  } catch (e) {\n    const idx = addToExternrefTable0(e);\n    wasm.__wbindgen_exn_store(idx);\n  }\n}\nfunction isLikeNone(x) {\n  return x === void 0 || x === null;\n}\nfunction passArray64ToWasm0(arg, malloc) {\n  const ptr = malloc(arg.length * 8, 8) >>> 0;\n  getBigUint64ArrayMemory0().set(arg, ptr / 8);\n  WASM_VECTOR_LEN = arg.length;\n  return ptr;\n}\nfunction passArray8ToWasm0(arg, malloc) {\n  const ptr = malloc(arg.length * 1, 1) >>> 0;\n  getUint8ArrayMemory0().set(arg, ptr / 1);\n  WASM_VECTOR_LEN = arg.length;\n  return ptr;\n}\nfunction passArrayJsValueToWasm0(array, malloc) {\n  const ptr = malloc(array.length * 4, 4) >>> 0;\n  for (let i = 0; i < array.length; i++) {\n    const add = addToExternrefTable0(array[i]);\n    getDataViewMemory0().setUint32(ptr + 4 * i, add, true);\n  }\n  WASM_VECTOR_LEN = array.length;\n  return ptr;\n}\nfunction passStringToWasm0(arg, malloc, realloc) {\n  if (realloc === void 0) {\n    const buf = cachedTextEncoder.encode(arg);\n    const ptr2 = malloc(buf.length, 1) >>> 0;\n    getUint8ArrayMemory0().subarray(ptr2, ptr2 + buf.length).set(buf);\n    WASM_VECTOR_LEN = buf.length;\n    return ptr2;\n  }\n  let len = arg.length;\n  let ptr = malloc(len, 1) >>> 0;\n  const mem = getUint8ArrayMemory0();\n  let offset = 0;\n  for (; offset < len; offset++) {\n    const code = arg.charCodeAt(offset);\n    if (code > 127) break;\n    mem[ptr + offset] = code;\n  }\n  if (offset !== len) {\n    if (offset !== 0) {\n      arg = arg.slice(offset);\n    }\n    ptr = realloc(ptr, len, len = offset + arg.length * 3, 1) >>> 0;\n    const view = getUint8ArrayMemory0().subarray(ptr + offset, ptr + len);\n    const ret = cachedTextEncoder.encodeInto(arg, view);\n    offset += ret.written;\n    ptr = realloc(ptr, len, offset, 1) >>> 0;\n  }\n  WASM_VECTOR_LEN = offset;\n  return ptr;\n}\nfunction takeFromExternrefTable0(idx) {\n  const value = wasm.__wbindgen_externrefs.get(idx);\n  wasm.__externref_table_dealloc(idx);\n  return value;\n}\nlet cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });\ncachedTextDecoder.decode();\nconst MAX_SAFARI_DECODE_BYTES = 2146435072;\nlet numBytesDecoded = 0;\nfunction decodeText(ptr, len) {\n  numBytesDecoded += len;\n  if (numBytesDecoded >= MAX_SAFARI_DECODE_BYTES) {\n    cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true, fatal: true });\n    cachedTextDecoder.decode();\n    numBytesDecoded = len;\n  }\n  return cachedTextDecoder.decode(getUint8ArrayMemory0().subarray(ptr, ptr + len));\n}\nconst cachedTextEncoder = new TextEncoder();\nif (!("encodeInto" in cachedTextEncoder)) {\n  cachedTextEncoder.encodeInto = function(arg, view) {\n    const buf = cachedTextEncoder.encode(arg);\n    view.set(buf);\n    return {\n      read: arg.length,\n      written: buf.length\n    };\n  };\n}\nlet WASM_VECTOR_LEN = 0;\nlet wasm;\nfunction __wbg_finalize_init(instance, module) {\n  wasm = instance.exports;\n  cachedBigUint64ArrayMemory0 = null;\n  cachedDataViewMemory0 = null;\n  cachedUint8ArrayMemory0 = null;\n  wasm.__wbindgen_start();\n  return wasm;\n}\nasync function __wbg_load(module, imports) {\n  if (typeof Response === "function" && module instanceof Response) {\n    if (!module.ok) {\n      throw new Error(`failed to fetch Wasm: ${module.status} ${module.statusText} fetching \'${module.url}\'`);\n    }\n    if (typeof WebAssembly.instantiateStreaming === "function") {\n      try {\n        return await WebAssembly.instantiateStreaming(module, imports);\n      } catch (e) {\n        const validResponse = expectedResponseType(module.type);\n        if (validResponse && module.headers.get("Content-Type") !== "application/wasm") {\n          console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\\n", e);\n        } else {\n          throw e;\n        }\n      }\n    }\n    const bytes = await module.arrayBuffer();\n    return await WebAssembly.instantiate(bytes, imports);\n  } else {\n    const instance = await WebAssembly.instantiate(module, imports);\n    if (instance instanceof WebAssembly.Instance) {\n      return { instance, module };\n    } else {\n      return instance;\n    }\n  }\n  function expectedResponseType(type) {\n    switch (type) {\n      case "basic":\n      case "cors":\n      case "default":\n        return true;\n    }\n    return false;\n  }\n}\nfunction initSync(module) {\n  if (wasm !== void 0) return wasm;\n  if (module !== void 0) {\n    if (Object.getPrototypeOf(module) === Object.prototype) {\n      ({ module } = module);\n    } else {\n      console.warn("using deprecated parameters for `initSync()`; pass a single object instead");\n    }\n  }\n  const imports = __wbg_get_imports();\n  if (!(module instanceof WebAssembly.Module)) {\n    module = new WebAssembly.Module(module);\n  }\n  const instance = new WebAssembly.Instance(module, imports);\n  return __wbg_finalize_init(instance);\n}\nasync function __wbg_init(module_or_path) {\n  if (wasm !== void 0) return wasm;\n  if (module_or_path !== void 0) {\n    if (Object.getPrototypeOf(module_or_path) === Object.prototype) {\n      ({ module_or_path } = module_or_path);\n    } else {\n      console.warn("using deprecated parameters for the initialization function; pass a single object instead");\n    }\n  }\n  if (module_or_path === void 0) {\n    module_or_path = new URL();\n  }\n  const imports = __wbg_get_imports();\n  if (typeof module_or_path === "string" || typeof Request === "function" && module_or_path instanceof Request || typeof URL === "function" && module_or_path instanceof URL) {\n    module_or_path = fetch(module_or_path);\n  }\n  const { instance, module } = await __wbg_load(await module_or_path, imports);\n  return __wbg_finalize_init(instance);\n}\nvar fullGlue = /* @__PURE__ */ Object.freeze({\n  __proto__: null,\n  Dialect,\n  Language,\n  Lint: Lint2,\n  Linter: Linter2,\n  OrganizedGroup: OrganizedGroup2,\n  Span: Span2,\n  Suggestion: Suggestion2,\n  SuggestionKind,\n  default: __wbg_init,\n  get_default_lint_config,\n  get_default_lint_config_as_json,\n  initSync,\n  setup,\n  to_title_case\n});\nconst _PLazy = class _PLazy extends Promise {\n  constructor(executor) {\n    super((resolve) => {\n      resolve();\n    });\n    __privateAdd(this, _executor);\n    __privateAdd(this, _promise);\n    __privateSet(this, _executor, executor);\n  }\n  static from(function_) {\n    return new _PLazy((resolve) => {\n      resolve(function_());\n    });\n  }\n  static resolve(value) {\n    return new _PLazy((resolve) => {\n      resolve(value);\n    });\n  }\n  static reject(error) {\n    return new _PLazy((resolve, reject) => {\n      reject(error);\n    });\n  }\n  then(onFulfilled, onRejected) {\n    __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));\n    return __privateGet(this, _promise).then(onFulfilled, onRejected);\n  }\n  catch(onRejected) {\n    __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));\n    return __privateGet(this, _promise).catch(onRejected);\n  }\n  finally(onFinally) {\n    __privateGet(this, _promise) ?? __privateSet(this, _promise, new Promise(__privateGet(this, _executor)));\n    return __privateGet(this, _promise).finally(onFinally);\n  }\n};\n_executor = new WeakMap();\n_promise = new WeakMap();\nlet PLazy = _PLazy;\nconst copyProperty = (to, from, property, ignoreNonConfigurable) => {\n  if (property === "length" || property === "prototype") {\n    return;\n  }\n  if (property === "arguments" || property === "caller") {\n    return;\n  }\n  const toDescriptor = Object.getOwnPropertyDescriptor(to, property);\n  const fromDescriptor = Object.getOwnPropertyDescriptor(from, property);\n  if (!canCopyProperty(toDescriptor, fromDescriptor) && ignoreNonConfigurable) {\n    return;\n  }\n  Object.defineProperty(to, property, fromDescriptor);\n};\nconst canCopyProperty = function(toDescriptor, fromDescriptor) {\n  return toDescriptor === void 0 || toDescriptor.configurable || toDescriptor.writable === fromDescriptor.writable && toDescriptor.enumerable === fromDescriptor.enumerable && toDescriptor.configurable === fromDescriptor.configurable && (toDescriptor.writable || toDescriptor.value === fromDescriptor.value);\n};\nconst changePrototype = (to, from) => {\n  const fromPrototype = Object.getPrototypeOf(from);\n  if (fromPrototype === Object.getPrototypeOf(to)) {\n    return;\n  }\n  Object.setPrototypeOf(to, fromPrototype);\n};\nconst wrappedToString = (withName, fromBody) => `/* Wrapped ${withName}*/\n${fromBody}`;\nconst toStringDescriptor = Object.getOwnPropertyDescriptor(Function.prototype, "toString");\nconst toStringName = Object.getOwnPropertyDescriptor(Function.prototype.toString, "name");\nconst changeToString = (to, from, name) => {\n  const withName = name === "" ? "" : `with ${name.trim()}() `;\n  const newToString = wrappedToString.bind(null, withName, from.toString());\n  Object.defineProperty(newToString, "name", toStringName);\n  Object.defineProperty(to, "toString", { ...toStringDescriptor, value: newToString });\n};\nfunction mimicFunction(to, from, { ignoreNonConfigurable = false } = {}) {\n  const { name } = to;\n  for (const property of Reflect.ownKeys(from)) {\n    copyProperty(to, from, property, ignoreNonConfigurable);\n  }\n  changePrototype(to, from);\n  changeToString(to, from, name);\n  return to;\n}\nconst cacheStore = /* @__PURE__ */ new WeakMap();\nfunction pMemoize(fn, { cacheKey = ([firstArgument]) => firstArgument, cache = /* @__PURE__ */ new Map() } = {}) {\n  const promiseCache = /* @__PURE__ */ new Map();\n  const memoized = function(...arguments_) {\n    const key = cacheKey(arguments_);\n    if (promiseCache.has(key)) {\n      return promiseCache.get(key);\n    }\n    const promise = (async () => {\n      try {\n        if (cache && await cache.has(key)) {\n          return await cache.get(key);\n        }\n        const promise2 = fn.apply(this, arguments_);\n        const result = await promise2;\n        try {\n          return result;\n        } finally {\n          if (cache) {\n            await cache.set(key, result);\n          }\n        }\n      } finally {\n        promiseCache.delete(key);\n      }\n    })();\n    promiseCache.set(key, promise);\n    return promise;\n  };\n  mimicFunction(memoized, fn, {\n    ignoreNonConfigurable: true\n  });\n  cacheStore.set(memoized, cache);\n  return memoized;\n}\nfunction inferGlueFlavor(binary) {\n  return binary.includes("harper_wasm_slim") ? "slim" : "full";\n}\nfunction loadGlue(glueFlavor) {\n  if (glueFlavor === "slim") {\n    return defaultGlue;\n  }\n  return fullGlue;\n}\nfunction getDefaultGlueBinary(binary, glueFlavor) {\n  if (glueFlavor === "slim") {\n    return binary;\n  }\n  if (binary.includes("harper_wasm_bg.wasm")) {\n    return binary.replace("harper_wasm_bg.wasm", "harper_wasm_slim_bg.wasm");\n  }\n  return null;\n}\nfunction getInitInput(binary) {\n  if (typeof process !== "undefined" && binary.startsWith("file://")) {\n    return Promise.resolve().then(function() {\n      return __viteBrowserExternal$1;\n    }).then(\n      (fs) => new Promise((resolve, reject) => {\n        fs.readFile(new URL(binary).pathname, (err, data) => {\n          if (err) reject(err);\n          resolve(data);\n        });\n      })\n    );\n  }\n  return binary;\n}\nasync function loadBinaryUncached(binary, glueFlavor) {\n  const exports = loadGlue(glueFlavor);\n  const defaultGlueBinary = getDefaultGlueBinary(binary, glueFlavor);\n  if (defaultGlueBinary != null) {\n    try {\n      await __wbg_init$1({ module_or_path: getInitInput(defaultGlueBinary) });\n    } catch (err) {\n      if (glueFlavor === "slim") {\n        throw err;\n      }\n    }\n  }\n  await exports.default({ module_or_path: getInitInput(binary) });\n  return exports;\n}\nconst loadBinaryByFlavor = {\n  full: pMemoize((binary) => loadBinaryUncached(binary, "full")),\n  slim: pMemoize((binary) => loadBinaryUncached(binary, "slim"))\n};\nfunction loadBinary(binary, glueFlavor) {\n  return loadBinaryByFlavor[glueFlavor](binary);\n}\nclass BinaryModuleImpl {\n  constructor() {\n    __publicField(this, "url", "");\n    __publicField(this, "glueFlavor", "full");\n    __publicField(this, "inner", null);\n  }\n  /** Load a binary from a specified URL. This is the only recommended way to construct this type. */\n  static create(url, glueFlavor) {\n    const module = new SuperBinaryModule();\n    module.url = url;\n    module.glueFlavor = glueFlavor ?? inferGlueFlavor(typeof url === "string" ? url : url.href);\n    module.inner = PLazy.from(\n      () => loadBinary(typeof module.url === "string" ? module.url : module.url.href, module.glueFlavor)\n    );\n    return module;\n  }\n  async getDefaultLintConfigAsJSON() {\n    const exported = await this.inner;\n    return exported.get_default_lint_config_as_json();\n  }\n  async getDefaultLintConfig() {\n    const exported = await this.inner;\n    return exported.get_default_lint_config();\n  }\n  async toTitleCase(text) {\n    const exported = await this.inner;\n    return exported.to_title_case(text);\n  }\n  async setup() {\n    const exported = await this.inner;\n    exported.setup();\n  }\n}\nclass SuperBinaryModule extends BinaryModuleImpl {\n  async createLinter(dialect) {\n    const exported = await this.getBinaryModule();\n    return exported.Linter.new(dialect ?? Dialect$1.American);\n  }\n  async getBinaryModule() {\n    return await PLazy.from(\n      () => loadBinary(typeof this.url === "string" ? this.url : this.url.href, this.glueFlavor)\n    );\n  }\n}\nfunction toWasmLanguage(language) {\n  switch (language) {\n    case "plaintext":\n      return Language$1.Plain;\n    case "typst":\n      return Language$1.Typst;\n    case "markdown":\n    case void 0:\n      return Language$1.Markdown;\n    default:\n      console.warn(`Unknown Harper language \'${String(language)}\'; using markdown.`);\n      return Language$1.Markdown;\n  }\n}\nfunction toWasmLintArgs(text, options) {\n  return [\n    text,\n    toWasmLanguage(options == null ? void 0 : options.language),\n    (options == null ? void 0 : options.forceAllHeadings) ?? false,\n    options == null ? void 0 : options.regex_mask,\n    (options == null ? void 0 : options.dedup) ?? true,\n    (options == null ? void 0 : options.isolateEnglish) ?? false\n  ];\n}\nclass LocalLinter {\n  constructor(init) {\n    __publicField(this, "binary");\n    __publicField(this, "inner");\n    __publicField(this, "disposed", false);\n    this.binary = init.binary;\n    this.binary.setup();\n    this.inner = this.createInner(init.dialect);\n  }\n  createInner(dialect) {\n    return PLazy.from(async () => {\n      await this.binary.setup();\n      return this.binary.createLinter(dialect);\n    });\n  }\n  async setup() {\n    await this.lint("", { language: "plaintext" });\n    const exported = await this.exportIgnoredLints();\n    await this.importIgnoredLints(exported);\n  }\n  async lint(text, options) {\n    const inner = await this.inner;\n    return inner.lint(...toWasmLintArgs(text, options));\n  }\n  async organizedLints(text, options) {\n    const inner = await this.inner;\n    const lintGroups = inner.organized_lints(...toWasmLintArgs(text, options));\n    const output = {};\n    for (const group of lintGroups) {\n      output[group.group] = group.lints;\n      group.free();\n    }\n    return output;\n  }\n  async applySuggestion(text, lint, suggestion) {\n    const inner = await this.inner;\n    return inner.apply_suggestion(text, lint, suggestion);\n  }\n  async isLikelyEnglish(text) {\n    const inner = await this.inner;\n    return inner.is_likely_english(text);\n  }\n  async isolateEnglish(text) {\n    const inner = await this.inner;\n    return inner.isolate_english(text);\n  }\n  async getLintConfig() {\n    const inner = await this.inner;\n    return inner.get_lint_config_as_object();\n  }\n  async getDefaultLintConfigAsJSON() {\n    return await this.binary.getDefaultLintConfigAsJSON();\n  }\n  async getDefaultLintConfig() {\n    return await this.binary.getDefaultLintConfig();\n  }\n  async getStructuredLintConfig() {\n    const inner = await this.inner;\n    return inner.get_structured_lint_config_as_object();\n  }\n  async getStructuredLintConfigJSON() {\n    const inner = await this.inner;\n    return inner.get_structured_lint_config_as_json();\n  }\n  async setLintConfig(config) {\n    const inner = await this.inner;\n    inner.set_lint_config_from_object(config);\n  }\n  async getLintConfigAsJSON() {\n    const inner = await this.inner;\n    return inner.get_lint_config_as_json();\n  }\n  async setLintConfigWithJSON(config) {\n    const inner = await this.inner;\n    inner.set_lint_config_from_json(config);\n  }\n  async toTitleCase(text) {\n    return await this.binary.toTitleCase(text);\n  }\n  async getLintDescriptions() {\n    const inner = await this.inner;\n    return inner.get_lint_descriptions_as_object();\n  }\n  async getLintDescriptionsAsJSON() {\n    const inner = await this.inner;\n    return inner.get_lint_descriptions_as_json();\n  }\n  async getLintDescriptionsHTML() {\n    const inner = await this.inner;\n    return inner.get_lint_descriptions_html_as_object();\n  }\n  async getLintDescriptionsHTMLAsJSON() {\n    const inner = await this.inner;\n    return inner.get_lint_descriptions_html_as_json();\n  }\n  async ignoreLint(source, lint) {\n    return await this.ignoreLints(source, [lint]);\n  }\n  async ignoreLints(source, lints) {\n    const inner = await this.inner;\n    inner.ignore_lints(source, lints);\n  }\n  async ignoreLintHash(hash) {\n    const inner = await this.inner;\n    inner.ignore_hashes(new BigUint64Array([hash]));\n  }\n  async exportIgnoredLints() {\n    const inner = await this.inner;\n    return inner.export_ignored_lints();\n  }\n  async importIgnoredLints(json) {\n    const inner = await this.inner;\n    inner.import_ignored_lints(json);\n  }\n  async contextHash(source, lint) {\n    const inner = await this.inner;\n    return inner.context_hash(source, lint);\n  }\n  async clearIgnoredLints() {\n    const inner = await this.inner;\n    inner.clear_ignored_lints();\n  }\n  async clearWords() {\n    const inner = await this.inner;\n    return inner.clear_words();\n  }\n  async importWords(words) {\n    const inner = await this.inner;\n    return inner.import_words(words);\n  }\n  async exportWords() {\n    const inner = await this.inner;\n    return inner.export_words();\n  }\n  async getDialect() {\n    const inner = await this.inner;\n    return inner.get_dialect();\n  }\n  async setDialect(dialect) {\n    const inner = await this.inner;\n    if (inner.get_dialect() !== dialect) {\n      inner.free();\n      this.inner = this.createInner(dialect);\n    }\n    return Promise.resolve();\n  }\n  async summarizeStats(start, end) {\n    const inner = await this.inner;\n    return inner.summarize_stats(start, end);\n  }\n  async generateStatsFile() {\n    const inner = await this.inner;\n    return inner.generate_stats_file();\n  }\n  async importStatsFile(statsFile) {\n    const inner = await this.inner;\n    return inner.import_stats_file(statsFile);\n  }\n  /**\n   * Load a Weirpack from a Blob.\n   *\n   * Returns `undefined` if tests pass and rules are imported, otherwise returns\n   * the Weirpack test failures.\n   */\n  async loadWeirpackFromBlob(blob) {\n    const bytes = new Uint8Array(await blob.arrayBuffer());\n    return this.loadWeirpackFromBytes(bytes);\n  }\n  /**\n   * Load a Weirpack from a byte array.\n   *\n   * Returns `undefined` if tests pass and rules are imported, otherwise returns\n   * the Weirpack test failures.\n   */\n  async loadWeirpackFromBytes(bytes) {\n    const inner = await this.inner;\n    const data = bytes instanceof Uint8Array ? bytes : Uint8Array.from(bytes);\n    const result = inner.import_weirpack(data);\n    return result;\n  }\n  async dispose() {\n    if (this.disposed) {\n      return;\n    }\n    this.disposed = true;\n    const inner = await this.inner;\n    inner.free();\n  }\n}\nfunction assert(condition, message) {\n  if (!condition) {\n    throw new Error("Assertion failed");\n  }\n}\nfunction isSerializedRequest(v) {\n  return typeof v === "object" && v !== null && "procName" in v && "args" in v;\n}\nclass Serializer {\n  constructor(binary) {\n    __publicField(this, "binary");\n    this.binary = binary;\n    this.binary.setup();\n  }\n  async serializeArg(arg) {\n    var _a;\n    const { Lint: Lint3, Span: Span3, Suggestion: Suggestion3 } = await this.binary.getBinaryModule();\n    if (Array.isArray(arg)) {\n      return {\n        json: JSON.stringify(await Promise.all(arg.map((a) => this.serializeArg(a)))),\n        type: "Array"\n      };\n    }\n    const argType = typeof arg;\n    switch (argType) {\n      case "string":\n      case "number":\n      case "boolean":\n      case "undefined":\n        return { json: JSON.stringify(arg), type: argType };\n      case "bigint":\n        return { json: arg.toString(), type: argType };\n    }\n    if (arg.to_json !== void 0) {\n      const json = arg.to_json();\n      let type;\n      const constructorName = (_a = arg.constructor) == null ? void 0 : _a.name;\n      if (arg instanceof Lint3 || constructorName === "Lint") {\n        type = "Lint";\n      } else if (arg instanceof Suggestion3 || constructorName === "Suggestion") {\n        type = "Suggestion";\n      } else if (arg instanceof Span3 || constructorName === "Span") {\n        type = "Span";\n      }\n      if (type === void 0) {\n        throw new Error("Unhandled case: type undefined");\n      }\n      return { json, type };\n    }\n    if (argType == "object") {\n      return {\n        json: JSON.stringify(\n          await Promise.all(\n            Object.entries(arg).map(([key, value]) => this.serializeArg([key, value]))\n          )\n        ),\n        type: "object"\n      };\n    }\n    throw new Error(`Unhandled case: ${arg}`);\n  }\n  async serialize(req) {\n    return {\n      procName: req.procName,\n      args: await Promise.all(req.args.map((arg) => this.serializeArg(arg)))\n    };\n  }\n  async deserializeArg(requestArg) {\n    const { Lint: Lint3, Span: Span3, Suggestion: Suggestion3 } = await this.binary.getBinaryModule();\n    switch (requestArg.type) {\n      case "bigint":\n        return BigInt(requestArg.json);\n      case "undefined":\n        return void 0;\n      case "boolean":\n      case "number":\n      case "string":\n        return JSON.parse(requestArg.json);\n      case "Suggestion":\n        return Suggestion3.from_json(requestArg.json);\n      case "Lint":\n        return Lint3.from_json(requestArg.json);\n      case "Span":\n        return Span3.from_json(requestArg.json);\n      case "Array": {\n        const parsed = JSON.parse(requestArg.json);\n        assert(Array.isArray(parsed));\n        return await Promise.all(parsed.map((arg) => this.deserializeArg(arg)));\n      }\n      case "object": {\n        const parsed = JSON.parse(requestArg.json);\n        return Object.fromEntries(\n          await Promise.all(parsed.map((val) => this.deserializeArg(val)))\n        );\n      }\n      default:\n        throw new Error(`Unhandled case: ${requestArg.type}`);\n    }\n  }\n  async deserialize(request) {\n    return {\n      procName: request.procName,\n      args: await Promise.all(request.args.map((arg) => this.deserializeArg(arg)))\n    };\n  }\n}\nself.postMessage("ready");\nself.onmessage = (e) => {\n  const [binaryUrl, dialect, glueFlavor] = e.data;\n  if (typeof binaryUrl !== "string") {\n    throw new TypeError(`Expected binary to be a string of url but got ${typeof binaryUrl}.`);\n  }\n  if (glueFlavor !== void 0 && glueFlavor !== "full" && glueFlavor !== "slim") {\n    throw new TypeError(`Expected glue flavor to be "full" or "slim" but got ${glueFlavor}.`);\n  }\n  const binary = SuperBinaryModule.create(binaryUrl, glueFlavor);\n  const serializer = new Serializer(binary);\n  const linter = new LocalLinter({ binary, dialect });\n  async function processRequest(v) {\n    const { procName, args } = await serializer.deserialize(v);\n    if (procName in linter) {\n      const res = await linter[procName](...args);\n      postMessage(await serializer.serializeArg(res));\n    }\n  }\n  self.onmessage = (e2) => {\n    if (isSerializedRequest(e2.data)) {\n      processRequest(e2.data);\n    }\n  };\n};\nvar __viteBrowserExternal = {};\nvar __viteBrowserExternal$1 = /* @__PURE__ */ Object.freeze({\n  __proto__: null,\n  default: __viteBrowserExternal\n});\n';
+    blob = typeof self !== "undefined" && self.Blob && new Blob(["URL.revokeObjectURL(import.meta.url);", jsContent], { type: "text/javascript;charset=utf-8" });
+    u8 = Uint8Array;
+    u16 = Uint16Array;
+    i32 = Int32Array;
+    fleb = new u8([
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      0,
+      /* unused */
+      0,
+      0,
+      /* impossible */
+      0
+    ]);
+    fdeb = new u8([
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      11,
+      11,
+      12,
+      12,
+      13,
+      13,
+      /* unused */
+      0,
+      0
+    ]);
+    clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
+    freb = function(eb, start) {
+      var b = new u16(31);
+      for (var i2 = 0; i2 < 31; ++i2) {
+        b[i2] = start += 1 << eb[i2 - 1];
+      }
+      var r = new i32(b[30]);
+      for (var i2 = 1; i2 < 30; ++i2) {
+        for (var j = b[i2]; j < b[i2 + 1]; ++j) {
+          r[j] = j - b[i2] << 5 | i2;
+        }
+      }
+      return { b, r };
+    };
+    _a = freb(fleb, 2);
+    fl = _a.b;
+    revfl = _a.r;
+    fl[28] = 258, revfl[258] = 28;
+    _b = freb(fdeb, 0);
+    fd = _b.b;
+    revfd = _b.r;
+    rev = new u16(32768);
+    for (i = 0; i < 32768; ++i) {
+      x = (i & 43690) >> 1 | (i & 21845) << 1;
+      x = (x & 52428) >> 2 | (x & 13107) << 2;
+      x = (x & 61680) >> 4 | (x & 3855) << 4;
+      rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
+    }
+    flt = new u8(288);
+    for (i = 0; i < 144; ++i)
+      flt[i] = 8;
+    for (i = 144; i < 256; ++i)
+      flt[i] = 9;
+    for (i = 256; i < 280; ++i)
+      flt[i] = 7;
+    for (i = 280; i < 288; ++i)
+      flt[i] = 8;
+    fdt = new u8(32);
+    for (i = 0; i < 32; ++i)
+      fdt[i] = 5;
+    et = /* @__PURE__ */ new u8(0);
+    td = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
+    tds = 0;
+    try {
+      td.decode(et, { stream: true });
+      tds = 1;
+    } catch (e) {
+    }
+  }
+});
+
+// engine/lint-core.js
+var require_lint_core = __commonJS({
+  "engine/lint-core.js"(exports2, module2) {
+    "use strict";
+    var { frontmatterEnd } = require_analyze();
+    var KIND = {
+      Spelling: ["sl-spell", "spelling"],
+      Typo: ["sl-spell", "spelling"],
+      Agreement: ["sl-gram", "grammar"],
+      Grammar: ["sl-gram", "grammar"],
+      Usage: ["sl-gram", "grammar"],
+      Punctuation: ["sl-gram", "grammar"],
+      BoundaryError: ["sl-gram", "grammar"],
+      Capitalization: ["sl-gram", "grammar"],
+      Repetition: ["sl-gram", "grammar"],
+      WordOrder: ["sl-gram", "grammar"],
+      Eggcorn: ["sl-gram", "grammar"],
+      Malapropism: ["sl-gram", "grammar"],
+      Nonstandard: ["sl-gram", "grammar"]
+    };
+    var SUGGEST = ["replace", "remove", "insert"];
+    var STYLE = ["sl-lint", "style"];
+    var LINT_LABEL = { "sl-spell": "Spelling", "sl-gram": "Grammar", "sl-lint": "Proofreading style" };
+    var DEFAULT_DISABLED = ["AvoidCurses", "UseEllipsisCharacter", "Dashes", "UseTitleCase", "OxfordComma", "LongSentences", "Gotta", "Gonna", "Regionalisms", "QuantifierNeedsOf", "NoFrenchSpaces", "SplitWords", "CompoundNouns", "DisjointPrefixes"];
+    async function configureLinter(linter, opts = {}) {
+      await linter.setup();
+      const cfg = await linter.getLintConfig();
+      for (const r of opts.disable || DEFAULT_DISABLED) if (r in cfg) cfg[r] = false;
+      await linter.setLintConfig(cfg);
+      if (opts.words && opts.words.length) await linter.importWords(opts.words);
+      return linter;
+    }
+    function blankFrontmatter(text) {
+      const end = frontmatterEnd(text);
+      return end ? text.slice(0, end).replace(/[^\n]/g, " ") + text.slice(end) : text;
+    }
+    async function lintProse(linter, text, opts = {}) {
+      const t = blankFrontmatter(text);
+      const out = [];
+      const byRule = await linter.organizedLints(t, { language: "markdown" });
+      for (const [rule, lints] of Object.entries(byRule)) {
+        for (const l of lints) {
+          const [cls, category] = KIND[l.lint_kind()] || STYLE;
+          const sp = l.span(), from = sp.start, to = sp.end;
+          if (cls === "sl-spell" && opts.skipNames !== false && /^\p{Lu}/u.test(t.slice(from, to)) && /[a-z,;:)]\s+$/.test(t.slice(Math.max(0, from - 3), from))) continue;
+          out.push({ cls, category, kind: l.lint_kind(), rule, from, to, message: l.message(), suggestions: l.suggestions().map((s) => ({ kind: SUGGEST[s.kind()] || "replace", text: s.get_replacement_text() })) });
+        }
+      }
+      return out.sort((a, b) => a.from - b.from || a.to - b.to);
+    }
+    module2.exports = { configureLinter, lintProse, KIND, LINT_LABEL, DEFAULT_DISABLED };
+  }
+});
+
+// src/harper.js
+var harper_exports = {};
+__export(harper_exports, {
+  HarperStore: () => HarperStore,
+  VERSION: () => VERSION
+});
+var import_obsidian, import_lint_core, VERSION, URL_WASM, SHA256, FILE, hex, HarperStore;
+var init_harper = __esm({
+  "src/harper.js"() {
+    import_obsidian = require("obsidian");
+    init_dist();
+    import_lint_core = __toESM(require_lint_core());
+    VERSION = "3.0.0";
+    URL_WASM = `https://cdn.jsdelivr.net/npm/harper.js@${VERSION}/dist/harper_wasm_bg.wasm`;
+    SHA256 = "cb8aaa2a8618ffe770e4f1fb2a6b19f16c6c7ac7815dced8c2ff44cbfda48440";
+    FILE = "harper.wasm";
+    hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    HarperStore = class {
+      constructor(plugin) {
+        this.plugin = plugin;
+        this.linter = null;
+        this.loading = null;
+      }
+      get path() {
+        return this.plugin.manifest.dir + "/" + FILE;
+      }
+      get adapter() {
+        return this.plugin.app.vault.adapter;
+      }
+      installed() {
+        return this.adapter.exists(this.path);
+      }
+      async download(onStatus = () => {
+      }) {
+        onStatus("Downloading\u2026");
+        const res = await (0, import_obsidian.requestUrl)({ url: URL_WASM });
+        const buf = res.arrayBuffer;
+        if (hex(await crypto.subtle.digest("SHA-256", buf)) !== SHA256) throw new Error("The downloaded file does not match the expected checksum, so it was not saved.");
+        await this.adapter.writeBinary(this.path, buf);
+        this.linter = null;
+        this.loading = null;
+      }
+      async remove() {
+        this.linter = null;
+        this.loading = null;
+        if (await this.installed()) await this.adapter.remove(this.path);
+      }
+      // The configured linter, loaded once. Rejects when the module is not installed.
+      load(words, dialect) {
+        if (!this.loading) {
+          this.loading = (async () => {
+            const bytes = await this.adapter.readBinary(this.path);
+            const url = URL.createObjectURL(new Blob([bytes], { type: "application/wasm" }));
+            this.linter = await import_lint_core.default.configureLinter(new LocalLinter({ binary: createBinaryModuleFromUrl(url), dialect: Dialect$1[dialect] }), { words });
+            return this.linter;
+          })().catch((e) => {
+            this.loading = null;
+            throw e;
+          });
+        }
+        return this.loading;
+      }
+      async lint(text, words, dialect) {
+        return import_lint_core.default.lintProse(await this.load(words, dialect), text);
+      }
+      async setWords(words) {
+        if (!this.linter) return;
+        await this.linter.clearWords();
+        if (words.length) await this.linter.importWords(words);
+      }
+      async setDialect(name) {
+        if (this.linter) await this.linter.setDialect(Dialect$1[name]);
+      }
+    };
   }
 });
 
 // src/plugin.js
-var { Plugin, ItemView, Setting, Notice, MarkdownView, debounce } = require("obsidian");
-var { ViewPlugin, Decoration } = require("@codemirror/view");
-var { StateEffect } = require("@codemirror/state");
+var { Plugin, ItemView, PluginSettingTab, Setting, Notice, MarkdownView, debounce } = require("obsidian");
 var E = require_engine();
-var {
-  LONG_WORDS,
-  VERY_LONG_WORDS,
-  SHORT_SENT,
-  syllables,
-  frontmatterEnd,
-  meanOf,
-  lumpiness,
-  dfaExponent,
-  mattr,
-  analyzeDoc,
-  describeAt,
-  RULES_VERSION,
-  ITEMS,
-  LABEL,
-  HELP,
-  SYNTAX,
-  MODE_HIDES,
-  FLAG_CLASSES,
-  PROFILE_STATS,
-  classify,
-  quant,
-  buildProfile
-} = E;
-var { toRgb, lumOf, contrastOf, toHsl, fromHsl, fitColor } = require_color();
-var refresh = StateEffect.define();
+var { marksExtension, applySuggestion, refresh } = require_marks();
+var { HarperStore: HarperStore2 } = (init_harper(), __toCommonJS(harper_exports));
 var VIEW_TYPE = "syntax-lens-panel";
-var MAP_TYPE = "marginalia-map";
-var MAP_COLS = 90;
-var TAB_TIPS = {
-  Stats: "Numbers for this note, next to your usual range",
-  Syntax: "Color words by part of speech",
-  Rhythm: "Sentence and paragraph length patterns",
-  Flow: "How sentences connect, and how paragraphs open and close",
-  Structure: "Sentence shapes that repeat",
-  Words: "Word-level habits",
-  Dialogue: "Speech and speech tags (stories)",
-  Detail: "Concrete detail and body-language cliches (stories)",
-  Setup: "Sample folders and editor background",
-  Help: "How to use Blue Pencil"
-};
-var DEFAULT_FOLDERS = { story: "", essay: "" };
-var fmt = (n, d = 0) => Number.isFinite(n) ? n.toFixed(d) : "-";
-var LensView = class extends ItemView {
+var OLD_MAP_TYPE = "marginalia-map";
+var CATS = [["spelling", "Spelling"], ["grammar", "Grammar"], ["style", "Editor"]];
+var MAX_SUGGESTIONS = 5;
+var DEFAULT_OPTS = { on: false, cats: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", dictionary: "", words: [], folders: { essay: "", story: "" } };
+var suggestionLabel = (s) => s.kind === "remove" ? "Delete" : s.kind === "insert" ? "Insert \u201C" + s.text.trim() + "\u201D" : s.text || "Delete";
+var clip = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "\u2026" : t).replace(/\s+/g, " ");
+var ProofView = class extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
-    this.rows = /* @__PURE__ */ new Map();
-    this.groupOpen = {};
-    this.syncing = false;
   }
   getViewType() {
     return VIEW_TYPE;
@@ -6429,619 +10197,105 @@ var LensView = class extends ItemView {
     return "highlighter";
   }
   async onOpen() {
-    const el = this.contentEl;
+    this.contentEl.addClass("bp-panel");
+    this.render();
+  }
+  render() {
+    const p = this.plugin, o = p.opts, el = this.contentEl, scroll = el.scrollTop;
     el.empty();
-    el.addClass("sl-panel");
-    const names = ["Stats", ...ITEMS.map(([t]) => t), "Setup", "Help"];
-    const mode = el.createDiv({ cls: "sl-mode" });
-    this.modeBtns = {};
-    for (const [k, l] of [["auto", "Auto"], ["essay", "Essay"], ["story", "Story"]]) {
-      this.modeBtns[k] = mode.createEl("button", { text: l, cls: "sl-mode-btn" });
-      this.modeBtns[k].onclick = () => this.plugin.setMode(k);
-    }
-    this.modeNote = el.createDiv({ cls: "sl-status sl-modenote" });
-    const bar = el.createDiv({ cls: "sl-tabs" });
-    this.pages = {};
-    this.tabs = {};
-    for (const n of names) {
-      this.tabs[n] = bar.createEl("button", { text: n, cls: "sl-tab" });
-      this.tabs[n].title = TAB_TIPS[n] || "";
-      this.tabs[n].onclick = () => this.show(n);
-      this.pages[n] = el.createDiv({ cls: "sl-page" });
-    }
-    this.metersEl = this.pages.Stats;
-    this.toggles = /* @__PURE__ */ new Map();
-    this.pickers = /* @__PURE__ */ new Map();
-    this.masters = /* @__PURE__ */ new Map();
-    for (const [title, rows] of ITEMS) {
-      const classes = rows.map((r) => r[0]);
-      const master = new Setting(this.pages[title]).setName("All " + title.toLowerCase()).setClass("sl-master").addToggle((t) => {
-        t.setValue(classes.every((c) => this.plugin.opts.on[c]));
-        t.onChange((v) => {
-          const vis = classes.filter((c) => this.plugin.inMode(c));
-          if (this.syncing || vis.every((c) => this.plugin.opts.on[c]) === v) return;
-          this.plugin.setMany(vis, v);
-          this.syncToggles();
-        });
-        this.masters.set(title, t);
-      });
-      for (const [cls, label, def, help] of rows) {
-        const st = new Setting(this.pages[title]).setName(label).addToggle((t) => {
-          t.setValue(!!this.plugin.opts.on[cls]);
-          t.onChange((v) => {
-            if (this.syncing || !!this.plugin.opts.on[cls] === v) return;
-            this.plugin.set(cls, v);
-            this.syncMasters();
-          });
-          this.toggles.set(cls, t);
-        }).addColorPicker((c) => {
-          this.pickers.set(cls, c);
-          c.setValue(this.plugin.colorOf(cls)).onChange((v) => {
-            if (this.syncing || this.plugin.colorOf(cls) === v) return;
-            this.plugin.setColor(cls, v);
-          });
-        });
-        st.settingEl.title = help;
-        this.rows.set(cls, st);
-      }
-    }
-    this.buildProfileTab(this.pages.Setup);
-    this.buildHelpTab(this.pages.Help);
-    this.atEl = el.createDiv({ cls: "sl-at" });
-    this.status = el.createEl("p", { cls: "sl-status" });
-    this.showAt(this.plugin.lastAt);
-    this.applyMode();
-    this.show(names.includes(this.plugin.opts.tab) ? this.plugin.opts.tab : "Stats", false);
-    this.plugin.refreshPanel();
-  }
-  showAt(info) {
-    const el = this.atEl;
-    el.empty();
-    el.createDiv({ text: "At the cursor", cls: "sl-cap" });
-    if (!info) {
-      el.createDiv({ text: "Click a word or sentence.", cls: "sl-status" });
+    const res = p.current();
+    const head = el.createDiv({ cls: "bp-head" });
+    head.createDiv({ cls: "bp-title", text: res ? res.title : "No note open" });
+    new Setting(head).setName("Marks").addToggle((t) => t.setValue(o.on).onChange((v) => p.setOn(v)));
+    if (!o.on) {
+      el.createEl("p", { cls: "bp-note-text", text: "Marks are off. Turn them on to see spelling, grammar and editor notes in this note." });
       return;
     }
-    const line = (cls, label, off) => {
-      const d = el.createDiv({ cls: "sl-at-row" + (off ? " sl-at-off" : "") });
-      const dot = d.createSpan({ cls: "sl-dot" });
-      dot.style.background = this.plugin.colorOf(cls);
-      d.createSpan({ text: label + (off ? " (off)" : "") });
-    };
-    for (const c of info.tags) line(c, LABEL[c], !this.plugin.opts.on[c]);
-    const flags = info.flags.filter((c) => this.plugin.inMode(c));
-    for (const c of flags) line(c, LABEL[c], !this.plugin.opts.on[c]);
-    if (!flags.length) el.createDiv({ text: "No flags here.", cls: "sl-status" });
-    const ctx = [];
-    if (info.sent) ctx.push("Sentence: " + info.sent.words + " words");
-    if (info.para) ctx.push("Paragraph: " + info.para.sents + (info.para.sents === 1 ? " sentence, " : " sentences, ") + info.para.words + " words");
-    if (ctx.length) el.createDiv({ text: ctx.join(" \xB7 "), cls: "sl-status" });
-  }
-  // setValue fires the change handler, so programmatic updates run under a guard.
-  quiet(fn) {
-    this.syncing = true;
-    try {
-      fn();
-    } finally {
-      this.syncing = false;
-    }
-  }
-  refreshColors() {
-    this.quiet(() => {
-      for (const [cls, c] of this.pickers) c.setValue(this.plugin.colorOf(cls));
-    });
-  }
-  syncToggles() {
-    this.quiet(() => {
-      for (const [cls, t] of this.toggles) t.setValue(!!this.plugin.opts.on[cls]);
-    });
-  }
-  syncMasters() {
-    this.quiet(() => {
-      for (const [title, rows] of ITEMS) this.masters.get(title).setValue(rows.filter((r) => this.plugin.inMode(r[0])).every((r) => this.plugin.opts.on[r[0]]));
-    });
-  }
-  applyMode() {
-    for (const k in this.modeBtns) this.modeBtns[k].toggleClass("sl-mode-on", k === this.plugin.opts.mode);
-    for (const [cls, st] of this.rows) st.settingEl.toggleClass("sl-hidden", !this.plugin.inMode(cls));
-    this.syncMasters();
-    for (const [title, rows] of ITEMS) this.tabs[title].toggleClass("sl-hidden", !rows.some((r) => this.plugin.inMode(r[0])));
-    if (this.curTab && this.tabs[this.curTab] && this.tabs[this.curTab].hasClass("sl-hidden")) this.show("Stats", false);
-    const d = this.plugin.detect;
-    const mode = this.plugin.opts.mode;
-    this.modeNote.setText(mode !== "auto" ? "Showing the " + mode + " checks." : d ? `${d.p >= 0.95 ? "Reads like" : "Leans toward"} ${d.label === "story" ? "a story" : "an essay"}. Showing the ${this.plugin.mode()} checks.` : "Auto needs both profiles and 150+ words. Showing the " + this.plugin.mode() + " checks.");
-  }
-  buildProfileTab(page) {
-    page.createEl("p", { cls: "sl-status", text: "A profile is your usual range for each number, measured from finished pieces. The Stats tab and the counts compare the open note against it." });
-    this.profRows = {};
-    for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
-      this.profRows[kind] = new Setting(page).setName(label + " samples folder").setClass("sl-folder").addText((t) => t.setPlaceholder("folder/in/vault").setValue(this.plugin.opts.folders[kind] || "").onChange((v) => {
-        this.plugin.opts.folders[kind] = v.trim();
-        this.plugin.saveData(this.plugin.opts);
-      })).addButton((b) => b.setButtonText("Rebuild").onClick(() => this.plugin.buildProfile(kind)));
-    }
-    this.profileStatus();
-  }
-  buildHelpTab(page) {
-    const h = (t) => page.createEl("h6", { text: t, cls: "sl-helph" });
-    const p = (t) => page.createEl("p", { text: t, cls: "sl-help" });
-    h("Getting started");
-    const ol = page.createEl("ol", { cls: "sl-help" });
-    for (const t of [
-      "Open a note, pick a tab, and switch something on. Marks appear in your text. Blue Pencil never changes your words.",
-      "Every tab has an All switch at the top. Each row has its own color, and you can change any of them.",
-      "In Setup, point Blue Pencil at folders of your finished essays and stories. It measures them once and shows your usual range for each number.",
-      "Click any word to see what is flagged there. Click a bar under Stats, or anywhere on the map, to jump to that spot."
-    ]) ol.createEl("li", { text: t });
-    h("Signals, not rules");
-    p("One mark means almost nothing. A pattern that turns up in every paragraph is what to look at. Each row shows its hits and how many paragraphs they fall in, so you can tell a quirk from a habit. You decide what stays.");
-    h("Essay or Story");
-    p("Auto reads the note (past tense, he/she, dialogue, reading level) and picks. Click Essay or Story to override it. Some checks fit only one: dialogue and filter words are for stories, roadmap phrases and abstract nouns are for essays. A true story told as narrative counts as a Story.");
-    h("Reading the Stats tab");
-    p("The right-hand column is your usual range, the middle 80% of your own samples. \u25B2 means above it and \u25BC below. It compares you with you, not with a rulebook. Notes under about 200 words are too short to compare.");
-    h("Pacing");
-    p('Evenly paced prose, every stretch alike, tends to read as machine-made, and clumpy, uneven prose as human. The Pacing group measures that three ways: how much sentence length varies, how much that variation itself varies from stretch to stretch (lumpiness), and whether long and short sentences cluster or alternate (pacing memory). "Pacing vs your usual" averages them against your own profile. It is a weak signal on its own: it describes how a piece moves, not who wrote it.');
-    h("The map");
-    p("Each small bar is a word, and colored bars are flagged. The chips list what is flagged in this note: click one to see only that category, click again to go back. The shaded box is where you are scrolled. Part-of-speech colors are left off the map because they would cover everything.");
-    p("The notebook icon in the ribbon shows or hides this panel and the map together.");
-    h("The tabs");
-    const ul = page.createEl("ul", { cls: "sl-help" });
-    for (const n of Object.keys(TAB_TIPS)) ul.createEl("li", { text: n + ": " + TAB_TIPS[n] + "." });
-    h("What each check means");
-    for (const [title, rows] of ITEMS) {
-      const det = page.createEl("details", { cls: "sl-group" });
-      det.createEl("summary", { text: title });
-      const list = det.createEl("ul", { cls: "sl-help" });
-      for (const [, label, , help] of rows) {
-        const li = list.createEl("li");
-        li.createEl("strong", { text: label + ". " });
-        li.appendText(help);
-      }
-    }
-  }
-  profileStatus() {
-    for (const kind in this.profRows) {
-      const p = this.plugin.profiles[kind];
-      this.profRows[kind].setDesc(p ? `${p.n} pieces from ${p.folder}, built ${p.built.slice(0, 10)}` + (p.rules === RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.");
-    }
-  }
-  show(name, save = true) {
-    this.curTab = name;
-    for (const n in this.pages) {
-      this.pages[n].toggleClass("sl-hidden", n !== name);
-      this.tabs[n].toggleClass("sl-tab-on", n === name);
-    }
-    if (save) {
-      this.plugin.opts.tab = name;
-      this.plugin.saveData(this.plugin.opts);
-    }
-  }
-  render(a, md) {
-    const m = this.metersEl;
-    m.empty();
-    if (!a) {
-      m.createEl("p", { text: "Open a note to see its numbers.", cls: "sl-status" });
-      this.counts(null);
-      return;
-    }
-    const s = a.stats;
-    const paceLabel = this.paceLabel(s);
-    const groups = [
-      ["Size", [
-        ["Words", fmt(s.words)],
-        ["Sentences", fmt(s.sentences)],
-        ["Paragraphs", fmt(s.paragraphs)],
-        ["Reading time", fmt(s.minutes, 1) + " min"],
-        ["Longest paragraph", fmt(s.longestPara) + " words", null, "longestPara", s.longestPara, 0]
-      ]],
-      ["Sentences", [
-        ["Avg sentence", fmt(s.avgSentence, 1) + " words", null, "avgSentence", s.avgSentence, 1],
-        ["Short sentences", fmt(s.shortPct, 0) + "% are 5 words or fewer", null, "shortPct", s.shortPct, 0],
-        ["Longest even run", s.longestEven ? s.longestEven + " sentences" : "none", null, "longestEven", s.longestEven, 0],
-        ["Long/short swings", String(s.zigzags) + (s.zigzags === 1 ? " run" : " runs")]
-      ]],
-      ["Pacing", [
-        ["Pacing vs your usual", paceLabel, "Average of how far the four numbers below sit from your usual. Below zero means smoother and more regular than you normally write, above zero lumpier. It describes pacing, not who wrote it.", null],
-        ["Length variation", fmt(s.variation, 2), "Standard deviation divided by mean sentence length. Low means even, monotone sentences.", "variation", s.variation, 2],
-        ["Lumpiness", s.lumpiness == null ? "too short" : fmt(s.lumpiness, 2), "How much the variation itself varies from one stretch of ten sentences to the next. Low means every stretch is paced alike; high means calm stretches and wild ones.", "lumpiness", s.lumpiness, 2],
-        ["Pacing memory", s.pacing == null ? "40+ sentences" : fmt(s.pacing, 2), "Detrended fluctuation exponent of the sentence lengths. About 0.5 is random, above 0.5 means long and short stretches cluster, below 0.5 means a steady alternation.", "pacing", s.pacing, 2],
-        ["Paragraph variation", fmt(s.paraCV, 2), "Spread of paragraph lengths. Low means every paragraph is about the same size.", "paraCV", s.paraCV, 2]
-      ]],
-      ["Readability", [
-        ["Reading grade", fmt(s.grade, 1), "Flesch-Kincaid, with an approximate syllable count.", "grade", s.grade, 1],
-        ["Gunning Fog", fmt(s.fog, 1), "0.4 x (words per sentence + percent of words with 3+ syllables).", "fog", s.fog, 1],
-        ["Complex words", fmt(s.complexPct, 1) + "% have 3+ syllables", null, "complexPct", s.complexPct, 1],
-        ["Vocabulary diversity", fmt(s.mattr, 2), "Moving-average type-token ratio over 50-word windows. Higher means fewer repeated words.", "mattr", s.mattr, 2]
-      ]],
-      ["Voice", [
-        ["Adverbs", fmt(s.adverbPct, 1) + "% of words", null, "adverbPct", s.adverbPct, 1],
-        ["Adjectives", fmt(s.adjPct, 1) + "% of words", null, "adjPct", s.adjPct, 1],
-        ["Passive", fmt(s.passivePct, 0) + "% of sentences", null, "passivePct", s.passivePct, 0],
-        ["Contractions", fmt(s.contractPer100, 1) + " per 100 words", null, "contractPer100", s.contractPer100, 1],
-        ["Specifics", fmt(s.specificsPer100, 1) + " per 100 words", "Names, places, acronyms, months and numerals.", "specificsPer100", s.specificsPer100, 1],
-        ["Dialogue", fmt(s.dialogueParaPct, 0) + "% of paragraphs, " + fmt(s.dialogueWordPct, 0) + "% of words", null, "dialogueParaPct", s.dialogueParaPct, 0]
-      ]],
-      ["Shape", [
-        ["Headings", fmt(s.headingsPer1000, 1) + " per 1,000 words", null, "headingsPer1000", s.headingsPer1000, 1],
-        ["List items", fmt(s.listPer1000, 1) + " per 1,000 words", null, "listPer1000", s.listPer1000, 1],
-        ["Closing echoes opening", fmt(s.openClose, 2), "Share of content words the last paragraph has in common with the first.", "openClose", s.openClose, 2]
-      ]]
-    ];
-    const prof = this.plugin.profiles[this.plugin.mode()];
-    const enough = s.words >= 200;
-    m.createDiv({ cls: "sl-status", text: !prof ? "No " + this.plugin.mode() + " profile yet. Build one in the Setup tab to compare." : enough ? `Usual range is from your ${prof.n} ${this.plugin.mode()} pieces (middle 80%).` + (prof.rules === RULES_VERSION ? "" : " The profile was built with older rules, so rebuild it in the Setup tab.") : "Too short to compare with your usual range." });
-    if (!ITEMS.some(([, rs]) => rs.some((r) => this.plugin.opts.on[r[0]] && this.plugin.inMode(r[0])))) m.createDiv({ cls: "sl-status", text: "Nothing is switched on yet. Pick a tab above and flip a toggle." });
-    for (const [gname, rows] of groups) {
-      const det = m.createEl("details", { cls: "sl-group" });
-      det.open = this.groupOpen[gname] !== false;
-      det.addEventListener("toggle", () => {
-        this.groupOpen[gname] = det.open;
-      });
-      det.createEl("summary", { text: gname });
-      const t = det.createEl("table", { cls: "sl-stats" });
-      if (prof && enough && gname === "Size") {
-        const h = t.createEl("tr", { cls: "sl-head" });
-        h.createEl("td");
-        h.createEl("td", { text: "this note" });
-        h.createEl("td", { text: "your usual" });
-      }
-      for (const [k, v, tip, key, raw, d] of rows) {
-        const tr = t.createEl("tr");
-        const th = tr.createEl("td", { text: k, cls: "sl-k" });
-        if (tip) th.title = tip;
-        tr.createEl("td", { text: v, cls: "sl-v" });
-        const u = key && enough ? this.usual(key, raw, d) : null;
-        const uc = tr.createEl("td", { cls: "sl-usual" + (u ? " sl-" + u.st : "") });
-        if (u) {
-          uc.createSpan({ text: u.rng, cls: "sl-rng" });
-          uc.createSpan({ text: u.mark, cls: "sl-mark" });
-          tr.title = "Your usual: " + u.rng;
-        }
-      }
-    }
-    const jump = (from) => this.plugin.jump(md, from);
-    m.createEl("div", { text: "Sentence lengths", cls: "sl-cap" });
-    const ss = m.createDiv({ cls: "sl-strip" });
-    let lastP = -1;
-    for (const x of a.sents) {
-      const cell = ss.createDiv({ cls: "sl-cell" + (x.p !== lastP && lastP !== -1 ? " sl-gap" : "") });
-      lastP = x.p;
-      const band = x.words >= VERY_LONG_WORDS ? "vlong" : x.words >= LONG_WORDS ? "long" : x.words <= SHORT_SENT ? "short" : "mid";
-      const bar = cell.createDiv({ cls: "sl-bar sl-b-" + band });
-      bar.style.height = Math.max(2, Math.min(44, x.words)) + "px";
-      cell.title = x.words + " words";
-      cell.onclick = () => jump(x.from);
-    }
-    m.createEl("div", { text: "Paragraphs (height = words, warmer = more kinds of flag)", cls: "sl-cap" });
-    const ps = m.createDiv({ cls: "sl-strip sl-pstrip" });
-    for (const p of a.paras) {
-      const cell = ps.createDiv({ cls: "sl-cell sl-pcell" });
-      const bar = cell.createDiv({ cls: "sl-bar sl-h" + Math.min(p.heat, 4) });
-      bar.style.height = Math.max(2, Math.min(44, p.words / 2)) + "px";
-      cell.title = p.words + " words, " + p.sents + (p.sents === 1 ? " sentence" : " sentences") + ", " + p.heat + " kinds of flag";
-      cell.onclick = () => jump(p.from);
-    }
-    this.counts(a);
-  }
-  // Average z-score of the four pacing numbers against the usual profile, as a plain label.
-  paceLabel(s) {
-    const p = this.plugin.profiles[this.plugin.mode()];
-    if (!p || s.words < 200) return "no profile yet";
-    const zs = [["variation", s.variation], ["lumpiness", s.lumpiness], ["pacing", s.pacing], ["paraCV", s.paraCV]].map(([k, v]) => {
-      const m = p.metrics[k];
-      return m && m.sd > 0 && Number.isFinite(v) ? (v - m.mean) / m.sd : null;
-    }).filter((z2) => z2 !== null);
-    if (zs.length < 2) return "too short";
-    const z = meanOf(zs);
-    return (z > 0 ? "+" : "") + z.toFixed(1) + (z < -0.5 ? " smoother" : z > 0.5 ? " lumpier" : " typical");
-  }
-  usual(key, v, d) {
-    const p = this.plugin.profiles[this.plugin.mode()], m = p && p.metrics[key];
-    if (!m || !Number.isFinite(v)) return null;
-    const st = v < m.p10 ? "lo" : v > m.p90 ? "hi" : "ok";
-    const rng = `${fmt(m.p10, d)}\u2013${fmt(m.p90, d)}`, mark = st === "hi" ? "\u25B2" : st === "lo" ? "\u25BC" : "";
-    return { st, rng, mark, txt: rng + (mark ? " " + mark : "") };
-  }
-  counts(a) {
-    for (const [cls, st] of this.rows) {
-      if (SYNTAX.test(cls)) continue;
-      if (!a) {
-        st.setDesc("");
-        st.settingEl.title = HELP[cls];
-        continue;
-      }
-      const main = `${a.counts[cls] || 0} hits, in ${a.paraHits[cls] || 0} of ${a.stats.paragraphs} paragraphs`;
-      const w = a.stats.words;
-      let more = "", mark = "";
-      if (w >= 200) {
-        const rate = (a.counts[cls] || 0) * 1e3 / w, u = this.usual("rate:" + cls, rate, 1);
-        if (u) {
-          more = `${fmt(rate, 1)} per 1,000 words, usual ${u.rng}`;
-          mark = u.mark;
-        }
-      }
-      const desc = typeof createFragment === "function" ? createFragment((f) => {
-        f.createSpan({ text: main });
-        if (more) f.createSpan({ text: " \xB7 " + more, cls: "sl-d2" });
-        if (mark) f.createSpan({ text: " " + mark, cls: "sl-mark" });
-      }) : main + (more ? " \xB7 " + more : "") + (mark ? " " + mark : "");
-      st.setDesc(desc);
-      st.settingEl.title = HELP[cls] + (more ? "\n" + more : "");
-    }
-  }
-};
-var MapView = class extends ItemView {
-  constructor(leaf, plugin) {
-    super(leaf);
-    this.plugin = plugin;
-    this.solo = null;
-    this.rows = [];
-    this.last = null;
-  }
-  getViewType() {
-    return MAP_TYPE;
-  }
-  getDisplayText() {
-    return "Blue Pencil map";
-  }
-  getIcon() {
-    return "map";
-  }
-  async onOpen() {
-    const el = this.contentEl;
-    el.empty();
-    el.addClass("sl-mapview");
-    this.title = el.createDiv({ cls: "sl-maptitle" });
-    this.chips = el.createDiv({ cls: "sl-chips" });
-    this.msg = el.createDiv({ cls: "sl-status" });
-    this.wrap = el.createDiv({ cls: "sl-mapwrap" });
-    this.canvas = this.wrap.createEl("canvas", { cls: "sl-map" });
-    this.vp = this.wrap.createDiv({ cls: "sl-vp" });
-    this.canvas.onclick = (e) => this.click(e);
-    this.ro = new ResizeObserver(() => {
-      const w = this.wrap.clientWidth;
-      if (this.last && w && w !== this.lastW) {
-        this.lastW = w;
-        this.draw(this.last.a, this.last.text, this.last.md);
-      }
-    });
-    this.ro.observe(this.wrap);
-    this.plugin.refreshPanel();
-  }
-  async onClose() {
-    if (this.ro) this.ro.disconnect();
-  }
-  // Frontmatter title, else the first H1, else the file name.
-  noteTitle(file) {
-    if (!file) return "No note open";
-    const clean = (t) => String(t).replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/[*_`~=]/g, "").trim();
-    const cache = this.plugin.app.metadataCache.getFileCache(file);
-    const fm = cache && cache.frontmatter && cache.frontmatter.title;
-    if (fm && clean(fm)) return clean(fm);
-    const h1 = cache && (cache.headings || []).find((h) => h.level === 1);
-    if (h1 && clean(h1.heading)) return clean(h1.heading);
-    return file.basename;
-  }
-  rowAt(y) {
-    const r = this.rows;
-    let lo = 0, hi = r.length - 1;
-    while (lo < hi) {
-      const mid = lo + hi + 1 >> 1;
-      if (r[mid].y <= y) lo = mid;
-      else hi = mid - 1;
-    }
-    return r[lo];
-  }
-  click(e) {
-    const row = this.rowAt(e.clientY - this.canvas.getBoundingClientRect().top);
-    if (row && this.last) this.plugin.jump(this.last.md, row.from);
-  }
-  rowByOffset(off) {
-    const r = this.rows;
-    let lo = 0, hi = r.length - 1;
-    while (lo < hi) {
-      const mid = lo + hi + 1 >> 1;
-      if (r[mid].from <= off) lo = mid;
-      else hi = mid - 1;
-    }
-    return r[lo];
-  }
-  setViewport(from, to) {
-    if (!this.rows.length) {
-      this.vp.style.display = "none";
-      return;
-    }
-    const t = this.rowByOffset(from), b = this.rowByOffset(to);
-    this.vp.style.display = "block";
-    this.vp.style.top = t.y + "px";
-    this.vp.style.height = Math.max(6, b.y + b.h - t.y) + "px";
-  }
-  draw(a, text, md) {
-    this.last = { a, text, md };
-    const p = this.plugin;
-    const file = md && md.file;
-    this.title.setText(this.noteTitle(file));
-    this.title.title = file ? file.path : "";
-    const cats = FLAG_CLASSES.filter((c) => p.opts.on[c] && p.inMode(c) && a && (a.counts[c] || 0) > 0);
-    this.chips.empty();
-    if (!a) {
-      this.msg.setText("Open a note to see its map.");
-      this.canvas.style.display = "none";
-      this.vp.style.display = "none";
-      return;
-    }
-    const anyOn = FLAG_CLASSES.some((c) => p.opts.on[c] && p.inMode(c));
-    this.msg.setText(cats.length || !anyOn ? "" : "Nothing in this note is flagged by what is switched on.");
-    for (const c of [...cats].sort((x, y2) => a.counts[y2] - a.counts[x])) {
-      const chip = this.chips.createDiv({ cls: "sl-chip" + (this.solo === c ? " sl-chip-on" : "") + (this.solo && this.solo !== c ? " sl-chip-dim" : "") });
-      chip.createSpan({ cls: "sl-dot" }).style.background = p.colorOf(c);
-      chip.createSpan({ text: LABEL[c].split(" (")[0] + " " + a.counts[c] });
-      chip.onclick = () => {
-        this.solo = this.solo === c ? null : c;
-        this.draw(a, text, md);
+    if (!p.harperInstalled) {
+      const msg = el.createDiv({ cls: "bp-note-text" });
+      msg.appendText("Spelling and grammar are off until you download the checker (about 20 MB, once). ");
+      msg.createEl("a", { text: "Open settings", href: "#" }).onclick = (e) => {
+        e.preventDefault();
+        p.openSettings();
       };
     }
-    const paint = new Uint8Array(text.length);
-    const order = [...cats].sort((x, y2) => a.counts[y2] - a.counts[x]);
-    order.forEach((c, i) => {
-      if (this.solo && this.solo !== c) return;
-      for (const h of a.hits) if (h.cls === c) paint.fill(i + 1, h.from, Math.min(h.to, text.length));
-    });
-    const width = Math.max(120, this.wrap.clientWidth || 160), ppc = width / MAP_COLS;
-    const [barH, rowH] = text.length < 2e4 ? [3, 4] : text.length < 8e4 ? [2, 3] : [1, 2];
-    const gap = rowH;
-    const rects = [], rows = [];
-    let y = 0, off = 0;
-    const fm = frontmatterEnd(text);
-    for (const line of text.split("\n")) {
-      if (off < fm) {
-        off += line.length + 1;
-        continue;
-      }
-      if (!line.trim()) {
-        rows.push({ y, h: gap, from: off });
-        y += gap;
-        off += line.length + 1;
-        continue;
-      }
-      let col = 0, rowFrom = off, rowY = y;
-      const re = /\S+/g;
-      let w;
-      while (w = re.exec(line)) {
-        if (col && col + w[0].length > MAP_COLS) {
-          rows.push({ y: rowY, h: rowH, from: rowFrom });
-          y += rowH;
-          rowY = y;
-          col = 0;
-          rowFrom = off + w.index;
+    const cats = el.createDiv({ cls: "bp-cats" });
+    for (const [k, label] of CATS) {
+      const chip = cats.createDiv({ cls: "bp-chip bp-cat" + (o.cats[k] ? " bp-chip-on" : "") });
+      chip.createSpan({ cls: "bp-dot " + k });
+      chip.createSpan({ text: label + (o.cats[k] && res ? " " + res.summary[k] : "") });
+      chip.title = (o.cats[k] ? "Hide " : "Show ") + label.toLowerCase() + " marks";
+      chip.onclick = () => p.setCat(k, !o.cats[k]);
+    }
+    if (res && o.cats.style) {
+      const muted = new Set(o.muted);
+      for (const [group, rows] of E.CHECKS) {
+        const have = rows.filter(([cls]) => res.counts[cls]);
+        if (!have.length) continue;
+        const g = el.createDiv({ cls: "bp-group" });
+        g.createDiv({ cls: "bp-group-name", text: group });
+        const row = g.createDiv({ cls: "bp-checks" });
+        for (const [cls, name, help] of have) {
+          const chip = row.createDiv({ cls: "bp-chip" + (muted.has(cls) ? "" : " bp-chip-on") });
+          chip.createSpan({ text: name + " " + res.counts[cls] });
+          chip.title = help + (muted.has(cls) ? " (hidden for now)" : "");
+          chip.onclick = () => p.toggleMuted(cls);
         }
-        let k = 0;
-        for (let q = off + w.index, e = q + w[0].length; q < e; q++) if (paint[q] > k) k = paint[q];
-        rects.push([col * ppc, y, Math.max(1, w[0].length * ppc - 0.6), barH, k]);
-        col += w[0].length + 1;
       }
-      rows.push({ y: rowY, h: rowH, from: rowFrom });
-      y += rowH;
-      off += line.length + 1;
     }
-    this.rows = rows;
-    this.canvas.style.display = "block";
-    this.canvas.style.width = width + "px";
-    this.canvas.style.height = y + "px";
-    const dpr = Math.min(window.devicePixelRatio || 1, 3e4 / Math.max(1, y));
-    this.canvas.width = Math.round(width * dpr);
-    this.canvas.height = Math.round(y * dpr);
-    const ctx = this.canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-    const faint = toRgb(p.cssColor("--text-faint", "#808080")).map((v) => Math.round(v * 255)).join(",");
-    const base = `rgba(${faint},0.35)`, dim = `rgba(${faint},0.22)`;
-    for (const [x, ry, rw, rh, k] of rects) {
-      ctx.fillStyle = k ? p.colorOf(order[k - 1]) : this.solo ? dim : base;
-      ctx.fillRect(x, ry, rw, rh);
-    }
-    if (p.viewRange) this.setViewport(p.viewRange.from, p.viewRange.to);
+    const list = el.createDiv({ cls: "bp-list" });
+    if (!res || !res.items.length) list.createEl("p", { cls: "bp-note-text", text: res ? "Nothing to show in this note." : "Open a note to see its marks." });
+    else for (const item of res.items) this.row(list, item, res.cm);
+    el.scrollTop = scroll;
+  }
+  row(list, item, cm) {
+    const p = this.plugin, r = list.createDiv({ cls: "bp-row" });
+    const top = r.createDiv({ cls: "bp-row-top" });
+    top.createSpan({ cls: "bp-dot " + item.cat });
+    top.createSpan({ cls: "bp-row-label", text: item.label.split(" (")[0] }).title = item.label;
+    top.createSpan({ cls: "bp-row-text", text: "\u201C" + clip(item.text) + "\u201D" });
+    top.onclick = () => p.reveal(cm, item);
+    r.createDiv({ cls: "bp-row-msg", text: item.message });
+    p.actions(r.createDiv({ cls: "bp-actions" }), cm, item, () => {
+    });
   }
 };
-var SyntaxLens = class extends Plugin {
+var BluePencil = class extends Plugin {
   async onload() {
     const saved = await this.loadData() || {};
-    this.opts = { on: saved.on || {}, colors: saved.colors || {}, tab: saved.tab, hidden: saved.hidden, mapOpened: saved.mapOpened, mode: saved.modeVersion === 2 ? saved.mode || "auto" : "auto", modeVersion: 2, folders: Object.assign({}, DEFAULT_FOLDERS, saved.folders) };
+    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { on: saved.on === true, cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), folders: Object.assign({}, DEFAULT_OPTS.folders, saved.folders) });
+    for (const k of ["off", "muted", "ignored", "words"]) if (!Array.isArray(this.opts[k])) this.opts[k] = [];
+    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion"]) delete this.opts[k];
     this.profiles = { story: null, essay: null };
     for (const k of Object.keys(this.profiles)) {
       try {
-        const p = this.manifest.dir + "/profile-" + k + ".json";
-        if (await this.app.vault.adapter.exists(p)) this.profiles[k] = JSON.parse(await this.app.vault.adapter.read(p));
+        const path = this.manifest.dir + "/profile-" + k + ".json";
+        if (await this.app.vault.adapter.exists(path)) this.profiles[k] = JSON.parse(await this.app.vault.adapter.read(path));
       } catch (e) {
         this.logError("profile load", e);
       }
     }
-    this.stats = { marks: 0, error: null };
-    const plugin = this;
-    const marks = {};
-    const mark = (cls) => marks[cls] = marks[cls] || Decoration.mark({ class: cls });
-    this.nlp = E.nlp;
-    const anyOn = () => Object.values(this.opts.on).some(Boolean);
-    const view = ViewPlugin.fromClass(class {
-      constructor(v) {
-        this.v = v;
-        this.decorations = this.build(v);
-        this.onScroll = () => {
-          if (this.raf) return;
-          this.raf = requestAnimationFrame(() => {
-            this.raf = 0;
-            const md = plugin.md;
-            if (!md || !md.editor || md.editor.cm !== v) return;
-            const top = v.scrollDOM.getBoundingClientRect().top - v.documentTop;
-            plugin.setViewport(v.lineBlockAtHeight(top).from, v.lineBlockAtHeight(top + v.scrollDOM.clientHeight).to);
-          });
-        };
-        v.scrollDOM.addEventListener("scroll", this.onScroll, { passive: true });
-        this.onScroll();
-      }
-      destroy() {
-        this.v.scrollDOM.removeEventListener("scroll", this.onScroll);
-        if (this.raf) cancelAnimationFrame(this.raf);
-      }
-      update(u) {
-        if (u.selectionSet && !u.docChanged && plugin.app.workspace.getLeavesOfType(VIEW_TYPE).length) {
-          const r = u.state.selection.main, v = u.view;
-          plugin.queueAt(() => plugin.updateAt(v.state.doc.toString(), r.from, r.to));
-        }
-        if (u.docChanged || u.viewportChanged || u.transactions.some((t) => t.effects.some((e) => e.is(refresh))))
-          this.decorations = this.build(u.view);
-        if (u.docChanged || u.viewportChanged) this.onScroll();
-      }
-      build(v) {
-        if (!anyOn()) return Decoration.none;
-        try {
-          const a = analyzeDoc(plugin.nlp, v.state.doc.toString()), out = [];
-          for (const h of a.hits) {
-            if (!plugin.opts.on[h.cls] || !plugin.inMode(h.cls)) continue;
-            if (!v.visibleRanges.some((r) => h.from <= r.to && h.to >= r.from)) continue;
-            out.push(mark(h.cls).range(h.from, h.to));
-          }
-          plugin.stats = { marks: out.length, error: null };
-          plugin.setStatus();
-          return Decoration.set(out, true);
-        } catch (e) {
-          plugin.logError("paint", e);
-          plugin.stats = { marks: 0, error: String(e && e.message || e) };
-          plugin.setStatus();
-          return Decoration.none;
-        }
-      }
-    }, { decorations: (v) => v.decorations });
-    this.registerEditorExtension(view);
-    this.registerView(VIEW_TYPE, (leaf) => new LensView(leaf, this));
-    this.registerView(MAP_TYPE, (leaf) => new MapView(leaf, this));
-    this.addRibbonIcon("notebook-pen", "Blue Pencil: show or hide the panel and map", () => this.togglePanels());
-    this.addCommand({ id: "toggle-panels", name: "Show or hide the panel and map", callback: () => this.togglePanels() });
-    this.addCommand({ id: "open-panel", name: "Open panel", callback: () => this.openPanel() });
-    this.addCommand({ id: "open-map", name: "Open map", callback: () => this.openMap() });
-    this.queueAt = debounce((f) => f(), 120, true);
-    this.queueRefresh = debounce(() => this.refreshPanel(), 400, true);
+    this.results = /* @__PURE__ */ new WeakMap();
+    this.harper = new HarperStore2(this);
+    this.harperInstalled = await this.harper.installed().catch(() => false);
+    this.words = await this.readWords();
+    this.registerEditorExtension(marksExtension(this));
+    this.registerView(VIEW_TYPE, (leaf) => new ProofView(leaf, this));
+    this.addSettingTab(new BluePencilSettings(this.app, this));
+    this.addRibbonIcon("highlighter", "Blue Pencil: marks on or off", () => this.setOn(!this.opts.on, true));
+    this.addCommand({ id: "toggle-marks", name: "Turn marks on or off", callback: () => this.setOn(!this.opts.on, true) });
+    this.addCommand({ id: "open-panel", name: "Open the Proof panel", callback: () => this.openPanel() });
+    this.queuePanel = debounce(() => this.renderPanels(), 200, true);
     this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
       if (leaf && leaf.view instanceof MarkdownView) this.md = leaf.view;
-      this.queueRefresh();
+      this.hideCard();
+      this.queuePanel();
     }));
-    this.registerEvent(this.app.workspace.on("editor-change", () => this.queueRefresh()));
-    this.registerEvent(this.app.workspace.on("css-change", () => this.applyAllColors()));
-    this.applyAllColors();
-    this.app.workspace.onLayoutReady(async () => {
-      this.md = this.app.workspace.getActiveViewOfType(MarkdownView) || null;
-      const ws = this.app.workspace;
-      try {
-        if (!this.opts.hidden && !ws.getLeavesOfType(VIEW_TYPE).length) await ws.getLeftLeaf(false).setViewState({ type: VIEW_TYPE, active: false });
-        if (!this.opts.mapOpened && !ws.getLeavesOfType(MAP_TYPE).length) {
-          await ws.getRightLeaf(false).setViewState({ type: MAP_TYPE, active: false });
-          this.opts.mapOpened = true;
-          await this.saveData(this.opts);
-        }
-        this.trace("layout ready: panel leaves " + ws.getLeavesOfType(VIEW_TYPE).length + ", map leaves " + ws.getLeavesOfType(MAP_TYPE).length);
-      } catch (e) {
-        this.logError("layout ready", e);
-      }
+    this.registerDomEvent(document, "mousedown", (e) => {
+      if (this.card && !this.card.contains(e.target)) this.hideCard();
+    });
+    this.registerDomEvent(document, "keydown", (e) => {
+      if (e.key === "Escape") this.hideCard();
     });
     this.registerDomEvent(window, "error", (ev) => {
       if (String(ev.error && ev.error.stack || "").includes("marginalia")) this.logError("window error", ev.error);
@@ -7049,21 +10303,29 @@ var SyntaxLens = class extends Plugin {
     this.registerDomEvent(window, "unhandledrejection", (ev) => {
       if (String(ev.reason && ev.reason.stack || "").includes("marginalia")) this.logError("unhandled rejection", ev.reason);
     });
+    this.app.workspace.onLayoutReady(() => {
+      this.md = this.app.workspace.getActiveViewOfType(MarkdownView) || null;
+      try {
+        this.app.workspace.detachLeavesOfType(OLD_MAP_TYPE);
+      } catch (e) {
+        this.logError("old map cleanup", e);
+      }
+      this.trace("layout ready: panel leaves " + this.app.workspace.getLeavesOfType(VIEW_TYPE).length);
+    });
     this.app.vault.adapter.stat(this.manifest.dir + "/error.log").then((st) => {
       if (st && st.size > 5e4) return this.app.vault.adapter.write(this.manifest.dir + "/error.log", "");
     }).catch(() => {
     }).finally(() => this.trace("loaded"));
   }
   onunload() {
-    for (const d of [this.queueRefresh, this.queueAt]) if (d && d.cancel) d.cancel();
-    for (const [, rows] of ITEMS) for (const [cls] of rows) document.body.style.removeProperty("--" + cls);
+    this.hideCard();
+    if (this.queuePanel && this.queuePanel.cancel) this.queuePanel.cancel();
   }
   // Errors go to console and to error.log in the plugin folder, so they can be read without devtools.
   logError(where, e) {
     console.error("Blue Pencil", where, e);
-    const line = `${(/* @__PURE__ */ new Date()).toISOString()} ${where}: ${e && e.stack || e}
-`;
-    this.app.vault.adapter.append(this.manifest.dir + "/error.log", line).catch(() => {
+    this.app.vault.adapter.append(this.manifest.dir + "/error.log", `${(/* @__PURE__ */ new Date()).toISOString()} ${where}: ${e && e.stack || e}
+`).catch(() => {
     });
   }
   trace(msg) {
@@ -7071,73 +10333,176 @@ var SyntaxLens = class extends Plugin {
 `).catch(() => {
     });
   }
-  // One switch for both: if either is missing, open what is missing; if both are showing, close both.
-  async togglePanels() {
-    const ws = this.app.workspace;
-    const havePanel = ws.getLeavesOfType(VIEW_TYPE).length > 0, haveMap = ws.getLeavesOfType(MAP_TYPE).length > 0;
-    if (havePanel && haveMap) {
-      ws.detachLeavesOfType(VIEW_TYPE);
-      ws.detachLeavesOfType(MAP_TYPE);
-      this.opts.hidden = true;
-      await this.saveData(this.opts);
-      return;
-    }
-    this.opts.hidden = false;
-    await this.saveData(this.opts);
-    this.md = ws.getActiveViewOfType(MarkdownView) || this.md;
-    if (!havePanel) await ws.getLeftLeaf(false).setViewState({ type: VIEW_TYPE, active: false });
-    if (!haveMap) await ws.getRightLeaf(false).setViewState({ type: MAP_TYPE, active: false });
-    ws.revealLeaf(ws.getLeavesOfType(VIEW_TYPE)[0]);
-    ws.revealLeaf(ws.getLeavesOfType(MAP_TYPE)[0]);
-    this.queueRefresh();
+  save() {
+    return this.saveData(this.opts);
   }
-  async openMap() {
-    const { workspace } = this.app;
-    this.md = workspace.getActiveViewOfType(MarkdownView) || this.md;
-    let leaf = workspace.getLeavesOfType(MAP_TYPE)[0];
-    if (!leaf) {
-      leaf = workspace.getRightLeaf(false);
-      await leaf.setViewState({ type: MAP_TYPE, active: true });
-    }
-    workspace.revealLeaf(leaf);
+  // ----- what marks.js asks of us -----
+  lintReady() {
+    return this.harperInstalled;
   }
-  setViewport(from, to) {
-    this.viewRange = { from, to };
-    for (const l of this.app.workspace.getLeavesOfType(MAP_TYPE)) if (l.view.setViewport) l.view.setViewport(from, to);
+  lint(text) {
+    return this.harper.lint(text, this.words, this.opts.dialect);
+  }
+  // The usual-range profile for this note: the detected kind's, when both profiles exist and the note leans clearly one way.
+  profileFor(a) {
+    const d = E.classify(a, this.profiles);
+    return d && d.p >= 0.6 ? this.profiles[d.label] : null;
+  }
+  onMarks(view, result) {
+    this.results.set(view, { ...result, cm: view });
+    if (this.md && this.md.editor && this.md.editor.cm === view) this.queuePanel();
+  }
+  // The active note's marks, with its title.
+  current() {
+    const md = this.md;
+    if (!md || !md.editor || !md.file) return null;
+    const r = this.results.get(md.editor.cm);
+    return { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 }, ...r, cm: md.editor.cm, title: md.file.basename };
+  }
+  repaint() {
+    this.app.workspace.iterateAllLeaves((l) => {
+      const cm = l.view && l.view.editor && l.view.editor.cm;
+      if (cm) cm.dispatch({ effects: refresh.of(null) });
+    });
+  }
+  renderPanels() {
+    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.render) l.view.render();
+  }
+  // ----- settings the panel and the settings tab share -----
+  async setOn(on, openPanel = false) {
+    this.opts.on = on;
+    await this.save();
+    this.repaint();
+    if (on && openPanel) await this.openPanel();
+    this.renderPanels();
+  }
+  async setCat(k, v) {
+    this.opts.cats[k] = v;
+    await this.save();
+    this.repaint();
+    this.renderPanels();
+  }
+  async toggleMuted(cls) {
+    const m = new Set(this.opts.muted);
+    if (m.has(cls)) m.delete(cls);
+    else m.add(cls);
+    this.opts.muted = [...m];
+    await this.save();
+    this.repaint();
+  }
+  async ignore(item) {
+    const key = item.cat === "style" ? item.cls : item.rule + "|" + item.text;
+    if (!this.opts.ignored.includes(key)) this.opts.ignored.push(key);
+    await this.save();
+    this.repaint();
+  }
+  async clearIgnored() {
+    this.opts.ignored = [];
+    await this.save();
+    this.repaint();
+  }
+  openSettings() {
+    try {
+      this.app.setting.open();
+      this.app.setting.openTabById(this.manifest.id);
+    } catch (e) {
+      new Notice("Blue Pencil: open Settings, then Blue Pencil Marginalia.");
+    }
   }
   async openPanel() {
-    const { workspace } = this.app;
-    this.md = workspace.getActiveViewOfType(MarkdownView) || this.md;
-    let leaf = workspace.getLeavesOfType(VIEW_TYPE)[0];
+    const ws = this.app.workspace;
+    this.md = ws.getActiveViewOfType(MarkdownView) || this.md;
+    let leaf = ws.getLeavesOfType(VIEW_TYPE)[0];
     if (!leaf) {
-      leaf = workspace.getLeftLeaf(false);
+      leaf = ws.getRightLeaf(false);
       await leaf.setViewState({ type: VIEW_TYPE, active: true });
     }
-    workspace.revealLeaf(leaf);
+    ws.revealLeaf(leaf);
+    this.renderPanels();
   }
-  mode() {
-    return this.opts.mode === "auto" ? this.detected || "essay" : this.opts.mode;
-  }
-  inMode(cls) {
-    return !(MODE_HIDES[this.mode()] || []).includes(cls);
-  }
-  runDetect(a) {
-    const d = classify(a, this.profiles);
-    const before = this.mode();
-    this.detect = d;
-    this.detected = d && d.p >= 0.6 ? d.label : null;
-    if (this.opts.mode === "auto" && this.mode() !== before) {
-      this.repaint();
+  // ----- the personal word list -----
+  // One word per line in the file named in Settings (so a vault can share it across devices), else in this plugin's own data.
+  async readWords() {
+    const file = (this.opts.dictionary || "").trim(), words = new Set(this.opts.words);
+    if (file) {
+      try {
+        if (await this.app.vault.adapter.exists(file)) {
+          for (const w of (await this.app.vault.adapter.read(file)).split("\n")) if (w.trim()) words.add(w.trim());
+        }
+      } catch (e) {
+        this.logError("dictionary read", e);
+      }
     }
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.applyMode) l.view.applyMode();
+    return [...words];
   }
-  async setMode(mode) {
-    this.opts.mode = mode;
-    await this.saveData(this.opts);
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.applyMode) l.view.applyMode();
+  async reloadWords() {
+    this.words = await this.readWords();
+    await this.harper.setWords(this.words);
     this.repaint();
-    this.refreshPanel();
   }
+  async addWord(word) {
+    const file = (this.opts.dictionary || "").trim(), a = this.app.vault.adapter;
+    try {
+      if (file) {
+        const had = await a.exists(file) ? await a.read(file) : "";
+        await a.write(file, had + (had && !had.endsWith("\n") ? "\n" : "") + word + "\n");
+      } else {
+        this.opts.words.push(word);
+        await this.save();
+      }
+    } catch (e) {
+      this.logError("add word", e);
+      new Notice("Blue Pencil: could not save the word.");
+      return;
+    }
+    await this.reloadWords();
+  }
+  // ----- acting on a mark (shared by the card and the panel rows) -----
+  actions(box, cm, item, done) {
+    for (const s of item.suggestions.slice(0, MAX_SUGGESTIONS)) {
+      const b = box.createEl("button", { cls: "bp-btn bp-suggest", text: suggestionLabel(s) });
+      b.onclick = () => {
+        if (!applySuggestion(cm, item, s)) new Notice("Blue Pencil: that text has changed since, so nothing was touched.");
+        done();
+      };
+    }
+    if (item.cat === "spelling") box.createEl("button", { cls: "bp-btn", text: "Add to dictionary" }).onclick = () => {
+      this.addWord(item.text);
+      done();
+    };
+    if (item.cat !== "style" || !item.suggestions.length) box.createEl("button", { cls: "bp-btn", text: "Ignore" }).onclick = () => {
+      this.ignore(item);
+      done();
+    };
+  }
+  reveal(cm, item) {
+    const md = this.md;
+    if (!md || !md.editor || md.editor.cm !== cm) return;
+    const from = md.editor.offsetToPos(item.from), to = md.editor.offsetToPos(item.to);
+    this.app.workspace.setActiveLeaf(md.leaf, { focus: true });
+    md.editor.setSelection(from, to);
+    md.editor.scrollIntoView({ from, to }, true);
+  }
+  showCard(cm, item, rect) {
+    this.hideCard();
+    const card = document.body.createDiv({ cls: "bp-card" });
+    card.createDiv({ cls: "bp-card-label" }).append(Object.assign(document.createElement("span"), { className: "bp-dot " + item.cat }), item.label);
+    card.createDiv({ cls: "bp-card-msg", text: item.message });
+    this.actions(card.createDiv({ cls: "bp-actions" }), cm, item, () => this.hideCard());
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - w - 8));
+    const below = rect.bottom + 6 + h <= window.innerHeight;
+    card.style.left = left + "px";
+    card.style.top = (below ? rect.bottom + 6 : Math.max(8, rect.top - h - 6)) + "px";
+    this.card = card;
+  }
+  hideCard() {
+    if (this.card) {
+      this.card.remove();
+      this.card = null;
+    }
+  }
+  // ----- the usual-range profiles -----
   async buildProfile(kind) {
     if (this.building) return;
     this.building = true;
@@ -7157,11 +10522,11 @@ var SyntaxLens = class extends Plugin {
     const note = new Notice("Blue Pencil: profiling " + files.length + " notes...", 0);
     const rows = [];
     try {
-      for (let i = 0; i < files.length; i++) {
-        const a = analyzeDoc(this.nlp, await this.app.vault.cachedRead(files[i]));
+      for (let i2 = 0; i2 < files.length; i2++) {
+        const a = E.analyze(await this.app.vault.cachedRead(files[i2]));
         if (a.stats.words >= 300) rows.push(a);
-        if (i % 5 === 0) {
-          note.setMessage(`Blue Pencil: profiling ${i + 1}/${files.length}`);
+        if (i2 % 5 === 0) {
+          note.setMessage(`Blue Pencil: profiling ${i2 + 1}/${files.length}`);
           await new Promise((r) => setTimeout(r, 0));
         }
       }
@@ -7172,120 +10537,85 @@ var SyntaxLens = class extends Plugin {
       new Notice("Blue Pencil: need at least 3 notes of 300+ words in " + folder + " (found " + rows.length + ").");
       return;
     }
-    const prof = buildProfile(kind, folder, rows);
+    const prof = E.buildProfile(kind, folder, rows);
     await this.app.vault.adapter.write(this.manifest.dir + "/profile-" + kind + ".json", JSON.stringify(prof, null, 1));
     this.profiles[kind] = prof;
     new Notice(`Blue Pencil: ${kind} profile built from ${rows.length} pieces.`);
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.profileStatus) l.view.profileStatus();
-    this.refreshPanel();
+    this.repaint();
   }
-  theme() {
-    return document.body.classList.contains("theme-light") ? "light" : "dark";
+};
+var BluePencilSettings = class extends PluginSettingTab {
+  constructor(app, plugin) {
+    super(app, plugin);
+    this.plugin = plugin;
   }
-  // An Obsidian color variable as #rrggbb, read from the active theme. The fallback is for a variable the theme leaves undefined.
-  cssColor(name, fallback) {
-    const probe = document.body.createDiv();
-    probe.style.color = `var(${name}, ${fallback})`;
-    const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
-    probe.remove();
-    if (!m || m.length < 3) return fallback;
-    return "#" + m.slice(0, 3).map((v) => Math.round(Number(v)).toString(16).padStart(2, "0")).join("");
-  }
-  // The colour every mark has to read against: the theme's own editor background.
-  canvasColor() {
-    return this.cssColor("--background-primary", this.theme() === "light" ? "#ffffff" : "#1e1e1e");
-  }
-  colorOf(cls) {
-    if (this.opts.colors[cls]) return this.opts.colors[cls];
-    for (const [, rows] of ITEMS) for (const [c, , def] of rows) if (c === cls) return fitColor(def, this.canvasColor());
-    return this.cssColor("--text-faint", "#9aa0a6");
-  }
-  applyAllColors() {
-    for (const [, rows] of ITEMS) for (const [cls] of rows) this.applyColor(cls, this.colorOf(cls));
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.refreshColors) l.view.refreshColors();
-    this.queueRefresh();
-  }
-  updateAt(text, from, to) {
-    try {
-      this.lastAt = describeAt(analyzeDoc(this.nlp, text), from, to);
-    } catch (e) {
-      this.logError("updateAt", e);
-      return;
+  display() {
+    const p = this.plugin, o = p.opts, el = this.containerEl;
+    el.empty();
+    new Setting(el).setName("Marks").setDesc("Show marks in the editor. Nothing is ever changed unless you tap a suggestion.").addToggle((t) => t.setValue(o.on).onChange((v) => p.setOn(v)));
+    for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown when a pattern is above your usual rate."]]) {
+      new Setting(el).setName(label).setDesc(desc).addToggle((t) => t.setValue(o.cats[k]).onChange((v) => p.setCat(k, v)));
     }
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) if (l.view.showAt) l.view.showAt(this.lastAt);
-  }
-  applyColor(cls, color) {
-    document.body.style.setProperty("--" + cls, color);
-  }
-  async setColor(cls, color) {
-    this.opts.colors[cls] = color;
-    this.applyColor(cls, color);
-    await this.saveData(this.opts);
-    this.queueRefresh();
-  }
-  async set(cls, on) {
-    this.opts.on[cls] = on;
-    await this.saveData(this.opts);
-    this.repaint();
-    this.queueRefresh();
-  }
-  async setMany(classes, on) {
-    for (const c of classes) this.opts.on[c] = on;
-    await this.saveData(this.opts);
-    this.repaint();
-    this.queueRefresh();
-  }
-  repaint() {
-    this.app.workspace.iterateAllLeaves((l) => {
-      const cm = l.view && l.view.editor && l.view.editor.cm;
-      if (cm) cm.dispatch({ effects: refresh.of(null) });
-    });
-  }
-  jump(md, from) {
-    if (!md || !md.editor) return;
-    const pos = md.editor.offsetToPos(from);
-    this.app.workspace.setActiveLeaf(md.leaf, { focus: true });
-    md.editor.setCursor(pos);
-    md.editor.scrollIntoView({ from: pos, to: pos }, true);
-  }
-  refreshPanel() {
-    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE);
-    const maps = this.app.workspace.getLeavesOfType(MAP_TYPE);
-    if (!leaves.length && !maps.length) {
-      if (this.opts.mode === "auto" && this.md && this.md.editor) {
+    new Setting(el).setName("Spelling and grammar").setHeading();
+    const status = new Setting(el).setName("Checker").setDesc("Checking\u2026");
+    const refreshStatus = async () => {
+      p.harperInstalled = await p.harper.installed().catch(() => false);
+      status.setDesc(p.harperInstalled ? "Installed. Runs offline on your device." : "Not installed. Spelling and grammar need a one-time download of Harper (about 20 MB, from cdn.jsdelivr.net). This is the only time Blue Pencil uses the network, and only when you press the button.");
+    };
+    status.addButton((b) => {
+      const sync = async () => {
+        await refreshStatus();
+        b.setButtonText(p.harperInstalled ? "Remove" : "Download (20 MB)");
+        b.setDisabled(false);
+      };
+      b.onClick(async () => {
+        b.setDisabled(true);
         try {
-          this.runDetect(analyzeDoc(this.nlp, this.md.editor.getValue()));
+          if (p.harperInstalled) await p.harper.remove();
+          else await p.harper.download((m) => b.setButtonText(m));
         } catch (e) {
-          this.logError("detect", e);
+          p.logError("harper", e);
+          new Notice("Blue Pencil: " + (e && e.message || e));
         }
-      }
-      return;
-    }
-    let a = null, text = "", md = this.md;
-    try {
-      if (md && md.editor) {
-        text = md.editor.getValue();
-        a = analyzeDoc(this.nlp, text);
-        this.runDetect(a);
-        const sel = md.editor.listSelections()[0];
-        if (sel) {
-          const p = [md.editor.posToOffset(sel.anchor), md.editor.posToOffset(sel.head)];
-          this.updateAt(text, Math.min(...p), Math.max(...p));
-        }
-      }
-    } catch (e) {
-      this.logError("refresh", e);
-      this.stats.error = String(e && e.message || e);
-    }
-    for (const l of leaves) if (l.view.render) l.view.render(a, md);
-    for (const l of maps) if (l.view.draw) l.view.draw(a, text, md);
-    this.setStatus();
-  }
-  setStatus() {
-    for (const l of this.app.workspace.getLeavesOfType(VIEW_TYPE)) {
-      const el = l.view.status;
-      if (el) el.setText(this.stats.error ? "Error: " + this.stats.error : `${this.stats.marks} marks in the editor`);
+        await sync();
+        p.repaint();
+        p.renderPanels();
+      });
+      sync();
+    });
+    new Setting(el).setName("Spelling").setDesc("Which spelling rules apply.").addDropdown((d) => {
+      for (const n of ["American", "Canadian", "British", "Australian"]) d.addOption(n, n);
+      d.setValue(o.dialect).onChange(async (v) => {
+        o.dialect = v;
+        await p.save();
+        await p.harper.setDialect(v);
+        p.repaint();
+      });
+    });
+    new Setting(el).setName("Dictionary file").setDesc('A text file in your vault, one word per line, for names and words you use on purpose. Leave blank to keep the list inside this plugin. "Add to dictionary" on a misspelling adds to it.').addText((t) => t.setPlaceholder("folder/dictionary.txt").setValue(o.dictionary).onChange(async (v) => {
+      o.dictionary = v.trim();
+      await p.save();
+    })).addButton((b) => b.setButtonText("Reload").onClick(async () => {
+      await p.reloadWords();
+      new Notice(`Blue Pencil: ${p.words.length} words in the dictionary.`);
+    }));
+    new Setting(el).setName("Ignored marks").setDesc(`${o.ignored.length} dismissed on this device.`).addButton((b) => b.setButtonText("Clear").setDisabled(!o.ignored.length).onClick(async () => {
+      await p.clearIgnored();
+      this.display();
+    }));
+    new Setting(el).setName("Your usual range").setHeading();
+    el.createEl("p", { cls: "setting-item-description", text: "Point these at folders of your finished essays and stories. Blue Pencil measures them once, then only shows a pattern when this note is above your own usual rate." });
+    for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
+      const pr = p.profiles[kind];
+      new Setting(el).setName(label + " samples folder").setDesc(pr ? `${pr.n} pieces from ${pr.folder}, built ${pr.built.slice(0, 10)}` + (pr.rules === E.RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.").addText((t) => t.setPlaceholder("folder/in/vault").setValue(o.folders[kind] || "").onChange(async (v) => {
+        o.folders[kind] = v.trim();
+        await p.save();
+      })).addButton((b) => b.setButtonText("Rebuild").onClick(async () => {
+        await p.buildProfile(kind);
+        this.display();
+      }));
     }
   }
 };
-module.exports = SyntaxLens;
+module.exports = BluePencil;
+module.exports.ProofView = ProofView;
