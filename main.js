@@ -10206,12 +10206,7 @@ var ProofView = class extends ItemView {
     const res = p.current();
     const head = el.createDiv({ cls: "bp-head" });
     head.createDiv({ cls: "bp-title", text: res ? res.title : "No note open" });
-    new Setting(head).setName("Marks").addToggle((t) => t.setValue(o.on).onChange((v) => p.setOn(v)));
-    if (!o.on) {
-      el.createEl("p", { cls: "bp-note-text", text: "Marks are off. Turn them on to see spelling, grammar and editor notes in this note." });
-      return;
-    }
-    if (!p.harperInstalled) {
+    if (o.on && !p.harperInstalled) {
       const msg = el.createDiv({ cls: "bp-note-text" });
       msg.appendText("Spelling and grammar are off until you download the checker (about 20 MB, once). ");
       msg.createEl("a", { text: "Open settings", href: "#" }).onclick = (e) => {
@@ -10221,11 +10216,16 @@ var ProofView = class extends ItemView {
     }
     const cats = el.createDiv({ cls: "bp-cats" });
     for (const [k, label] of CATS) {
-      const chip = cats.createDiv({ cls: "bp-chip bp-cat" + (o.cats[k] ? " bp-chip-on" : "") });
+      const lit = o.on && o.cats[k];
+      const chip = cats.createDiv({ cls: "bp-chip bp-cat" + (lit ? " bp-chip-on" : "") });
       chip.createSpan({ cls: "bp-dot " + k });
-      chip.createSpan({ text: label + (o.cats[k] && res ? " " + res.summary[k] : "") });
-      chip.title = (o.cats[k] ? "Hide " : "Show ") + label.toLowerCase() + " marks";
-      chip.onclick = () => p.setCat(k, !o.cats[k]);
+      chip.createSpan({ text: label + (lit && res ? " " + res.summary[k] : "") });
+      chip.title = (o.on ? o.cats[k] ? "Hide " : "Show " : "Turn on marks with ") + label.toLowerCase() + " marks";
+      chip.onclick = () => p.pickCat(k);
+    }
+    if (!o.on) {
+      el.createEl("p", { cls: "bp-note-text", text: "Marks are off. Tap a category to turn them on." });
+      return;
     }
     if (res && o.cats.style) {
       const muted = new Set(o.muted);
@@ -10374,6 +10374,15 @@ var BluePencil = class extends Plugin {
     await this.save();
     this.repaint();
     if (on && openPanel) await this.openPanel();
+    this.renderPanels();
+  }
+  // A panel chip: while marks are off it turns them on with that category, otherwise it flips the category.
+  async pickCat(k) {
+    if (this.opts.on) return this.setCat(k, !this.opts.cats[k]);
+    this.opts.on = true;
+    this.opts.cats[k] = true;
+    await this.save();
+    this.repaint();
     this.renderPanels();
   }
   async setCat(k, v) {
