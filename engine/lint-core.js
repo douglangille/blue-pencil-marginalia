@@ -31,6 +31,18 @@ async function configureLinter(linter, opts = {}) {
   return linter;
 }
 
+// Changes to a running linter's personal words and dialect. Harper forgets imported words when the dialect changes, so they are put back.
+// words: the list the linter was configured with. One change at a time, so two can't interleave.
+function personal(linter, words = []) {
+  let list = [...words], queue = Promise.resolve();
+  const serial = (fn) => { const next = queue.then(fn); queue = next.catch(() => {}); return next; };
+  const put = async () => { await linter.clearWords(); if (list.length) await linter.importWords(list); };
+  return {
+    setWords: (next) => serial(async () => { list = [...next]; await put(); }),
+    setDialect: (dialect) => serial(async () => { await linter.setDialect(dialect); await put(); }), // dialect: Harper's Dialect value
+  };
+}
+
 // Same-length blanking of the YAML frontmatter, so offsets still map back to the document.
 function blankFrontmatter(text) {
   const end = frontmatterEnd(text);
@@ -53,4 +65,4 @@ async function lintProse(linter, text, opts = {}) {
   return out.sort((a, b) => a.from - b.from || a.to - b.to);
 }
 
-module.exports = { configureLinter, lintProse, KIND, LINT_LABEL, DEFAULT_DISABLED };
+module.exports = { configureLinter, personal, lintProse, KIND, LINT_LABEL, DEFAULT_DISABLED };

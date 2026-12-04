@@ -33,14 +33,17 @@ class HarperStore {
         const bytes = await this.adapter.readBinary(this.path);
         const url = URL.createObjectURL(new Blob([bytes], { type: "application/wasm" }));
         this.linter = await Lint.configureLinter(new LocalLinter({ binary: createBinaryModuleFromUrl(url), dialect: Dialect[dialect] }), { words });
+        this.personal = Lint.personal(this.linter, words);
         return this.linter;
       })().catch((e) => { this.loading = null; throw e; });
     }
     return this.loading;
   }
   async lint(text, words, dialect) { return Lint.lintProse(await this.load(words, dialect), text); }
-  async setWords(words) { if (!this.linter) return; await this.linter.clearWords(); if (words.length) await this.linter.importWords(words); }
-  async setDialect(name) { if (this.linter) await this.linter.setDialect(Dialect[name]); }
+  // A change made while the checker is still starting waits for it, so it isn't lost.
+  async started() { if (this.loading) await this.loading.catch(() => {}); return !!this.linter; }
+  async setWords(words) { if (await this.started()) await this.personal.setWords(words); }
+  async setDialect(name) { if (await this.started()) await this.personal.setDialect(Dialect[name]); }
 }
 
 export { HarperStore, VERSION };

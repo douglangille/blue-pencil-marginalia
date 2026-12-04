@@ -38,5 +38,13 @@ const test = async (name, fn) => { try { await fn(); passed++; } catch (e) { fai
   await test("grammar agreement is a grammar hit", async () => {
     const t = "He keep the receipts."; assert((await run(t)).some((h) => h.category === "grammar"));
   });
+  await test("personal words survive a change of dialect", async () => {
+    const { Dialect } = await import("harper.js");
+    const own = await lint.createLinter({ words: ["zorblax"] }), p = lint.personal(own, ["zorblax"]);
+    const flagged = async () => (await lint.lintProse(own, "The zorblax and the quimble arrived.")).filter((h) => h.category === "spelling").length;
+    assert.strictEqual(await flagged(), 1);
+    await p.setDialect(Dialect.Canadian); assert.strictEqual(await flagged(), 1);
+    await p.setWords(["zorblax", "quimble"]); await p.setDialect(Dialect.British); assert.strictEqual(await flagged(), 0);
+  });
   console.log(passed + " passed, " + failed + " failed"); process.exit(failed ? 1 : 0);
 })();

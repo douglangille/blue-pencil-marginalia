@@ -10219,6 +10219,30 @@ var require_lint_core = __commonJS({
       if (opts.words && opts.words.length) await linter.importWords(opts.words);
       return linter;
     }
+    function personal(linter, words = []) {
+      let list = [...words], queue = Promise.resolve();
+      const serial = (fn) => {
+        const next = queue.then(fn);
+        queue = next.catch(() => {
+        });
+        return next;
+      };
+      const put = async () => {
+        await linter.clearWords();
+        if (list.length) await linter.importWords(list);
+      };
+      return {
+        setWords: (next) => serial(async () => {
+          list = [...next];
+          await put();
+        }),
+        setDialect: (dialect) => serial(async () => {
+          await linter.setDialect(dialect);
+          await put();
+        })
+        // dialect: Harper's Dialect value
+      };
+    }
     function blankFrontmatter(text) {
       const end = frontmatterEnd(text);
       return end ? text.slice(0, end).replace(/[^\n]/g, " ") + text.slice(end) : text;
@@ -10237,7 +10261,7 @@ var require_lint_core = __commonJS({
       }
       return out.sort((a, b) => a.from - b.from || a.to - b.to);
     }
-    module2.exports = { configureLinter, lintProse, KIND, LINT_LABEL, DEFAULT_DISABLED };
+    module2.exports = { configureLinter, personal, lintProse, KIND, LINT_LABEL, DEFAULT_DISABLED };
   }
 });
 
@@ -10295,6 +10319,7 @@ var init_harper = __esm({
             const bytes = await this.adapter.readBinary(this.path);
             const url = URL.createObjectURL(new Blob([bytes], { type: "application/wasm" }));
             this.linter = await import_lint_core.default.configureLinter(new LocalLinter({ binary: createBinaryModuleFromUrl(url), dialect: Dialect$1[dialect] }), { words });
+            this.personal = import_lint_core.default.personal(this.linter, words);
             return this.linter;
           })().catch((e) => {
             this.loading = null;
@@ -10306,13 +10331,17 @@ var init_harper = __esm({
       async lint(text, words, dialect) {
         return import_lint_core.default.lintProse(await this.load(words, dialect), text);
       }
+      // A change made while the checker is still starting waits for it, so it isn't lost.
+      async started() {
+        if (this.loading) await this.loading.catch(() => {
+        });
+        return !!this.linter;
+      }
       async setWords(words) {
-        if (!this.linter) return;
-        await this.linter.clearWords();
-        if (words.length) await this.linter.importWords(words);
+        if (await this.started()) await this.personal.setWords(words);
       }
       async setDialect(name) {
-        if (this.linter) await this.linter.setDialect(Dialect$1[name]);
+        if (await this.started()) await this.personal.setDialect(Dialect$1[name]);
       }
     };
   }
