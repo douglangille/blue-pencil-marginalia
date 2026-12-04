@@ -393,7 +393,7 @@ var require_compromise = __commonJS({
         const r2 = this.match(e2);
         return r2.found ? (this.soften(), r2.replaceWith(t2, n2)) : this;
       };
-      const E2 = (e2, t2, n2) => {
+      const E3 = (e2, t2, n2) => {
         let r2 = 0;
         for (; r2 < e2.length; ) {
           if (!t2.includes(e2[r2])) {
@@ -418,7 +418,7 @@ var require_compromise = __commonJS({
             const [n3, r3, o3] = t4, a3 = o3 - r3;
             e3[n3] && (o3 === e3[n3].length && o3 > 1 && (function(e4, t5) {
               const n4 = e4.length - 1, r4 = e4[n4], o4 = e4[n4 - t5];
-              o4 && r4 && (o4.post += r4.post, o4.post = E2(o4.post, " ", ".?!,;:"), o4.post = E2(o4.post, ",;:", ".?!"));
+              o4 && r4 && (o4.post += r4.post, o4.post = E3(o4.post, " ", ".?!,;:"), o4.post = E3(o4.post, ",;:", ".?!"));
             })(e3[n3], a3), e3[n3].splice(r3, a3));
           });
           for (let t4 = e3.length - 1; t4 >= 0; t4 -= 1) if (0 === e3[t4].length && (e3.splice(t4, 1), t4 === e3.length && e3[t4 - 1])) {
@@ -6463,111 +6463,197 @@ var require_engine = __commonJS({
   }
 });
 
-// src/marks.js
-var require_marks = __commonJS({
-  "src/marks.js"(exports2, module2) {
-    var { Decoration, ViewPlugin, EditorView } = require("@codemirror/view");
-    var { StateEffect } = require("@codemirror/state");
-    var E2 = require_engine();
-    var MAX_CHARS = 4e5;
-    var STYLE_DELAY = 450;
-    var LINT_DELAY = 900;
-    var CLASS = { spelling: "bp bp-spell", grammar: "bp bp-gram", style: "bp bp-note" };
-    var refresh2 = StateEffect.define();
-    function marksExtension2(plugin) {
-      const view = ViewPlugin.fromClass(class {
-        constructor(v) {
-          this.v = v;
-          this.decorations = Decoration.none;
-          this.items = [];
-          this.version = 0;
-          this.lintVersion = -1;
-          this.lintHits = [];
-          this.styleTimer = null;
-          this.lintTimer = null;
-          this.schedule(0);
-        }
-        update(u) {
-          if (u.docChanged) {
-            this.version++;
-            this.decorations = this.decorations.map(u.changes);
-            this.items = this.items.map((i2) => ({ ...i2, from: u.changes.mapPos(i2.from, 1), to: u.changes.mapPos(i2.to, -1) })).filter((i2) => i2.to > i2.from);
-          }
-          const poked = u.transactions.some((t) => t.effects.some((e) => e.is(refresh2)));
-          if (u.docChanged || poked) this.schedule(u.docChanged && !poked ? STYLE_DELAY : 0);
-        }
-        schedule(delay) {
-          clearTimeout(this.styleTimer);
-          clearTimeout(this.lintTimer);
-          if (!plugin.active()) {
-            this.decorations = Decoration.none;
-            this.items = [];
-            plugin.onMarks(this.v, { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } });
-            return;
-          }
-          this.styleTimer = setTimeout(() => this.build(), delay);
-          if (plugin.lintReady() && (plugin.opts.cats.spelling || plugin.opts.cats.grammar)) this.lintTimer = setTimeout(() => this.runLint(), Math.max(delay, LINT_DELAY));
-        }
-        async runLint() {
-          const v = this.version, text = this.v.state.doc.toString();
-          if (text.length > MAX_CHARS) return;
-          try {
-            this.lintHits = await plugin.lint(text);
-            this.lintVersion = v;
-          } catch (e) {
-            plugin.logError("lint", e);
-            this.lintHits = [];
-            this.lintVersion = -1;
-          }
-          plugin.lintWarm = true;
-          if (this.version === v) this.build();
-        }
-        build() {
-          const doc = this.v.state.doc, text = doc.toString();
-          let result = { items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } };
-          try {
-            if (text.length <= MAX_CHARS) {
-              const a = E2.analyze(text);
-              const head = this.v.hasFocus ? this.v.state.selection.main.head : -1;
-              const o = plugin.opts;
-              result = E2.collectMarks(text, { cats: o.cats, off: o.off, muted: o.muted, ignored: o.ignored, profile: plugin.profileFor(a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
-            }
-          } catch (e) {
-            plugin.logError("paint", e);
-          }
-          result.checking = !plugin.lintWarm && text.length <= MAX_CHARS && plugin.lintReady() && !!(plugin.opts.cats.spelling || plugin.opts.cats.grammar) && this.lintVersion !== this.version;
-          this.items = result.items;
-          this.decorations = Decoration.set(result.items.map((i2) => Decoration.mark({ class: CLASS[i2.cat], attributes: { title: i2.message } }).range(i2.from, i2.to)), true);
-          plugin.onMarks(this.v, result);
-        }
-        destroy() {
-          clearTimeout(this.styleTimer);
-          clearTimeout(this.lintTimer);
-        }
-      }, { decorations: (v) => v.decorations });
-      const tap = EditorView.domEventHandlers({
-        click(e, v) {
-          const pl = v.plugin(view);
-          if (!pl || !plugin.active() || !pl.items.length) return false;
-          const pos = v.posAtCoords({ x: e.clientX, y: e.clientY });
-          if (pos == null) return false;
-          const hit = pl.items.filter((i2) => pos >= i2.from && pos <= i2.to).sort((a2, b2) => a2.to - a2.from - (b2.to - b2.from))[0];
-          if (!hit) return false;
-          const a = v.coordsAtPos(hit.from), b = v.coordsAtPos(hit.to) || a;
-          if (!a) return false;
-          plugin.showCard(v, hit, { left: a.left, right: b.right, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) });
-          return false;
-        }
-      });
-      return [view, tap];
+// cm/marks.js
+var marks_exports = {};
+__export(marks_exports, {
+  applySuggestion: () => applySuggestion,
+  proofExtension: () => proofExtension,
+  refresh: () => refresh
+});
+function proofExtension(host) {
+  let warm = false;
+  const plugin = import_view.ViewPlugin.fromClass(class {
+    constructor(v) {
+      this.v = v;
+      this.decorations = import_view.Decoration.none;
+      this.result = empty();
+      this.version = 0;
+      this.lintVersion = -1;
+      this.lintHits = [];
+      this.styleTimer = null;
+      this.lintTimer = null;
+      this.schedule(0);
     }
-    function applySuggestion2(v, item, s) {
-      const edit = E2.suggestionEdit(item, s, v.state.doc.toString());
-      if (!edit) return false;
-      v.dispatch({ changes: edit, selection: { anchor: edit.from + edit.insert.length }, userEvent: "input.complete" });
-      return true;
+    update(u) {
+      if (u.docChanged) {
+        this.version++;
+        this.decorations = this.decorations.map(u.changes);
+        this.result = { ...this.result, items: this.result.items.map((i2) => ({ ...i2, from: u.changes.mapPos(i2.from, 1), to: u.changes.mapPos(i2.to, -1) })).filter((i2) => i2.to > i2.from) };
+      }
+      const poked = u.transactions.some((t) => t.effects.some((e) => e.is(refresh)));
+      if (u.docChanged || poked) this.schedule(u.docChanged && !poked ? STYLE_DELAY : 0);
     }
-    module2.exports = { marksExtension: marksExtension2, applySuggestion: applySuggestion2, refresh: refresh2 };
+    schedule(delay) {
+      clearTimeout(this.styleTimer);
+      clearTimeout(this.lintTimer);
+      const cfg = host.config(this.v);
+      if (!cfg.on) {
+        this.decorations = import_view.Decoration.none;
+        this.result = empty();
+        this.styleTimer = setTimeout(() => this.publish(), 0);
+        return;
+      }
+      this.styleTimer = setTimeout(() => this.build(), delay);
+      if (host.linter(this.v) && (cfg.cats.spelling || cfg.cats.grammar)) this.lintTimer = setTimeout(() => this.runLint(), Math.max(delay, LINT_DELAY));
+    }
+    async runLint() {
+      const v = this.version, text = this.v.state.doc.toString(), lint = host.linter(this.v);
+      if (!lint || text.length > MAX_CHARS) return;
+      try {
+        this.lintHits = await lint(text);
+        this.lintVersion = v;
+      } catch (e) {
+        host.onError("lint", e);
+        this.lintHits = [];
+        this.lintVersion = -1;
+      }
+      warm = true;
+      if (this.version === v && !this.dead) this.build();
+    }
+    build() {
+      const text = this.v.state.doc.toString(), cfg = host.config(this.v), fits = text.length <= MAX_CHARS;
+      let result = empty();
+      try {
+        if (fits && cfg.on) {
+          const a = import_engine.default.analyze(text);
+          const head = this.v.hasFocus ? this.v.state.selection.main.head : -1;
+          result = import_engine.default.collectMarks(text, { cats: cfg.cats, off: cfg.off, muted: cfg.muted, ignored: cfg.ignored, profile: host.profileFor(this.v, a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
+        }
+      } catch (e) {
+        host.onError("paint", e);
+      }
+      result.checking = !warm && fits && !!host.linter(this.v) && !!(cfg.cats.spelling || cfg.cats.grammar) && this.lintVersion !== this.version;
+      this.result = result;
+      this.decorations = import_view.Decoration.set(result.items.map((i2) => import_view.Decoration.mark({ class: CLASS[i2.cat], attributes: i2.message ? { title: i2.message } : {} }).range(i2.from, i2.to)), true);
+      this.publish();
+    }
+    publish() {
+      if (this.dead) return;
+      try {
+        this.v.dispatch({ effects: painted.of(null) });
+      } catch (e) {
+        return;
+      }
+      host.onResult(this.v, this.result);
+    }
+    destroy() {
+      this.dead = true;
+      clearTimeout(this.styleTimer);
+      clearTimeout(this.lintTimer);
+    }
+  }, { decorations: (v) => v.decorations });
+  const tap = import_view.EditorView.domEventHandlers({
+    click(e, v) {
+      const pl = v.plugin(plugin);
+      if (!pl || !host.config(v).on || !pl.result.items.length) return false;
+      const pos = v.posAtCoords({ x: e.clientX, y: e.clientY });
+      if (pos == null) return false;
+      const hit = pl.result.items.filter((i2) => pos >= i2.from && pos <= i2.to).sort((a2, b2) => a2.to - a2.from - (b2.to - b2.from))[0];
+      if (!hit) return false;
+      const a = v.coordsAtPos(hit.from), b = v.coordsAtPos(hit.to) || a;
+      if (!a) return false;
+      host.onTap(v, hit, { left: a.left, right: b.right, top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) });
+      return false;
+    }
+  });
+  return { extension: [plugin, tap], result: (view) => {
+    const p = view.plugin(plugin);
+    return p ? p.result : empty();
+  } };
+}
+function applySuggestion(v, item, s) {
+  const edit = import_engine.default.suggestionEdit(item, s, v.state.doc.toString());
+  if (!edit) return false;
+  v.dispatch({ changes: edit, selection: { anchor: edit.from + edit.insert.length }, userEvent: "input.complete" });
+  return true;
+}
+var import_view, import_state, import_engine, MAX_CHARS, STYLE_DELAY, LINT_DELAY, CLASS, refresh, painted, empty;
+var init_marks = __esm({
+  "cm/marks.js"() {
+    import_view = require("@codemirror/view");
+    import_state = require("@codemirror/state");
+    import_engine = __toESM(require_engine());
+    MAX_CHARS = 4e5;
+    STYLE_DELAY = 450;
+    LINT_DELAY = 900;
+    CLASS = { spelling: "bp bp-spell", grammar: "bp bp-gram", style: "bp bp-note" };
+    refresh = import_state.StateEffect.define();
+    painted = import_state.StateEffect.define();
+    empty = () => ({ items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } });
+  }
+});
+
+// src/dictionary.js
+var require_dictionary = __commonJS({
+  "src/dictionary.js"(exports2, module2) {
+    var parse2 = (text) => [...new Set(String(text).split("\n").map((w) => w.trim()).filter(Boolean))];
+    var format = (words) => words.length ? words.join("\n") + "\n" : "";
+    var sorted = (words) => parse2(words.join("\n")).sort((a, b) => a.localeCompare(b));
+    var cleanPath2 = (p) => String(p || "").trim().replace(/\\/g, "/").split("/").filter(Boolean).join("/");
+    async function ensureFolders(adapter, file) {
+      const parts = file.split("/").slice(0, -1);
+      for (let i2 = 1; i2 <= parts.length; i2++) {
+        const dir = parts.slice(0, i2).join("/");
+        if (!await adapter.exists(dir)) await adapter.mkdir(dir);
+      }
+    }
+    var readFile = async (adapter, file) => await adapter.exists(file) ? parse2(await adapter.read(file)) : [];
+    async function writeFile(adapter, file, words) {
+      await ensureFolders(adapter, file);
+      await adapter.write(file, format(words));
+    }
+    var Dictionary2 = class {
+      constructor(adapter, opts, save) {
+        this.adapter = adapter;
+        this.opts = opts;
+        this.save = save;
+      }
+      get file() {
+        return cleanPath2(this.opts.dictionary);
+      }
+      async read() {
+        return this.file ? parse2([...await readFile(this.adapter, this.file), ...this.opts.words].join("\n")) : parse2(this.opts.words.join("\n"));
+      }
+      // Replace the whole list.
+      async write(words) {
+        if (this.file) {
+          await writeFile(this.adapter, this.file, sorted(words));
+          this.opts.words = [];
+        } else this.opts.words = sorted(words);
+        await this.save();
+      }
+      async add(word) {
+        const have = await this.read();
+        if (!have.includes(word)) await this.write([...have, word]);
+      }
+      // Point at a file ("" for the plugin's own data). Words held in the plugin move into the file; the file is made if it is missing.
+      // The file is written before the setting changes, so a failure leaves everything as it was.
+      async setFile(path) {
+        const file = cleanPath2(path);
+        if (file === this.file && !(file && this.opts.words.length)) return false;
+        if (file) {
+          const st = await this.adapter.stat(file);
+          if (st && st.type === "folder") throw new Error(file + " is a folder. Name a file inside it.");
+          const there = await readFile(this.adapter, file), extra = this.opts.words.filter((w) => !there.includes(w));
+          if (!st || extra.length) await writeFile(this.adapter, file, sorted([...there, ...extra]));
+          this.opts.words = [];
+        }
+        this.opts.dictionary = file;
+        await this.save();
+        return true;
+      }
+    };
+    module2.exports = { Dictionary: Dictionary2, parse: parse2, cleanPath: cleanPath2 };
   }
 });
 
@@ -10173,9 +10259,10 @@ var init_harper = __esm({
 });
 
 // src/plugin.js
-var { Plugin, ItemView, PluginSettingTab, Setting, Notice, MarkdownView, debounce } = require("obsidian");
-var E = require_engine();
-var { marksExtension, applySuggestion, refresh } = require_marks();
+var { Plugin, ItemView, PluginSettingTab, Setting, Notice, MarkdownView, Modal, AbstractInputSuggest, TFile, debounce } = require("obsidian");
+var E2 = require_engine();
+var { proofExtension: proofExtension2, applySuggestion: applySuggestion2, refresh: refresh2 } = (init_marks(), __toCommonJS(marks_exports));
+var { Dictionary, parse, cleanPath } = require_dictionary();
 var { HarperStore: HarperStore2 } = (init_harper(), __toCommonJS(harper_exports));
 var VIEW_TYPE = "syntax-lens-panel";
 var OLD_MAP_TYPE = "marginalia-map";
@@ -10231,7 +10318,7 @@ var ProofView = class extends ItemView {
     if (res && res.checking) el.createEl("p", { cls: "bp-note-text", text: "Starting the spelling and grammar checker\u2026" });
     if (res && o.cats.style) {
       const muted = new Set(o.muted);
-      for (const [group, rows] of E.CHECKS) {
+      for (const [group, rows] of E2.CHECKS) {
         const have = rows.filter(([cls]) => res.counts[cls]);
         if (!have.length) continue;
         const g = el.createDiv({ cls: "bp-group" });
@@ -10284,8 +10371,23 @@ var BluePencil = class extends Plugin {
     this.results = /* @__PURE__ */ new WeakMap();
     this.harper = new HarperStore2(this);
     this.harperInstalled = await this.harper.installed().catch(() => false);
+    this.dictionary = new Dictionary(this.app.vault.adapter, this.opts, () => this.save());
     this.words = await this.readWords();
-    this.registerEditorExtension(marksExtension(this));
+    const dictChanged = (f, oldPath) => {
+      const file = this.dictionary.file;
+      if (file && (f.path === file || oldPath === file)) this.reloadWords();
+    };
+    this.app.workspace.onLayoutReady(() => {
+      for (const ev of ["create", "modify", "delete", "rename"]) this.registerEvent(this.app.vault.on(ev, dictChanged));
+    });
+    this.registerEditorExtension(proofExtension2({
+      config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored }),
+      linter: () => this.harperInstalled ? (text) => this.harper.lint(text, this.words, this.opts.dialect) : null,
+      profileFor: (view, a) => this.profileFor(a),
+      onResult: (view, result) => this.onMarks(view, result),
+      onTap: (view, item, rect) => this.showCard(view, item, rect),
+      onError: (where, e) => this.logError(where, e)
+    }).extension);
     this.registerView(VIEW_TYPE, (leaf) => new ProofView(leaf, this));
     this.addSettingTab(new BluePencilSettings(this.app, this));
     this.addRibbonIcon("highlighter", "Blue Pencil: marks on or off", () => this.toggleAll(true));
@@ -10342,16 +10444,10 @@ var BluePencil = class extends Plugin {
   save() {
     return this.saveData(this.opts);
   }
-  // ----- what marks.js asks of us -----
-  lintReady() {
-    return this.harperInstalled;
-  }
-  lint(text) {
-    return this.harper.lint(text, this.words, this.opts.dialect);
-  }
+  // ----- what cm/marks.js asks of us -----
   // The usual-range profile for this note: the detected kind's, when both profiles exist and the note leans clearly one way.
   profileFor(a) {
-    const d = E.classify(a, this.profiles);
+    const d = E2.classify(a, this.profiles);
     return d && d.p >= 0.6 ? this.profiles[d.label] : null;
   }
   onMarks(view, result) {
@@ -10368,7 +10464,7 @@ var BluePencil = class extends Plugin {
   repaint() {
     this.app.workspace.iterateAllLeaves((l) => {
       const cm = l.view && l.view.editor && l.view.editor.cm;
-      if (cm) cm.dispatch({ effects: refresh.of(null) });
+      if (cm) cm.dispatch({ effects: refresh2.of(null) });
     });
   }
   renderPanels() {
@@ -10438,20 +10534,14 @@ var BluePencil = class extends Plugin {
     ws.revealLeaf(leaf);
     this.renderPanels();
   }
-  // ----- the personal word list -----
-  // One word per line in the file named in Settings (so a vault can share it across devices), else in this plugin's own data.
+  // ----- the personal word list (src/dictionary.js) -----
   async readWords() {
-    const file = (this.opts.dictionary || "").trim(), words = new Set(this.opts.words);
-    if (file) {
-      try {
-        if (await this.app.vault.adapter.exists(file)) {
-          for (const w of (await this.app.vault.adapter.read(file)).split("\n")) if (w.trim()) words.add(w.trim());
-        }
-      } catch (e) {
-        this.logError("dictionary read", e);
-      }
+    try {
+      return await this.dictionary.read();
+    } catch (e) {
+      this.logError("dictionary read", e);
+      return [...this.opts.words];
     }
-    return [...words];
   }
   async reloadWords() {
     this.words = await this.readWords();
@@ -10459,15 +10549,8 @@ var BluePencil = class extends Plugin {
     this.repaint();
   }
   async addWord(word) {
-    const file = (this.opts.dictionary || "").trim(), a = this.app.vault.adapter;
     try {
-      if (file) {
-        const had = await a.exists(file) ? await a.read(file) : "";
-        await a.write(file, had + (had && !had.endsWith("\n") ? "\n" : "") + word + "\n");
-      } else {
-        this.opts.words.push(word);
-        await this.save();
-      }
+      await this.dictionary.add(word);
     } catch (e) {
       this.logError("add word", e);
       new Notice("Blue Pencil: could not save the word.");
@@ -10475,12 +10558,23 @@ var BluePencil = class extends Plugin {
     }
     await this.reloadWords();
   }
+  async setDictionaryFile(path) {
+    try {
+      if (!await this.dictionary.setFile(path)) return;
+    } catch (e) {
+      this.logError("dictionary path", e);
+      new Notice("Blue Pencil: " + (e && e.message || e));
+      return;
+    }
+    await this.reloadWords();
+    new Notice(this.dictionary.file ? `Blue Pencil: ${this.words.length} words in ${this.dictionary.file}.` : "Blue Pencil: new words are kept inside the plugin.");
+  }
   // ----- acting on a mark (shared by the card and the panel rows) -----
   actions(box, cm, item, done) {
     for (const s of item.suggestions.slice(0, MAX_SUGGESTIONS)) {
       const b = box.createEl("button", { cls: "bp-btn bp-suggest", text: suggestionLabel(s) });
       b.onclick = () => {
-        if (!applySuggestion(cm, item, s)) new Notice("Blue Pencil: that text has changed since, so nothing was touched.");
+        if (!applySuggestion2(cm, item, s)) new Notice("Blue Pencil: that text has changed since, so nothing was touched.");
         done();
       };
     }
@@ -10541,7 +10635,7 @@ var BluePencil = class extends Plugin {
     const rows = [];
     try {
       for (let i2 = 0; i2 < files.length; i2++) {
-        const a = E.analyze(await this.app.vault.cachedRead(files[i2]));
+        const a = E2.analyze(await this.app.vault.cachedRead(files[i2]));
         if (a.stats.words >= 300) rows.push(a);
         if (i2 % 5 === 0) {
           note.setMessage(`Blue Pencil: profiling ${i2 + 1}/${files.length}`);
@@ -10555,11 +10649,57 @@ var BluePencil = class extends Plugin {
       new Notice("Blue Pencil: need at least 3 notes of 300+ words in " + folder + " (found " + rows.length + ").");
       return;
     }
-    const prof = E.buildProfile(kind, folder, rows);
+    const prof = E2.buildProfile(kind, folder, rows);
     await this.app.vault.adapter.write(this.manifest.dir + "/profile-" + kind + ".json", JSON.stringify(prof, null, 1));
     this.profiles[kind] = prof;
     new Notice(`Blue Pencil: ${kind} profile built from ${rows.length} pieces.`);
     this.repaint();
+  }
+};
+var PathSuggest = class extends AbstractInputSuggest {
+  constructor(app, inputEl, pick) {
+    super(app, inputEl);
+    this.pick = pick;
+  }
+  getSuggestions(query) {
+    const q = cleanPath(query).toLowerCase();
+    const paths = this.app.vault.getAllLoadedFiles().map((f) => f instanceof TFile ? f.extension === "txt" ? f.path : "" : cleanPath(f.path + "/dictionary.txt"));
+    return [...new Set(paths)].filter((path) => path && path.toLowerCase().includes(q)).slice(0, 50);
+  }
+  renderSuggestion(path, el) {
+    el.setText(path);
+  }
+  selectSuggestion(path) {
+    this.pick(path);
+    this.close();
+  }
+};
+var WordsModal = class extends Modal {
+  constructor(app, plugin, words) {
+    super(app);
+    this.plugin = plugin;
+    this.words = words;
+  }
+  onOpen() {
+    this.titleEl.setText("Dictionary words");
+    this.contentEl.createEl("p", { cls: "setting-item-description", text: "One word per line. Saved to " + (this.plugin.dictionary.file || "the plugin") + "." });
+    const box = this.contentEl.createEl("textarea", { cls: "bp-words" });
+    box.value = this.words.join("\n");
+    new Setting(this.contentEl).addButton((b) => b.setButtonText("Cancel").onClick(() => this.close())).addButton((b) => b.setButtonText("Save").setCta().onClick(async () => {
+      try {
+        const added = (await this.plugin.readWords()).filter((w) => !this.words.includes(w));
+        await this.plugin.dictionary.write([...parse(box.value), ...added]);
+      } catch (e) {
+        this.plugin.logError("dictionary save", e);
+        new Notice("Blue Pencil: could not save the words.");
+        return;
+      }
+      await this.plugin.reloadWords();
+      this.close();
+    }));
+  }
+  onClose() {
+    this.contentEl.empty();
   }
 };
 var BluePencilSettings = class extends PluginSettingTab {
@@ -10610,13 +10750,21 @@ var BluePencilSettings = class extends PluginSettingTab {
         p.repaint();
       });
     });
-    new Setting(el).setName("Dictionary file").setDesc('A text file in your vault, one word per line, for names and words you use on purpose. Leave blank to keep the list inside this plugin. "Add to dictionary" on a misspelling adds to it.').addText((t) => t.setPlaceholder("folder/dictionary.txt").setValue(o.dictionary).onChange(async (v) => {
-      o.dictionary = v.trim();
-      await p.save();
-    })).addButton((b) => b.setButtonText("Reload").onClick(async () => {
-      await p.reloadWords();
-      new Notice(`Blue Pencil: ${p.words.length} words in the dictionary.`);
-    }));
+    let input;
+    const commit = () => p.setDictionaryFile(input.getValue()).then(() => input.setValue(p.opts.dictionary));
+    new Setting(el).setName("Dictionary file").setDesc("A text file in your vault, one word per line, for names and words you use on purpose. Leave blank to keep the list inside this plugin. Words already kept in the plugin move into the file you choose.").addText((t) => {
+      input = t;
+      t.setPlaceholder("folder/dictionary.txt").setValue(o.dictionary);
+      t.inputEl.addEventListener("blur", commit);
+      t.inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") t.inputEl.blur();
+      });
+      new PathSuggest(this.app, t.inputEl, (path) => {
+        t.setValue(path);
+        commit();
+      });
+    });
+    new Setting(el).setName("Dictionary words").setDesc("Add or remove words.").addButton((b) => b.setButtonText("Edit words").onClick(async () => new WordsModal(this.app, p, await p.readWords()).open()));
     new Setting(el).setName("Ignored marks").setDesc(`${o.ignored.length} dismissed on this device.`).addButton((b) => b.setButtonText("Clear").setDisabled(!o.ignored.length).onClick(async () => {
       await p.clearIgnored();
       this.display();
@@ -10625,7 +10773,7 @@ var BluePencilSettings = class extends PluginSettingTab {
     el.createEl("p", { cls: "setting-item-description", text: "Point these at folders of your finished essays and stories. Blue Pencil measures them once, then only shows a pattern when this note is above your own usual rate." });
     for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
       const pr = p.profiles[kind];
-      new Setting(el).setName(label + " samples folder").setDesc(pr ? `${pr.n} pieces from ${pr.folder}, built ${pr.built.slice(0, 10)}` + (pr.rules === E.RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.").addText((t) => t.setPlaceholder("folder/in/vault").setValue(o.folders[kind] || "").onChange(async (v) => {
+      new Setting(el).setName(label + " samples folder").setDesc(pr ? `${pr.n} pieces from ${pr.folder}, built ${pr.built.slice(0, 10)}` + (pr.rules === E2.RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.").addText((t) => t.setPlaceholder("folder/in/vault").setValue(o.folders[kind] || "").onChange(async (v) => {
         o.folders[kind] = v.trim();
         await p.save();
       })).addButton((b) => b.setButtonText("Rebuild").onClick(async () => {

@@ -5,7 +5,7 @@
   "description": "Mechanical writing signals beside your text, for Obsidian.",
   "scripts": {
     "build": "sh build.sh",
-    "test": "node test/run.cjs && node test/lint.cjs"
+    "test": "node test/run.cjs && node test/lint.cjs && node test/dictionary.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

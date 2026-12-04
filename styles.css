@@ -37,3 +37,6 @@ body.theme-dark { --bp-spell: #f0728f; --bp-gram: #7fcf92; --bp-note: #7db4ec; -
 .bp-card { position: fixed; z-index: var(--layer-popover); max-width: 320px; padding: var(--size-4-3); background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); box-shadow: var(--shadow-s); }
 .bp-card-label { display: flex; align-items: center; font-size: var(--font-ui-smaller); color: var(--text-muted); margin-bottom: 2px; }
 .bp-card-msg { font-size: var(--font-ui-small); margin-bottom: var(--size-4-2); }
+
+/* The word list editor */
+.bp-words { width: 100%; min-height: 40vh; resize: vertical; font-family: var(--font-monospace); }
