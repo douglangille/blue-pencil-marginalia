@@ -11,7 +11,7 @@ const VIEW_TYPE = "syntax-lens-panel"; // old id kept so a saved layout still fi
 const OLD_MAP_TYPE = "marginalia-map";  // the minimap is gone; a layout that still holds one is cleaned up on load
 const CATS = [["spelling", "Spelling"], ["grammar", "Grammar"], ["style", "Editor"]];
 const MAX_SUGGESTIONS = 5;
-const DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", dictionary: "", words: [], folders: { essay: "", story: "" } };
+const DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", minRate: E.MIN_RATE, dictionary: "", words: [] };
 
 const suggestionLabel = (s) => (s.kind === "remove" ? "Delete" : s.kind === "insert" ? "Insert “" + s.text.trim() + "”" : s.text || "Delete");
 const clip = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t).replace(/\s+/g, " ");
@@ -80,20 +80,13 @@ class ProofView extends ItemView {
 class BluePencil extends Plugin {
   async onload() {
     const saved = (await this.loadData()) || {};
-    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), resume: Object.assign({}, DEFAULT_OPTS.resume, saved.resume), folders: Object.assign({}, DEFAULT_OPTS.folders, saved.folders) });
+    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), resume: Object.assign({}, DEFAULT_OPTS.resume, saved.resume) });
     for (const k of ["off", "muted", "ignored", "words"]) if (!Array.isArray(this.opts[k])) this.opts[k] = [];
-    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion", "on"]) delete this.opts[k]; // settings of older versions
+    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion", "on", "folders"]) delete this.opts[k]; // settings of older versions
     // The master switch is gone: marks run when a category is on. A vault that had it off keeps everything off until a chip is tapped.
     if ("on" in saved) {
       if (saved.on !== true) for (const k of Object.keys(this.opts.cats)) this.opts.cats[k] = false;
       await this.save();
-    }
-    this.profiles = { story: null, essay: null };
-    for (const k of Object.keys(this.profiles)) {
-      try {
-        const path = this.manifest.dir + "/profile-" + k + ".json";
-        if (await this.app.vault.adapter.exists(path)) this.profiles[k] = JSON.parse(await this.app.vault.adapter.read(path));
-      } catch (e) { this.logError("profile load", e); }
     }
     this.results = new WeakMap(); // editor view -> its latest marks
     this.harper = new HarperStore(this);
@@ -105,9 +98,8 @@ class BluePencil extends Plugin {
     this.app.workspace.onLayoutReady(() => { for (const ev of ["create", "modify", "delete", "rename"]) this.registerEvent(this.app.vault.on(ev, dictChanged)); });
 
     this.registerEditorExtension(proofExtension({
-      config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored }),
+      config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored, minRate: this.opts.minRate }),
       linter: () => (this.harperInstalled ? (text) => this.harper.lint(text, this.words, this.opts.dialect) : null),
-      profileFor: (view, a) => this.profileFor(a),
       onResult: (view, result) => this.onMarks(view, result),
       onTap: (view, item, rect) => this.showCard(view, item, rect),
       onError: (where, e) => this.logError(where, e),
@@ -142,11 +134,6 @@ class BluePencil extends Plugin {
   save() { return this.saveData(this.opts); }
 
   // ----- what cm/marks.js asks of us -----
-  // The usual-range profile for this note: the detected kind's, when both profiles exist and the note leans clearly one way.
-  profileFor(a) {
-    const d = E.classify(a, this.profiles);
-    return d && d.p >= 0.6 ? this.profiles[d.label] : null;
-  }
   onMarks(view, result) {
     this.results.set(view, { ...result, cm: view });
     if (this.md && this.md.editor && this.md.editor.cm === view) this.queuePanel();
@@ -255,33 +242,6 @@ class BluePencil extends Plugin {
     this.card = card;
   }
   hideCard() { if (this.card) { this.card.remove(); this.card = null; } }
-
-  // ----- the usual-range profiles -----
-  async buildProfile(kind) {
-    if (this.building) return;
-    this.building = true;
-    try { await this.buildProfileNow(kind); } finally { this.building = false; }
-  }
-  async buildProfileNow(kind) {
-    const folder = (this.opts.folders[kind] || "").replace(/^\/+|\/+$/g, "");
-    const files = this.app.vault.getMarkdownFiles().filter((f) => folder && f.path.startsWith(folder + "/"));
-    if (!files.length) { new Notice("Blue Pencil: no notes found in " + (folder || "(empty folder path)")); return; }
-    const note = new Notice("Blue Pencil: profiling " + files.length + " notes...", 0);
-    const rows = [];
-    try {
-      for (let i = 0; i < files.length; i++) {
-        const a = E.analyze(await this.app.vault.cachedRead(files[i]));
-        if (a.stats.words >= 300) rows.push(a);
-        if (i % 5 === 0) { note.setMessage(`Blue Pencil: profiling ${i + 1}/${files.length}`); await new Promise((r) => setTimeout(r, 0)); }
-      }
-    } finally { note.hide(); }
-    if (rows.length < 3) { new Notice("Blue Pencil: need at least 3 notes of 300+ words in " + folder + " (found " + rows.length + ")."); return; }
-    const prof = E.buildProfile(kind, folder, rows);
-    await this.app.vault.adapter.write(this.manifest.dir + "/profile-" + kind + ".json", JSON.stringify(prof, null, 1));
-    this.profiles[kind] = prof;
-    new Notice(`Blue Pencil: ${kind} profile built from ${rows.length} pieces.`);
-    this.repaint();
-  }
 }
 
 // Suggests text files, and the usual file name inside each folder, for the dictionary path.
@@ -325,9 +285,12 @@ class BluePencilSettings extends PluginSettingTab {
     const p = this.plugin, o = p.opts, el = this.containerEl;
     el.empty();
     el.createEl("p", { cls: "setting-item-description", text: "Marks show in the editor while any category below is on. Nothing is ever changed unless you tap a suggestion." });
-    for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown when a pattern is above your usual rate."]]) {
+    for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown for patterns that pass the threshold below."]]) {
       new Setting(el).setName(label).setDesc(desc).addToggle((t) => t.setValue(o.cats[k]).onChange((v) => p.setCat(k, v)));
     }
+
+    new Setting(el).setName("Editor mark threshold").setDesc("A pattern needs 3 or more hits and at least this many per 1,000 words. Higher means fewer blue marks; it matters most in longer notes.")
+      .addSlider((s) => s.setLimits(0, 20, 1).setValue(o.minRate).setDynamicTooltip().onChange(async (v) => { o.minRate = v; await p.save(); p.repaint(); }));
 
     new Setting(el).setName("Spelling and grammar").setHeading();
     const status = new Setting(el).setName("Checker").setDesc("Checking…");
@@ -365,15 +328,6 @@ class BluePencilSettings extends PluginSettingTab {
     new Setting(el).setName("Dictionary words").setDesc("Add or remove words.").addButton((b) => b.setButtonText("Edit words").onClick(async () => new WordsModal(this.app, p, await p.readWords()).open()));
     new Setting(el).setName("Ignored marks").setDesc(`${o.ignored.length} dismissed on this device.`).addButton((b) => b.setButtonText("Clear").setDisabled(!o.ignored.length).onClick(async () => { await p.clearIgnored(); this.display(); }));
 
-    new Setting(el).setName("Your usual range").setHeading();
-    el.createEl("p", { cls: "setting-item-description", text: "Point these at folders of your finished essays and stories. Blue Pencil measures them once, then only shows a pattern when this note is above your own usual rate." });
-    for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
-      const pr = p.profiles[kind];
-      new Setting(el).setName(label + " samples folder")
-        .setDesc(pr ? `${pr.n} pieces from ${pr.folder}, built ${pr.built.slice(0, 10)}` + (pr.rules === E.RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.")
-        .addText((t) => t.setPlaceholder("folder/in/vault").setValue(o.folders[kind] || "").onChange(async (v) => { o.folders[kind] = v.trim(); await p.save(); }))
-        .addButton((b) => b.setButtonText("Rebuild").onClick(async () => { await p.buildProfile(kind); this.display(); }));
-    }
   }
 }
 

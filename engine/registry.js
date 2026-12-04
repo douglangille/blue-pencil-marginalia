@@ -1,7 +1,6 @@
 "use strict";
 // The check registry: every flag class with its tab, label, default color and one-line help, plus which
 // checks belong to essays or stories. Data only, so the plugin panel, the CLI report and the app share one list.
-const RULES_VERSION = 4; // bump when a rule change shifts the numbers; profiles built under an older one show a rebuild note
 // [class, label, default color, hint]
 // [class, label, default color, one-line help]. Labels read "Short name (detail)": the map's chips use the part before the bracket.
 const ITEMS = [
@@ -79,9 +78,8 @@ const SYNTAX = /^sl-(noun|verb|adj|adv|conj)$/;
 const STORY_ONLY = ["sl-dialogue", "sl-tagfancy", "sl-tagadv", "sl-tagrun", "sl-dlgsemi", "sl-talk", "sl-stock", "sl-person", "sl-filter", "sl-closer"];
 const ESSAY_ONLY = ["sl-throat", "sl-road", "sl-concede", "sl-nom", "sl-uncontr", "sl-jump"];
 const MODE_HIDES = { story: ESSAY_ONLY, essay: STORY_ONLY };
-const FLAG_CLASSES = ITEMS.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX.test(c));
 
-module.exports = { RULES_VERSION, ITEMS, LABEL, HELP, SYNTAX, STORY_ONLY, ESSAY_ONLY, MODE_HIDES, FLAG_CLASSES };
+module.exports = { ITEMS, LABEL, HELP, SYNTAX, STORY_ONLY, ESSAY_ONLY, MODE_HIDES };
 
 // Which family a flag belongs to, for coloring and filtering in any surface: "spelling", "grammar" or "style".
 // Everything is style unless listed. Spelling and grammar checkers add their own classes here.

@@ -3,7 +3,7 @@
 const assert = require("assert"), path = require("path");
 const E = require("../engine");
 const { fitColor: _fitColor, contrastOf: _contrastOf } = require("../src/color");
-const { describeAt: _describeAt, classify: _classify, lumpiness: _lumpiness, dfaExponent: _dfaExponent, nlp: _nlp } = E;
+const { describeAt: _describeAt, lumpiness: _lumpiness, dfaExponent: _dfaExponent, nlp: _nlp } = E;
 const _analyzeDoc = E.analyzeDoc;
 
 const an = (t) => _analyzeDoc(_nlp, t);
@@ -71,19 +71,12 @@ test("colors fit to 4.5:1 on both neutral backgrounds", () => {
   for (const bg of ["#25272b", "#f6f5f2"]) for (const c of ["#4f9dde", "#4caf7d", "#d98cc4", "#e0913a", "#9aa0a6", "#8a7fd1", "#c2544d", "#d4a017"])
     assert(_contrastOf(_fitColor(c, bg), bg) >= 4.5, `${c} on ${bg}`);
 });
-test("story vs essay detection, with hand-made profiles", () => {
-  const mk = (o) => ({ metrics: Object.fromEntries(Object.entries(o).map(([k, [mean, sd]]) => [k, { mean, sd }])) });
-  const profiles = {
-    story: mk({ pastPct: [10, 3], thirdPct: [4, 2], secondPct: [0.7, 0.8], dialogueParaPct: [30, 20], grade: [3.8, 1.2], "rate:sl-filter": [5, 3] }),
-    essay: mk({ pastPct: [3, 2], thirdPct: [0.3, 0.4], secondPct: [2.2, 1.5], dialogueParaPct: [1, 3], grade: [6, 1.2], "rate:sl-filter": [1, 1.5] }),
-  };
-  const story = 'He walked to the door and stopped. She had left the light on. "Who is there?" she asked. He did not answer. He knew she saw him. She felt the cold and watched his hands.\n\n"Come in," she said. He stepped inside and shut the door behind him. He noticed the smell of smoke. She turned away and wondered what he wanted. They sat down and he told her the whole story, slowly and quietly, until the fire burned low and the room grew dark and cold around them both.';
-  const essay = "You should treat your inbox as a tool, not a obligation. Most people never decide what goes where, and the result is predictable. The fix is a small set of rules that sort mail by who sent it. Start with the sender types you already recognize, then add one rule at a time. You will find the system gets simpler as you use it, and your attention goes where it matters. That is the whole point of the exercise, and it works for most teams I know.";
-  const twice = (t) => t + "\n\n" + t; // detection wants 150+ words
-  assert.strictEqual(_classify(an(twice(story)), profiles).label, "story");
-  assert.strictEqual(_classify(an(twice(essay)), profiles).label, "essay");
+test("the threshold hides a pattern that is thin for the length of the piece", () => {
+  const t = "It was very cold. He was very tired. She was very late.\n\n" + "The dog sat by the door and waited for them. ".repeat(120);
+  const filler = (minRate) => E.collectMarks(t, { minRate }).items.filter((i) => i.cls === "sl-filler").length;
+  assert.strictEqual(filler(0), 3);
+  assert.strictEqual(filler(5), 0);
 });
-
 test("pacing: lumpiness is low for evenly paced series and high for bursty ones", () => {
   const even = Array.from({ length: 60 }, (_, i) => 8 + (i % 3));
   const bursty = [...Array(10).fill(10), ...[2, 30, 5, 28, 3, 25, 6, 31, 4, 27], ...Array(10).fill(9), ...[1, 40, 2, 35, 3, 38, 2, 33, 4, 36], ...Array(10).fill(11), ...[3, 29, 5, 26, 2, 34, 6, 30, 3, 28]];
@@ -105,7 +98,7 @@ test("pacing: DFA exponent separates alternating, random and clustered series", 
 
 // ---- collectMarks: what a proofreading surface shows ----
 const filler = "It was very cold. The wind was really sharp. He was just tired. She was very sure. They were really late.";
-test("collectMarks: blue marks need 3+ hits with no profile, and carry the explanation", () => {
+test("collectMarks: blue marks need 3+ hits, and carry the explanation", () => {
   const r = E.collectMarks(filler);
   assert(r.items.length >= 3 && r.items.every((i) => i.cat === "style" && i.message && i.suggestions.length === 0));
   assert.strictEqual(r.summary.style, r.items.length);

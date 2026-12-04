@@ -3,7 +3,6 @@
 const nlp = require("./nlp");
 const A = require("./analyze");
 const R = require("./registry");
-const P = require("./profile");
 const G = require("./signals");
 const PR = require("./proof");
 const { SYNTAX } = R;
@@ -22,4 +21,4 @@ function describeAt(a, from, to) {
 
 const analyze = (text) => A.analyzeDoc(nlp, text);
 
-module.exports = { nlp, analyze, describeAt, ...A, ...R, ...P, ...G, ...PR };
+module.exports = { nlp, analyze, describeAt, ...A, ...R, ...G, ...PR };

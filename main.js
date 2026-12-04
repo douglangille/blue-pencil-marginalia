@@ -6210,7 +6210,6 @@ var require_analyze = __commonJS({
 var require_registry = __commonJS({
   "engine/registry.js"(exports2, module2) {
     "use strict";
-    var RULES_VERSION = 4;
     var ITEMS = [
       ["Syntax", [
         ["sl-noun", "Nouns and pronouns", "#4f9dde", "People, places, things, and the words that stand in for them."],
@@ -6287,49 +6286,10 @@ var require_registry = __commonJS({
     var STORY_ONLY = ["sl-dialogue", "sl-tagfancy", "sl-tagadv", "sl-tagrun", "sl-dlgsemi", "sl-talk", "sl-stock", "sl-person", "sl-filter", "sl-closer"];
     var ESSAY_ONLY = ["sl-throat", "sl-road", "sl-concede", "sl-nom", "sl-uncontr", "sl-jump"];
     var MODE_HIDES = { story: ESSAY_ONLY, essay: STORY_ONLY };
-    var FLAG_CLASSES = ITEMS.flatMap(([, rows]) => rows.map((r) => r[0])).filter((c) => !SYNTAX.test(c));
-    module2.exports = { RULES_VERSION, ITEMS, LABEL, HELP, SYNTAX, STORY_ONLY, ESSAY_ONLY, MODE_HIDES, FLAG_CLASSES };
+    module2.exports = { ITEMS, LABEL, HELP, SYNTAX, STORY_ONLY, ESSAY_ONLY, MODE_HIDES };
     var CATEGORY_OVERRIDES = { "sl-misused": "grammar" };
     var categoryOf = (cls) => CATEGORY_OVERRIDES[cls] || "style";
     module2.exports.categoryOf = categoryOf;
-  }
-});
-
-// engine/profile.js
-var require_profile = __commonJS({
-  "engine/profile.js"(exports2, module2) {
-    "use strict";
-    var { RULES_VERSION, FLAG_CLASSES } = require_registry();
-    var PROFILE_STATS = ["avgSentence", "variation", "lumpiness", "pacing", "grade", "adverbPct", "passivePct", "dialogueParaPct", "dialogueWordPct", "longestEven", "pastPct", "thirdPct", "secondPct", "mattr", "fog", "complexPct", "adjPct", "shortPct", "paraCV", "longestPara", "headingsPer1000", "listPer1000", "contractPer100", "specificsPer100", "openClose"];
-    var DETECT = ["pastPct", "thirdPct", "secondPct", "dialogueParaPct", "grade", "rate:sl-filter"];
-    function classify(a, profiles) {
-      const w = a.stats.words;
-      if (w < 150 || !profiles.essay || !profiles.story) return null;
-      const vals = { pastPct: a.stats.pastPct, thirdPct: a.stats.thirdPct, secondPct: a.stats.secondPct, dialogueParaPct: a.stats.dialogueParaPct, grade: a.stats.grade, "rate:sl-filter": (a.counts["sl-filter"] || 0) * 1e3 / w };
-      const ll = { essay: 0, story: 0 };
-      for (const k of DETECT) for (const lab of ["essay", "story"]) {
-        const m = profiles[lab].metrics[k];
-        if (!m || m.sd == null) return null;
-        const sd = Math.max(m.sd, 0.3);
-        ll[lab] += -Math.log(sd) - (vals[k] - m.mean) ** 2 / (2 * sd * sd);
-      }
-      const pStory = 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, ll.story - ll.essay))));
-      return { label: pStory >= 0.5 ? "story" : "essay", p: Math.max(pStory, 1 - pStory) };
-    }
-    function quant(arr) {
-      const v = [...arr].sort((a, b) => a - b);
-      const q = (p) => v[Math.min(v.length - 1, Math.floor(p * v.length))];
-      const mean = v.reduce((a, b) => a + b, 0) / v.length;
-      const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length);
-      return { p10: q(0.1), p90: q(0.9), mean, sd };
-    }
-    function buildProfile(kind, folder, rows) {
-      const metrics = {};
-      for (const k of PROFILE_STATS) metrics[k] = quant(rows.map((a) => a.stats[k]).filter((v) => Number.isFinite(v)));
-      for (const c of FLAG_CLASSES) metrics["rate:" + c] = quant(rows.map((a) => (a.counts[c] || 0) * 1e3 / a.stats.words));
-      return { kind, folder, built: (/* @__PURE__ */ new Date()).toISOString(), rules: RULES_VERSION, n: rows.length, metrics };
-    }
-    module2.exports = { PROFILE_STATS, DETECT, classify, quant, buildProfile };
   }
 });
 
@@ -6339,25 +6299,21 @@ var require_signals = __commonJS({
     "use strict";
     var { STORY_ONLY, ESSAY_ONLY } = require_registry();
     var SKIP = /^sl-(noun|verb|adj|adv|conj|dialogue|spec|radar|passive)$/;
-    var PLAIN_MIN_HITS = 3;
-    function selectSignals(a, mode, profile) {
+    var MIN_HITS = 3;
+    var MIN_RATE = 5;
+    function selectSignals(a, mode, minRate = MIN_RATE) {
       const W = a.stats.words, kw = W / 1e3;
       const hidden = mode === "all" ? [] : mode === "story" ? ESSAY_ONLY : STORY_ONLY;
-      const mark = (key, v) => {
-        const p = profile && profile.metrics[key];
-        if (!p || !Number.isFinite(v)) return null;
-        return { lo: p.p10, hi: p.p90, st: v < p.p10 ? "lo" : v > p.p90 ? "hi" : "ok" };
-      };
       const rows = [];
       for (const cls of Object.keys(a.counts)) {
         if (SKIP.test(cls) || hidden.includes(cls)) continue;
-        const n = a.counts[cls], rate = W ? n / kw : 0, u = mark("rate:" + cls, rate);
-        rows.push({ cls, n, paras: a.paraHits[cls] || 0, rate, u });
+        const n = a.counts[cls];
+        rows.push({ cls, n, paras: a.paraHits[cls] || 0, rate: W ? n / kw : 0 });
       }
-      const interesting = rows.filter((r) => r.u ? r.u.st === "hi" : r.n >= PLAIN_MIN_HITS).sort((x2, y) => (y.u ? y.rate / (y.u.hi || 0.1) : 1) - (x2.u ? x2.rate / (x2.u.hi || 0.1) : 1));
-      return { rows, interesting, mark };
+      const interesting = rows.filter((r) => r.n >= MIN_HITS && r.rate >= minRate).sort((x2, y) => y.rate - x2.rate);
+      return { rows, interesting };
     }
-    module2.exports = { selectSignals, SKIP, PLAIN_MIN_HITS };
+    module2.exports = { selectSignals, SKIP, MIN_HITS, MIN_RATE };
   }
 });
 
@@ -6366,7 +6322,7 @@ var require_proof = __commonJS({
   "engine/proof.js"(exports2, module2) {
     "use strict";
     var { ITEMS, LABEL, HELP } = require_registry();
-    var { selectSignals } = require_signals();
+    var { selectSignals, MIN_RATE } = require_signals();
     var { analyzeDoc } = require_analyze();
     var nlp = require_nlp();
     var GROUP_OF = {};
@@ -6383,8 +6339,8 @@ var require_proof = __commonJS({
       // blue checks hidden for now: still counted, not drawn
       ignored: [],
       // marks dismissed: "rule|text" for a lint hit, the check's class for a style one
-      profile: null,
-      // the usual-range profile for this note, when there is one
+      minRate: MIN_RATE,
+      // a blue check shows at 3+ hits and at least this many per 1000 words
       head: -1
       // caret position, so the word being typed is not called a typo
     };
@@ -6394,7 +6350,7 @@ var require_proof = __commonJS({
       const items = [], counts = {}, summary = { spelling: 0, grammar: 0, style: 0 };
       if (cfg.cats.style) {
         const a = analysis || analyzeDoc(nlp, text);
-        const { interesting } = selectSignals(a, "all", cfg.profile);
+        const { interesting } = selectSignals(a, "all", cfg.minRate);
         const flagged = new Set(interesting.filter((r) => GROUP_OF[r.cls] && GROUP_OF[r.cls] !== "Syntax").map((r) => r.cls));
         for (const h of a.hits) {
           if (!flagged.has(h.cls) || ignored.has(h.cls) || off.has(h.cls) || h.to <= h.from || h.to > text.length) continue;
@@ -6443,7 +6399,6 @@ var require_engine = __commonJS({
     var nlp = require_nlp();
     var A = require_analyze();
     var R = require_registry();
-    var P = require_profile();
     var G = require_signals();
     var PR = require_proof();
     var { SYNTAX } = R;
@@ -6459,7 +6414,7 @@ var require_engine = __commonJS({
       };
     }
     var analyze = (text) => A.analyzeDoc(nlp, text);
-    module2.exports = { nlp, analyze, describeAt, ...A, ...R, ...P, ...G, ...PR };
+    module2.exports = { nlp, analyze, describeAt, ...A, ...R, ...G, ...PR };
   }
 });
 
@@ -6527,7 +6482,7 @@ function proofExtension(host) {
         if (fits && cfg.on) {
           const a = import_engine.default.analyze(text);
           const head = this.v.hasFocus ? this.v.state.selection.main.head : -1;
-          result = import_engine.default.collectMarks(text, { cats: cfg.cats, off: cfg.off, muted: cfg.muted, ignored: cfg.ignored, profile: host.profileFor(this.v, a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
+          result = import_engine.default.collectMarks(text, { cats: cfg.cats, off: cfg.off, muted: cfg.muted, ignored: cfg.ignored, minRate: cfg.minRate, head }, this.lintVersion === this.version ? this.lintHits : [], a);
         }
       } catch (e) {
         host.onError("paint", e);
@@ -10268,7 +10223,7 @@ var VIEW_TYPE = "syntax-lens-panel";
 var OLD_MAP_TYPE = "marginalia-map";
 var CATS = [["spelling", "Spelling"], ["grammar", "Grammar"], ["style", "Editor"]];
 var MAX_SUGGESTIONS = 5;
-var DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", dictionary: "", words: [], folders: { essay: "", story: "" } };
+var DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", minRate: E2.MIN_RATE, dictionary: "", words: [] };
 var suggestionLabel = (s) => s.kind === "remove" ? "Delete" : s.kind === "insert" ? "Insert \u201C" + s.text.trim() + "\u201D" : s.text || "Delete";
 var clip = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "\u2026" : t).replace(/\s+/g, " ");
 var ProofView = class extends ItemView {
@@ -10352,21 +10307,12 @@ var ProofView = class extends ItemView {
 var BluePencil = class extends Plugin {
   async onload() {
     const saved = await this.loadData() || {};
-    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), resume: Object.assign({}, DEFAULT_OPTS.resume, saved.resume), folders: Object.assign({}, DEFAULT_OPTS.folders, saved.folders) });
+    this.opts = Object.assign({}, DEFAULT_OPTS, saved, { cats: Object.assign({}, DEFAULT_OPTS.cats, saved.cats), resume: Object.assign({}, DEFAULT_OPTS.resume, saved.resume) });
     for (const k of ["off", "muted", "ignored", "words"]) if (!Array.isArray(this.opts[k])) this.opts[k] = [];
-    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion", "on"]) delete this.opts[k];
+    for (const k of ["colors", "tab", "hidden", "mapOpened", "mode", "modeVersion", "on", "folders"]) delete this.opts[k];
     if ("on" in saved) {
       if (saved.on !== true) for (const k of Object.keys(this.opts.cats)) this.opts.cats[k] = false;
       await this.save();
-    }
-    this.profiles = { story: null, essay: null };
-    for (const k of Object.keys(this.profiles)) {
-      try {
-        const path = this.manifest.dir + "/profile-" + k + ".json";
-        if (await this.app.vault.adapter.exists(path)) this.profiles[k] = JSON.parse(await this.app.vault.adapter.read(path));
-      } catch (e) {
-        this.logError("profile load", e);
-      }
     }
     this.results = /* @__PURE__ */ new WeakMap();
     this.harper = new HarperStore2(this);
@@ -10381,9 +10327,8 @@ var BluePencil = class extends Plugin {
       for (const ev of ["create", "modify", "delete", "rename"]) this.registerEvent(this.app.vault.on(ev, dictChanged));
     });
     this.registerEditorExtension(proofExtension2({
-      config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored }),
+      config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored, minRate: this.opts.minRate }),
       linter: () => this.harperInstalled ? (text) => this.harper.lint(text, this.words, this.opts.dialect) : null,
-      profileFor: (view, a) => this.profileFor(a),
       onResult: (view, result) => this.onMarks(view, result),
       onTap: (view, item, rect) => this.showCard(view, item, rect),
       onError: (where, e) => this.logError(where, e)
@@ -10445,11 +10390,6 @@ var BluePencil = class extends Plugin {
     return this.saveData(this.opts);
   }
   // ----- what cm/marks.js asks of us -----
-  // The usual-range profile for this note: the detected kind's, when both profiles exist and the note leans clearly one way.
-  profileFor(a) {
-    const d = E2.classify(a, this.profiles);
-    return d && d.p >= 0.6 ? this.profiles[d.label] : null;
-  }
   onMarks(view, result) {
     this.results.set(view, { ...result, cm: view });
     if (this.md && this.md.editor && this.md.editor.cm === view) this.queuePanel();
@@ -10614,47 +10554,6 @@ var BluePencil = class extends Plugin {
       this.card = null;
     }
   }
-  // ----- the usual-range profiles -----
-  async buildProfile(kind) {
-    if (this.building) return;
-    this.building = true;
-    try {
-      await this.buildProfileNow(kind);
-    } finally {
-      this.building = false;
-    }
-  }
-  async buildProfileNow(kind) {
-    const folder = (this.opts.folders[kind] || "").replace(/^\/+|\/+$/g, "");
-    const files = this.app.vault.getMarkdownFiles().filter((f) => folder && f.path.startsWith(folder + "/"));
-    if (!files.length) {
-      new Notice("Blue Pencil: no notes found in " + (folder || "(empty folder path)"));
-      return;
-    }
-    const note = new Notice("Blue Pencil: profiling " + files.length + " notes...", 0);
-    const rows = [];
-    try {
-      for (let i2 = 0; i2 < files.length; i2++) {
-        const a = E2.analyze(await this.app.vault.cachedRead(files[i2]));
-        if (a.stats.words >= 300) rows.push(a);
-        if (i2 % 5 === 0) {
-          note.setMessage(`Blue Pencil: profiling ${i2 + 1}/${files.length}`);
-          await new Promise((r) => setTimeout(r, 0));
-        }
-      }
-    } finally {
-      note.hide();
-    }
-    if (rows.length < 3) {
-      new Notice("Blue Pencil: need at least 3 notes of 300+ words in " + folder + " (found " + rows.length + ").");
-      return;
-    }
-    const prof = E2.buildProfile(kind, folder, rows);
-    await this.app.vault.adapter.write(this.manifest.dir + "/profile-" + kind + ".json", JSON.stringify(prof, null, 1));
-    this.profiles[kind] = prof;
-    new Notice(`Blue Pencil: ${kind} profile built from ${rows.length} pieces.`);
-    this.repaint();
-  }
 };
 var PathSuggest = class extends AbstractInputSuggest {
   constructor(app, inputEl, pick) {
@@ -10711,9 +10610,14 @@ var BluePencilSettings = class extends PluginSettingTab {
     const p = this.plugin, o = p.opts, el = this.containerEl;
     el.empty();
     el.createEl("p", { cls: "setting-item-description", text: "Marks show in the editor while any category below is on. Nothing is ever changed unless you tap a suggestion." });
-    for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown when a pattern is above your usual rate."]]) {
+    for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown for patterns that pass the threshold below."]]) {
       new Setting(el).setName(label).setDesc(desc).addToggle((t) => t.setValue(o.cats[k]).onChange((v) => p.setCat(k, v)));
     }
+    new Setting(el).setName("Editor mark threshold").setDesc("A pattern needs 3 or more hits and at least this many per 1,000 words. Higher means fewer blue marks; it matters most in longer notes.").addSlider((s) => s.setLimits(0, 20, 1).setValue(o.minRate).setDynamicTooltip().onChange(async (v) => {
+      o.minRate = v;
+      await p.save();
+      p.repaint();
+    }));
     new Setting(el).setName("Spelling and grammar").setHeading();
     const status = new Setting(el).setName("Checker").setDesc("Checking\u2026");
     const refreshStatus = async () => {
@@ -10769,18 +10673,6 @@ var BluePencilSettings = class extends PluginSettingTab {
       await p.clearIgnored();
       this.display();
     }));
-    new Setting(el).setName("Your usual range").setHeading();
-    el.createEl("p", { cls: "setting-item-description", text: "Point these at folders of your finished essays and stories. Blue Pencil measures them once, then only shows a pattern when this note is above your own usual rate." });
-    for (const [kind, label] of [["essay", "Essay"], ["story", "Story"]]) {
-      const pr = p.profiles[kind];
-      new Setting(el).setName(label + " samples folder").setDesc(pr ? `${pr.n} pieces from ${pr.folder}, built ${pr.built.slice(0, 10)}` + (pr.rules === E2.RULES_VERSION ? "" : ". Built with older rules, so rebuild it.") : "No profile built yet.").addText((t) => t.setPlaceholder("folder/in/vault").setValue(o.folders[kind] || "").onChange(async (v) => {
-        o.folders[kind] = v.trim();
-        await p.save();
-      })).addButton((b) => b.setButtonText("Rebuild").onClick(async () => {
-        await p.buildProfile(kind);
-        this.display();
-      }));
-    }
   }
 };
 module.exports = BluePencil;

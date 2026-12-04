@@ -14,9 +14,8 @@ const painted = StateEffect.define();        // dispatched after a build so the 
 const empty = () => ({ items: [], counts: {}, summary: { spelling: 0, grammar: 0, style: 0 } });
 
 // host supplies:
-//   config(view)           -> { on, cats, off, muted, ignored }
+//   config(view)           -> { on, cats, off, muted, ignored, minRate }
 //   linter(view)           -> async (text) => hits, or null when spelling and grammar aren't available
-//   profileFor(view, a)    -> the usual-range profile for analysis a, or null
 //   onResult(view, result) -> { items, counts, summary, checking }
 //   onTap(view, item, rect)
 //   onError(where, e)
@@ -58,7 +57,7 @@ export function proofExtension(host) {
         if (fits && cfg.on) {
           const a = E.analyze(text);
           const head = this.v.hasFocus ? this.v.state.selection.main.head : -1;
-          result = E.collectMarks(text, { cats: cfg.cats, off: cfg.off, muted: cfg.muted, ignored: cfg.ignored, profile: host.profileFor(this.v, a), head }, this.lintVersion === this.version ? this.lintHits : [], a);
+          result = E.collectMarks(text, { cats: cfg.cats, off: cfg.off, muted: cfg.muted, ignored: cfg.ignored, minRate: cfg.minRate, head }, this.lintVersion === this.version ? this.lintHits : [], a);
         }
       } catch (e) { host.onError("paint", e); }
       result.checking = !warm && fits && !!host.linter(this.v) && !!(cfg.cats.spelling || cfg.cats.grammar) && this.lintVersion !== this.version;

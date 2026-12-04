@@ -2,7 +2,7 @@
 
 Marks spelling, grammar and mechanical writing signals beside your text in Obsidian, like notes in a margin. It never rewrites anything unless you tap a suggestion, and it uses no AI. Everything is word lists, patterns and counting, plus an offline spelling and grammar checker you can add.
 
-A mark is a signal, not a verdict. One instance of most patterns means little. A pattern shows up only when this note is above your own usual rate (or, before you build your usual range, at 3 or more hits). You decide what stays.
+A mark is a signal, not a verdict. One instance of most patterns means little. A pattern shows up only at 3 or more hits and at least 5 per 1,000 words. Settings has a slider for that second number. You decide what stays.
 
 ## What you get
 
@@ -18,8 +18,6 @@ The **Proof panel** (sidebar) holds a chip for each category, one chip per blue 
 
 Marks are off until you turn a category on: tap a chip in the panel. The ribbon icon (a highlighter) and the command "Turn marks on or off" switch all three off, or back to what was on. With every category off, nothing runs. Every check runs in every note, with no essay or story switch, so a check that doesn't fit your piece simply doesn't fire.
 
-**Your usual range.** In Settings, point it at folders of your finished essays and stories. It measures them once, and a pattern then shows only when the open note is above your usual rate. It picks the essay or story range by reading the note.
-
 ## Spelling and grammar
 
 These need [Harper](https://writewithharper.com) (Apache-2.0), an offline checker that is about 20 MB. It is not bundled. In Settings, press **Download** once: it fetches the file from cdn.jsdelivr.net, checks it against a fixed checksum and saves it in the plugin folder. That button is the only time Blue Pencil touches the network, and nothing runs until you press it. Without it you still get the blue marks and a short list of common slips (its/it's, could of).
@@ -28,9 +26,9 @@ American spelling is the default, since Canadian or British would flag American 
 
 ## Command line
 
-`node cli.cjs <file> [--mode=essay|story|auto] [--examples=4] [--strict] [--json]` prints the engine's analysis as a markdown report: em dash and semicolon rate, numbers outside your usual range, and signals above your usual rate with line-numbered examples. `--strict` turns the dash and semicolon rate into a pass/fail check, for drafts you want held to a no-dash, no-semicolon rule. `--json` prints the same data, with every flagged span, for other tools.
+`node cli.cjs <file> [--examples=4] [--min-rate=5] [--strict] [--json]` prints the engine's analysis as a markdown report: em dash and semicolon rate, the note's numbers, and signals past the threshold, with line-numbered examples. `--strict` turns the dash and semicolon rate into a pass/fail check, for drafts you want held to a no-dash, no-semicolon rule. `--json` prints the same data, with every flagged span, for other tools.
 
-`node cli.cjs --build-profile=essay|story <folder>` measures a folder of your finished writing and saves `profile-<kind>.json` beside the CLI, so the report can show your usual range. The CLI needs no build step. No network, no AI.
+The CLI needs no build step. No network, no AI.
 
 ## Install
 
@@ -45,13 +43,12 @@ Desktop only for now. English only. Upgrading from 0.9: the old tabbed panel, pe
 ## Honest limits
 
 - Part-of-speech tagging uses [compromise](https://github.com/spencermountain/compromise), which is fast and offline but not perfect. Some words will be mislabeled.
-- The built-in cutoffs (a long sentence is 25+ words, for example) are rules of thumb. The "usual range" feature is there so you can compare against your own writing instead.
-- Picking the essay or story range needs both folders built. With only one, or none, a pattern shows at 3 or more hits.
+- The built-in cutoffs (a long sentence is 25+ words, for example) are rules of thumb.
 - Several checks are proxies. "Topic jump" asks whether a sentence shares any word with the one before it, which is a rough stand-in for flow. Treat every mark as a prompt to look, not a defect.
 
 ## Develop
 
-The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `profile.js` (usual ranges), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency, and is shared with the Forge app too. `src/` is the plugin only: `plugin.js` (panel, card, settings), `dictionary.js` (the word list) and `harper.js` (the download and the checker).
+The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency, and is shared with the Forge app too. `src/` is the plugin only: `plugin.js` (panel, card, settings), `dictionary.js` (the word list) and `harper.js` (the download and the checker).
 
 `main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `npm test` runs the engine, spelling and word list tests. The Forge app keeps a copy of `engine/`, `cm/`, `vendor/` and `cli.cjs`, refreshed by its `editor/sync-blue-pencil.sh`.
 

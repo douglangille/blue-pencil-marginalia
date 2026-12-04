@@ -2,7 +2,7 @@
 // What a proofreading surface shows for one note: the marks in three categories (spelling, grammar, and the blue "editor" ones), each with
 // its explanation and suggestions. Pure data in and out, so the Obsidian plugin, the Forge app and the tests all agree on it.
 const { ITEMS, LABEL, HELP } = require("./registry");
-const { selectSignals } = require("./signals");
+const { selectSignals, MIN_RATE } = require("./signals");
 const { analyzeDoc } = require("./analyze");
 const nlp = require("./nlp");
 
@@ -20,7 +20,7 @@ const DEFAULTS = {
   off: [],        // blue checks turned off for good: never run
   muted: [],      // blue checks hidden for now: still counted, not drawn
   ignored: [],    // marks dismissed: "rule|text" for a lint hit, the check's class for a style one
-  profile: null,  // the usual-range profile for this note, when there is one
+  minRate: MIN_RATE, // a blue check shows at 3+ hits and at least this many per 1000 words
   head: -1,       // caret position, so the word being typed is not called a typo
 };
 
@@ -32,7 +32,7 @@ function collectMarks(text, config = {}, lintHits = [], analysis = null) {
   const items = [], counts = {}, summary = { spelling: 0, grammar: 0, style: 0 };
   if (cfg.cats.style) {
     const a = analysis || analyzeDoc(nlp, text);
-    const { interesting } = selectSignals(a, "all", cfg.profile);
+    const { interesting } = selectSignals(a, "all", cfg.minRate);
     const flagged = new Set(interesting.filter((r) => GROUP_OF[r.cls] && GROUP_OF[r.cls] !== "Syntax").map((r) => r.cls));
     for (const h of a.hits) {
       if (!flagged.has(h.cls) || ignored.has(h.cls) || off.has(h.cls) || h.to <= h.from || h.to > text.length) continue;
