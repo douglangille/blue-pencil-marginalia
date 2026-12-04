@@ -22,7 +22,7 @@ Marks are off until you turn a category on: tap a chip in the panel. The ribbon 
 
 These need [Harper](https://writewithharper.com) (Apache-2.0), an offline checker that is about 20 MB. It is not bundled. In Settings, press **Download** once: it fetches the file from cdn.jsdelivr.net, checks it against a fixed checksum and saves it in the plugin folder. That button is the only time Blue Pencil touches the network, and nothing runs until you press it. Without it you still get the blue marks and a short list of common slips (its/it's, could of).
 
-American spelling is the default, since Canadian or British would flag American usage. Pick yours in Settings. Words you add live in a text file you pick in Settings (one word per line, so a vault can share it across devices), or inside the plugin if you leave that blank. Words already in the plugin move into the file you pick, changes made to the file elsewhere are read at once, and **Edit words** in Settings edits the list.
+American spelling is the default, since Canadian or British would flag American usage. Pick yours in Settings. Your words, dismissed marks, spelling dialect and threshold stay inside the plugin unless you pick a **Blue Pencil folder** in Settings. Then they are files in your vault (`dictionary.txt`, `ignored.txt`, `settings.json`), so they sync and other tools can share them. Choosing a folder merges what you already have, a setting already in its `settings.json` wins, changes made elsewhere are read at once, and **Edit words** edits the list.
 
 ## Command line
 
@@ -48,9 +48,9 @@ Desktop only for now. English only. Upgrading from 0.9: the old tabbed panel, pe
 
 ## Develop
 
-The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency, and is shared with the Forge app too. `src/` is the plugin only: `plugin.js` (panel, card, settings), `dictionary.js` (the word list) and `harper.js` (the download and the checker).
+The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency, and is shared with the Forge app too. `src/` is the plugin only: `plugin.js` (panel, card, settings), `store.js` (the word list, dismissed marks and shared settings) and `harper.js` (the download and the checker).
 
-`main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `npm test` runs the engine, spelling and word list tests. The Forge app keeps a copy of `engine/`, `cm/`, `vendor/` and `cli.cjs`, refreshed by its `editor/sync-blue-pencil.sh`.
+`main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `npm test` runs the engine, spelling and store tests. The Forge app keeps a copy of `engine/`, `cm/`, `vendor/` and `cli.cjs`, refreshed by its `editor/sync-blue-pencil.sh`.
 
 ## Credits and license
 

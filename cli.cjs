@@ -16,11 +16,14 @@ const pos = args.filter((a) => !a.startsWith("--"));
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".md") ? [path.join(d, e.name)] : []));
 
-// The personal word list is one file. It lives in the vault so every device shares it (assets/blue-pencil/dictionary.txt under the folder you run from),
-// else beside this file. --words=<file> or BLUE_PENCIL_DICTIONARY overrides both.
-const vaultDict = path.join(process.cwd(), "assets", "blue-pencil", "dictionary.txt");
-const dictPath = opt("words") || process.env.BLUE_PENCIL_DICTIONARY || (fs.existsSync(path.dirname(vaultDict)) ? vaultDict : path.join(__dirname, "dictionary.txt"));
+// The Blue Pencil folder (assets/blue-pencil under the folder you run from) holds the word list and the shared settings the other tools use.
+// --words=<file> or BLUE_PENCIL_DICTIONARY overrides the list; without the folder it sits beside this file. --min-rate overrides settings.json.
+const shared = path.join(process.cwd(), "assets", "blue-pencil");
+const dictPath = opt("words") || process.env.BLUE_PENCIL_DICTIONARY || path.join(fs.existsSync(shared) ? shared : __dirname, "dictionary.txt");
 const readWords = () => { try { return fs.readFileSync(dictPath, "utf8").split("\n").map((w) => w.trim()).filter(Boolean); } catch (e) { return []; } };
+let settings = {};
+try { settings = JSON.parse(fs.readFileSync(path.join(shared, "settings.json"), "utf8")) || {}; }
+catch (e) { if (e.code !== "ENOENT") console.error("blue-pencil: settings.json ignored: " + e.message); }
 
 if (args.includes("--build-dictionary")) {
   if (!pos.length) { console.error("Usage: node cli.cjs --build-dictionary <folder> [<folder>…]"); process.exit(1); }
@@ -46,7 +49,7 @@ if (!file) { console.error("Usage: node cli.cjs <file> [--examples=4] [--strict]
 (async () => {
   const text = fs.readFileSync(file, "utf8");
   let lint = null;
-  if (args.includes("--lint")) lint = await lintProse(await createLinter({ words: readWords() }), text);
-  const r = buildReport(text, { file: path.basename(file), examples: +opt("examples", 4), minRate: +opt("min-rate", 5), strict: args.includes("--strict"), lint });
+  if (args.includes("--lint")) lint = await lintProse(await createLinter({ words: readWords(), dialect: settings.dialect }), text);
+  const r = buildReport(text, { file: path.basename(file), examples: +opt("examples", 4), minRate: +opt("min-rate", Number.isFinite(settings.minRate) ? settings.minRate : 5), strict: args.includes("--strict"), lint });
   console.log(args.includes("--json") ? JSON.stringify(r.data, null, 1) : r.markdown);
 })();

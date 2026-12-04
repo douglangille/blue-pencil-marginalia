@@ -5684,15 +5684,15 @@ var require_analyze = __commonJS({
       const m = re.exec(text);
       return m ? m.index + m[0].length : 0;
     }
-    function skippedLines(lines, fmEnd) {
+    function skippedLines(lines2, fmEnd) {
       const skip = /* @__PURE__ */ new Set();
       let fence = null;
-      for (let i2 = 0; i2 < lines.length; i2++) {
-        if (lines[i2].from < fmEnd) {
+      for (let i2 = 0; i2 < lines2.length; i2++) {
+        if (lines2[i2].from < fmEnd) {
           skip.add(i2);
           continue;
         }
-        const f = /^\s*(```+|~~~+)/.exec(lines[i2].text);
+        const f = /^\s*(```+|~~~+)/.exec(lines2[i2].text);
         if (fence) {
           skip.add(i2);
           if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
@@ -5706,13 +5706,13 @@ var require_analyze = __commonJS({
       return skip;
     }
     function toBlocks(text) {
-      const lines = [];
+      const lines2 = [];
       let off = 0;
       for (const t of text.split("\n")) {
-        lines.push({ from: off, text: t });
+        lines2.push({ from: off, text: t });
         off += t.length + 1;
       }
-      const skip = skippedLines(lines, frontmatterEnd(text));
+      const skip = skippedLines(lines2, frontmatterEnd(text));
       const blocks = [];
       let cur = null;
       const close = () => {
@@ -5721,7 +5721,7 @@ var require_analyze = __commonJS({
           cur = null;
         }
       };
-      lines.forEach((l, i2) => {
+      lines2.forEach((l, i2) => {
         if (skip.has(i2) || !l.text.trim() || /^\s*([-*_]\s*){3,}$/.test(l.text) || /^\s*!\[/.test(l.text)) return close();
         const masked = maskLine(l.text);
         if (/^\s{0,3}#{1,6}\s|^\s*([-*+]|\d+[.)])\s|^\s*>|^\s*\|/.test(l.text)) {
@@ -6548,67 +6548,172 @@ var init_marks = __esm({
   }
 });
 
-// src/dictionary.js
-var require_dictionary = __commonJS({
-  "src/dictionary.js"(exports2, module2) {
-    var parse2 = (text) => [...new Set(String(text).split("\n").map((w) => w.trim()).filter(Boolean))];
-    var format = (words) => words.length ? words.join("\n") + "\n" : "";
-    var sorted = (words) => parse2(words.join("\n")).sort((a, b) => a.localeCompare(b));
+// src/store.js
+var require_store = __commonJS({
+  "src/store.js"(exports2, module2) {
+    var FILES = { words: "dictionary.txt", ignored: "ignored.txt", settings: "settings.json" };
+    var SHARED = ["dialect", "minRate"];
+    var lines2 = (text) => [...new Set(String(text).split("\n").map((w) => w.trim()).filter(Boolean))];
+    var format = (list) => list.length ? list.join("\n") + "\n" : "";
+    var sorted = (words) => lines2(words.join("\n")).sort((a, b) => a.localeCompare(b));
+    var encode = (key) => key.replace(/\n/g, "\\n");
+    var decode = (line) => line.replace(/\\n/g, "\n");
     var cleanPath2 = (p) => String(p || "").trim().replace(/\\/g, "/").split("/").filter(Boolean).join("/");
-    async function ensureFolders(adapter, file) {
-      const parts = file.split("/").slice(0, -1);
+    async function ensureFolders(adapter, folder) {
+      const parts = folder.split("/");
       for (let i2 = 1; i2 <= parts.length; i2++) {
         const dir = parts.slice(0, i2).join("/");
         if (!await adapter.exists(dir)) await adapter.mkdir(dir);
       }
     }
-    var readFile = async (adapter, file) => await adapter.exists(file) ? parse2(await adapter.read(file)) : [];
-    async function writeFile(adapter, file, words) {
-      await ensureFolders(adapter, file);
-      await adapter.write(file, format(words));
+    var readText = async (adapter, file) => await adapter.exists(file) ? adapter.read(file) : null;
+    function parseSettings(text, file) {
+      if (text == null || !text.trim()) return {};
+      let v;
+      try {
+        v = JSON.parse(text);
+      } catch (e) {
+        v = null;
+      }
+      if (!v || typeof v !== "object" || Array.isArray(v)) throw new Error(file + " is not valid. Fix or delete it.");
+      return v;
     }
-    var Dictionary2 = class {
+    var valid = { dialect: (v) => typeof v === "string" && v.length > 0, minRate: (v) => Number.isFinite(v) && v >= 0 };
+    var Store2 = class {
       constructor(adapter, opts, save) {
         this.adapter = adapter;
         this.opts = opts;
         this.save = save;
+        this.words = [...opts.words];
+        this.queue = Promise.resolve();
       }
-      get file() {
-        return cleanPath2(this.opts.dictionary);
+      get folder() {
+        return cleanPath2(this.opts.folder);
       }
-      async read() {
-        return this.file ? parse2([...await readFile(this.adapter, this.file), ...this.opts.words].join("\n")) : parse2(this.opts.words.join("\n"));
+      path(kind, folder = this.folder) {
+        return folder + "/" + FILES[kind];
       }
-      // Replace the whole list.
-      async write(words) {
-        if (this.file) {
-          await writeFile(this.adapter, this.file, sorted(words));
-          this.opts.words = [];
-        } else this.opts.words = sorted(words);
-        await this.save();
+      owns(path) {
+        return !!this.folder && Object.keys(FILES).some((k) => this.path(k) === path);
       }
-      async add(word) {
-        const have = await this.read();
-        if (!have.includes(word)) await this.write([...have, word]);
+      // One change at a time, so two quick taps can't write over each other.
+      serial(fn) {
+        const next = this.queue.then(fn);
+        this.queue = next.catch(() => {
+        });
+        return next;
       }
-      // Point at a file ("" for the plugin's own data). Words held in the plugin move into the file; the file is made if it is missing.
-      // The file is written before the setting changes, so a failure leaves everything as it was.
-      async setFile(path) {
-        const file = cleanPath2(path);
-        if (file === this.file && !(file && this.opts.words.length)) return false;
-        if (file) {
-          const st = await this.adapter.stat(file);
-          if (st && st.type === "folder") throw new Error(file + " is a folder. Name a file inside it.");
-          const there = await readFile(this.adapter, file), extra = this.opts.words.filter((w) => !there.includes(w));
-          if (!st || extra.length) await writeFile(this.adapter, file, sorted([...there, ...extra]));
-          this.opts.words = [];
+      async put(file, text) {
+        await ensureFolders(this.adapter, file.slice(0, file.lastIndexOf("/")));
+        await this.adapter.write(file, text);
+      }
+      // Bring memory up to date with the files.
+      load() {
+        return this.serial(() => this.loadNow());
+      }
+      async loadNow() {
+        if (!this.folder) {
+          this.words = [...this.opts.words];
+          return;
         }
-        this.opts.dictionary = file;
+        const a = this.adapter;
+        this.words = lines2(await readText(a, this.path("words")) || "");
+        const ignored = await readText(a, this.path("ignored"));
+        if (ignored != null) this.opts.ignored = lines2(ignored).map(decode);
+        const settings = parseSettings(await readText(a, this.path("settings")), this.path("settings"));
+        for (const k of SHARED) if (valid[k](settings[k])) this.opts[k] = settings[k];
         await this.save();
-        return true;
+      }
+      addWord(word) {
+        return this.serial(async () => {
+          await this.loadNow();
+          if (this.words.includes(word)) return;
+          await this.writeWordsNow([...this.words, word]);
+        });
+      }
+      writeWords(words) {
+        return this.serial(() => this.writeWordsNow(words));
+      }
+      async writeWordsNow(words) {
+        const list = sorted(words);
+        if (this.folder) await this.put(this.path("words"), format(list));
+        else {
+          this.opts.words = list;
+          await this.save();
+        }
+        this.words = list;
+      }
+      ignore(key) {
+        return this.setIgnored((list) => list.includes(key) ? list : [...list, key]);
+      }
+      clearIgnored() {
+        return this.setIgnored(() => []);
+      }
+      setIgnored(change) {
+        return this.serial(async () => {
+          await this.loadNow();
+          const list = change(this.opts.ignored);
+          if (this.folder) await this.put(this.path("ignored"), format(list.map(encode)));
+          this.opts.ignored = list;
+          await this.save();
+        });
+      }
+      // A shared setting: "dialect" or "minRate".
+      set(key, value) {
+        return this.serial(async () => {
+          if (this.folder) {
+            const file = this.path("settings"), settings = parseSettings(await readText(this.adapter, file), file);
+            await this.put(file, JSON.stringify({ ...settings, [key]: value }, null, 2) + "\n");
+          }
+          this.opts[key] = value;
+          await this.save();
+        });
+      }
+      // Point at a folder ("" for the plugin's own data). Words and dismissed marks are merged into what is there, and a setting already in
+      // settings.json wins over the plugin's. Everything is read before anything is written, and the choice is saved last.
+      setFolder(path) {
+        return this.serial(async () => {
+          const folder = cleanPath2(path), a = this.adapter;
+          if (folder === this.folder) return false;
+          if (!folder) {
+            this.opts.words = [...this.words];
+            this.opts.folder = "";
+            await this.save();
+            return true;
+          }
+          const st = await a.stat(folder);
+          if (st && st.type !== "folder") throw new Error(folder + " is a file. Name a folder.");
+          const file = (k) => this.path(k, folder);
+          const wordsThere = await readText(a, file("words")), ignoredThere = await readText(a, file("ignored")), settingsThere = await readText(a, file("settings"));
+          const settings = parseSettings(settingsThere, file("settings"));
+          const words = sorted([...lines2(wordsThere || ""), ...this.opts.words]);
+          const ignored = [.../* @__PURE__ */ new Set([...lines2(ignoredThere || "").map(decode), ...this.opts.ignored])];
+          const merged = { ...settings };
+          for (const k of SHARED) if (!valid[k](merged[k])) merged[k] = this.opts[k];
+          if (wordsThere == null || words.length !== lines2(wordsThere).length) await this.put(file("words"), format(words));
+          if (ignored.length !== lines2(ignoredThere || "").length) await this.put(file("ignored"), format(ignored.map(encode)));
+          if (SHARED.some((k) => merged[k] !== settings[k])) await this.put(file("settings"), JSON.stringify(merged, null, 2) + "\n");
+          this.words = words;
+          Object.assign(this.opts, { folder, words: [], ignored });
+          for (const k of SHARED) this.opts[k] = merged[k];
+          await this.save();
+          return true;
+        });
+      }
+      // 0.10.0 named a dictionary file. Its folder becomes the Blue Pencil folder, and its words go along.
+      async migrate() {
+        const old = cleanPath2(this.opts.dictionary);
+        if (!old) return;
+        const text = await readText(this.adapter, old);
+        this.opts.words = sorted([...this.opts.words, ...lines2(text || "")]);
+        this.words = [...this.opts.words];
+        const folder = old.split("/").slice(0, -1).join("/");
+        if (folder && !this.folder) await this.setFolder(folder);
+        delete this.opts.dictionary;
+        await this.save();
       }
     };
-    module2.exports = { Dictionary: Dictionary2, parse: parse2, cleanPath: cleanPath2 };
+    module2.exports = { Store: Store2, FILES, cleanPath: cleanPath2, lines: lines2 };
   }
 });
 
@@ -10214,16 +10319,16 @@ var init_harper = __esm({
 });
 
 // src/plugin.js
-var { Plugin, ItemView, PluginSettingTab, Setting, Notice, MarkdownView, Modal, AbstractInputSuggest, TFile, debounce } = require("obsidian");
+var { Plugin, ItemView, PluginSettingTab, Setting, Notice, MarkdownView, Modal, AbstractInputSuggest, TFolder, debounce } = require("obsidian");
 var E2 = require_engine();
 var { proofExtension: proofExtension2, applySuggestion: applySuggestion2, refresh: refresh2 } = (init_marks(), __toCommonJS(marks_exports));
-var { Dictionary, parse, cleanPath } = require_dictionary();
+var { Store, cleanPath, lines } = require_store();
 var { HarperStore: HarperStore2 } = (init_harper(), __toCommonJS(harper_exports));
 var VIEW_TYPE = "syntax-lens-panel";
 var OLD_MAP_TYPE = "marginalia-map";
 var CATS = [["spelling", "Spelling"], ["grammar", "Grammar"], ["style", "Editor"]];
 var MAX_SUGGESTIONS = 5;
-var DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", minRate: E2.MIN_RATE, dictionary: "", words: [] };
+var DEFAULT_OPTS = { cats: { spelling: false, grammar: false, style: false }, resume: { spelling: true, grammar: true, style: true }, off: [], muted: [], ignored: [], dialect: "American", minRate: E2.MIN_RATE, folder: "", words: [] };
 var suggestionLabel = (s) => s.kind === "remove" ? "Delete" : s.kind === "insert" ? "Insert \u201C" + s.text.trim() + "\u201D" : s.text || "Delete";
 var clip = (t, n = 48) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "\u2026" : t).replace(/\s+/g, " ");
 var ProofView = class extends ItemView {
@@ -10317,18 +10422,24 @@ var BluePencil = class extends Plugin {
     this.results = /* @__PURE__ */ new WeakMap();
     this.harper = new HarperStore2(this);
     this.harperInstalled = await this.harper.installed().catch(() => false);
-    this.dictionary = new Dictionary(this.app.vault.adapter, this.opts, () => this.save());
-    this.words = await this.readWords();
-    const dictChanged = (f, oldPath) => {
-      const file = this.dictionary.file;
-      if (file && (f.path === file || oldPath === file)) this.reloadWords();
+    this.store = new Store(this.app.vault.adapter, this.opts, () => this.save());
+    try {
+      await this.store.migrate();
+      await this.store.load();
+    } catch (e) {
+      this.logError("shared files", e);
+      new Notice("Blue Pencil: " + (e && e.message || e));
+    }
+    const changed = (f, oldPath) => {
+      if (this.store.owns(f.path) || this.store.owns(oldPath)) this.queueReload();
     };
+    this.queueReload = debounce(() => this.reload(), 300, true);
     this.app.workspace.onLayoutReady(() => {
-      for (const ev of ["create", "modify", "delete", "rename"]) this.registerEvent(this.app.vault.on(ev, dictChanged));
+      for (const ev of ["create", "modify", "delete", "rename"]) this.registerEvent(this.app.vault.on(ev, changed));
     });
     this.registerEditorExtension(proofExtension2({
       config: () => ({ on: this.active(), cats: this.opts.cats, off: this.opts.off, muted: this.opts.muted, ignored: this.opts.ignored, minRate: this.opts.minRate }),
-      linter: () => this.harperInstalled ? (text) => this.harper.lint(text, this.words, this.opts.dialect) : null,
+      linter: () => this.harperInstalled ? (text) => this.harper.lint(text, this.store.words, this.opts.dialect) : null,
       onResult: (view, result) => this.onMarks(view, result),
       onTap: (view, item, rect) => this.showCard(view, item, rect),
       onError: (where, e) => this.logError(where, e)
@@ -10445,15 +10556,28 @@ var BluePencil = class extends Plugin {
     this.repaint();
   }
   async ignore(item) {
-    const key = item.cat === "style" ? item.cls : item.rule + "|" + item.text;
-    if (!this.opts.ignored.includes(key)) this.opts.ignored.push(key);
-    await this.save();
+    await this.attempt("could not dismiss the mark", () => this.store.ignore(item.cat === "style" ? item.cls : item.rule + "|" + item.text));
     this.repaint();
   }
   async clearIgnored() {
-    this.opts.ignored = [];
-    await this.save();
+    await this.attempt("could not clear the dismissed marks", () => this.store.clearIgnored());
     this.repaint();
+  }
+  async setShared(key, value) {
+    if (!await this.attempt("could not save the setting", () => this.store.set(key, value))) return;
+    if (key === "dialect") await this.harper.setDialect(value);
+    this.repaint();
+  }
+  // Runs a change to the writer's data, saying so when it fails.
+  async attempt(what, fn) {
+    try {
+      await fn();
+      return true;
+    } catch (e) {
+      this.logError(what, e);
+      new Notice(`Blue Pencil: ${what}. ${e && e.message || ""}`);
+      return false;
+    }
   }
   openSettings() {
     try {
@@ -10474,40 +10598,26 @@ var BluePencil = class extends Plugin {
     ws.revealLeaf(leaf);
     this.renderPanels();
   }
-  // ----- the personal word list (src/dictionary.js) -----
-  async readWords() {
-    try {
-      return await this.dictionary.read();
-    } catch (e) {
-      this.logError("dictionary read", e);
-      return [...this.opts.words];
-    }
-  }
-  async reloadWords() {
-    this.words = await this.readWords();
-    await this.harper.setWords(this.words);
+  // ----- the word list and shared settings (src/store.js) -----
+  async reload() {
+    await this.attempt("could not read the Blue Pencil folder", () => this.store.load());
+    await this.harper.setWords(this.store.words);
+    await this.harper.setDialect(this.opts.dialect);
     this.repaint();
+    this.renderPanels();
   }
   async addWord(word) {
-    try {
-      await this.dictionary.add(word);
-    } catch (e) {
-      this.logError("add word", e);
-      new Notice("Blue Pencil: could not save the word.");
-      return;
-    }
-    await this.reloadWords();
+    if (await this.attempt("could not save the word", () => this.store.addWord(word))) await this.reload();
   }
-  async setDictionaryFile(path) {
-    try {
-      if (!await this.dictionary.setFile(path)) return;
-    } catch (e) {
-      this.logError("dictionary path", e);
-      new Notice("Blue Pencil: " + (e && e.message || e));
-      return;
-    }
-    await this.reloadWords();
-    new Notice(this.dictionary.file ? `Blue Pencil: ${this.words.length} words in ${this.dictionary.file}.` : "Blue Pencil: new words are kept inside the plugin.");
+  async setFolder(path) {
+    let moved = false;
+    await this.attempt("could not use that folder", async () => {
+      moved = await this.store.setFolder(path);
+    });
+    if (!moved) return false;
+    await this.reload();
+    new Notice(this.store.folder ? `Blue Pencil: using ${this.store.folder}, ${this.store.words.length} words.` : "Blue Pencil: keeping everything inside the plugin.");
+    return true;
   }
   // ----- acting on a mark (shared by the card and the panel rows) -----
   actions(box, cm, item, done) {
@@ -10555,15 +10665,14 @@ var BluePencil = class extends Plugin {
     }
   }
 };
-var PathSuggest = class extends AbstractInputSuggest {
+var FolderSuggest = class extends AbstractInputSuggest {
   constructor(app, inputEl, pick) {
     super(app, inputEl);
     this.pick = pick;
   }
   getSuggestions(query) {
     const q = cleanPath(query).toLowerCase();
-    const paths = this.app.vault.getAllLoadedFiles().map((f) => f instanceof TFile ? f.extension === "txt" ? f.path : "" : cleanPath(f.path + "/dictionary.txt"));
-    return [...new Set(paths)].filter((path) => path && path.toLowerCase().includes(q)).slice(0, 50);
+    return this.app.vault.getAllLoadedFiles().filter((f) => f instanceof TFolder).map((f) => cleanPath(f.path)).filter((path) => path && path.toLowerCase().includes(q)).slice(0, 50);
   }
   renderSuggestion(path, el) {
     el.setText(path);
@@ -10574,26 +10683,25 @@ var PathSuggest = class extends AbstractInputSuggest {
   }
 };
 var WordsModal = class extends Modal {
-  constructor(app, plugin, words) {
+  constructor(app, plugin) {
     super(app);
     this.plugin = plugin;
-    this.words = words;
+    this.words = [...plugin.store.words];
   }
   onOpen() {
+    const store = this.plugin.store;
     this.titleEl.setText("Dictionary words");
-    this.contentEl.createEl("p", { cls: "setting-item-description", text: "One word per line. Saved to " + (this.plugin.dictionary.file || "the plugin") + "." });
+    this.contentEl.createEl("p", { cls: "setting-item-description", text: "One word per line. Saved to " + (store.folder ? store.path("words") : "the plugin") + "." });
     const box = this.contentEl.createEl("textarea", { cls: "bp-words" });
     box.value = this.words.join("\n");
     new Setting(this.contentEl).addButton((b) => b.setButtonText("Cancel").onClick(() => this.close())).addButton((b) => b.setButtonText("Save").setCta().onClick(async () => {
-      try {
-        const added = (await this.plugin.readWords()).filter((w) => !this.words.includes(w));
-        await this.plugin.dictionary.write([...parse(box.value), ...added]);
-      } catch (e) {
-        this.plugin.logError("dictionary save", e);
-        new Notice("Blue Pencil: could not save the words.");
-        return;
-      }
-      await this.plugin.reloadWords();
+      const saved = await this.plugin.attempt("could not save the words", async () => {
+        await store.load();
+        const added = store.words.filter((w) => !this.words.includes(w));
+        await store.writeWords([...lines(box.value), ...added]);
+      });
+      if (!saved) return;
+      await this.plugin.reload();
       this.close();
     }));
   }
@@ -10613,11 +10721,7 @@ var BluePencilSettings = class extends PluginSettingTab {
     for (const [k, label, desc] of [["spelling", "Spelling (red)", "Misspelled words."], ["grammar", "Grammar (green)", "Grammar and usage."], ["style", "Editor (blue)", "Rhythm, flow, structure, wording, dialogue and detail, shown for patterns that pass the threshold below."]]) {
       new Setting(el).setName(label).setDesc(desc).addToggle((t) => t.setValue(o.cats[k]).onChange((v) => p.setCat(k, v)));
     }
-    new Setting(el).setName("Editor mark threshold").setDesc("A pattern needs 3 or more hits and at least this many per 1,000 words. Higher means fewer blue marks; it matters most in longer notes.").addSlider((s) => s.setLimits(0, 20, 1).setValue(o.minRate).setDynamicTooltip().onChange(async (v) => {
-      o.minRate = v;
-      await p.save();
-      p.repaint();
-    }));
+    new Setting(el).setName("Editor mark threshold").setDesc("A pattern needs 3 or more hits and at least this many per 1,000 words. Higher means fewer blue marks; it matters most in longer notes.").addSlider((s) => s.setLimits(0, 20, 1).setValue(o.minRate).setDynamicTooltip().onChange((v) => p.setShared("minRate", v)));
     new Setting(el).setName("Spelling and grammar").setHeading();
     const status = new Setting(el).setName("Checker").setDesc("Checking\u2026");
     const refreshStatus = async () => {
@@ -10647,29 +10751,30 @@ var BluePencilSettings = class extends PluginSettingTab {
     });
     new Setting(el).setName("Spelling").setDesc("Which spelling rules apply.").addDropdown((d) => {
       for (const n of ["American", "Canadian", "British", "Australian"]) d.addOption(n, n);
-      d.setValue(o.dialect).onChange(async (v) => {
-        o.dialect = v;
-        await p.save();
-        await p.harper.setDialect(v);
-        p.repaint();
-      });
+      d.setValue(o.dialect).onChange((v) => p.setShared("dialect", v));
     });
+    new Setting(el).setName("Words and shared settings").setHeading();
     let input;
-    const commit = () => p.setDictionaryFile(input.getValue()).then(() => input.setValue(p.opts.dictionary));
-    new Setting(el).setName("Dictionary file").setDesc("A text file in your vault, one word per line, for names and words you use on purpose. Leave blank to keep the list inside this plugin. Words already kept in the plugin move into the file you choose.").addText((t) => {
+    const commit = async () => {
+      if (await p.setFolder(input.getValue())) this.display();
+      else input.setValue(o.folder);
+    };
+    new Setting(el).setName("Blue Pencil folder").setDesc("A folder in your vault for your word list (dictionary.txt), dismissed marks (ignored.txt) and the spelling and threshold settings (settings.json), so they sync and other tools can use them. Leave blank to keep them inside this plugin.").addText((t) => {
       input = t;
-      t.setPlaceholder("folder/dictionary.txt").setValue(o.dictionary);
-      t.inputEl.addEventListener("blur", commit);
+      t.setPlaceholder("folder/in/vault").setValue(o.folder);
+      t.inputEl.addEventListener("blur", () => {
+        if (cleanPath(t.getValue()) !== p.store.folder) commit();
+      });
       t.inputEl.addEventListener("keydown", (e) => {
         if (e.key === "Enter") t.inputEl.blur();
       });
-      new PathSuggest(this.app, t.inputEl, (path) => {
+      new FolderSuggest(this.app, t.inputEl, (path) => {
         t.setValue(path);
         commit();
       });
     });
-    new Setting(el).setName("Dictionary words").setDesc("Add or remove words.").addButton((b) => b.setButtonText("Edit words").onClick(async () => new WordsModal(this.app, p, await p.readWords()).open()));
-    new Setting(el).setName("Ignored marks").setDesc(`${o.ignored.length} dismissed on this device.`).addButton((b) => b.setButtonText("Clear").setDisabled(!o.ignored.length).onClick(async () => {
+    new Setting(el).setName("Dictionary words").setDesc("Add or remove words.").addButton((b) => b.setButtonText("Edit words").onClick(() => new WordsModal(this.app, p).open()));
+    new Setting(el).setName("Ignored marks").setDesc(`${o.ignored.length} dismissed.`).addButton((b) => b.setButtonText("Clear").setDisabled(!o.ignored.length).onClick(async () => {
       await p.clearIgnored();
       this.display();
     }));
