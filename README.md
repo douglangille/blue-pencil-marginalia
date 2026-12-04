@@ -38,7 +38,7 @@ The CLI needs no build step. No network, no AI.
 
 **From source:** clone the repo into `<your vault>/.obsidian/plugins/blue-pencil-marginalia/` (or symlink it there) and run `sh build.sh`.
 
-Desktop only for now. English only. Upgrading from 0.9: the old tabbed panel, per-check colors, essay/story switch, Syntax coloring and map are gone, replaced by the three marks and the Proof panel.
+Desktop and mobile, though mobile is new in 0.11 and lightly tested (the spelling checker is a 20 MB download on each device). English only. Upgrading from 0.9: the old tabbed panel, per-check colors, essay/story switch, Syntax coloring and map are gone, replaced by the three marks and the Proof panel.
 
 ## Honest limits
 
