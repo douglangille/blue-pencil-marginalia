@@ -1,5 +1,5 @@
 "use strict";
-// Blue Pencil engine: the one analysis every surface uses (Obsidian plugin, CLI, Forge app, skill).
+// Blue Pencil engine: the one analysis every surface uses (the plugin and the CLI).
 const nlp = require("./nlp");
 const A = require("./analyze");
 const R = require("./registry");

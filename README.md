@@ -48,9 +48,9 @@ Desktop and mobile, though mobile is new in 0.11 and lightly tested (the spellin
 
 ## Develop
 
-The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions) and is shared with the Forge app. `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency, and is shared with the Forge app too. `src/` is the plugin only: `plugin.js` (panel, card, settings), `store.js` (the word list, dismissed marks and shared settings) and `harper.js` (the download and the checker).
+The analysis lives in `engine/` and has no Obsidian or editor dependency: `analyze.js` (hits, counts, stats), `rules.js` (phrase rules), `registry.js` (every check's tab, label, color and help, plus its category), `report.js` (the headless report). The CLI, the plugin and other tools all require it. `proof.js` turns it into the marks a surface shows (three categories, explanations, suggestions). `cm/marks.js` is the CodeMirror 6 extension (decorations and taps), with no Obsidian dependency. `src/` is the plugin only: `plugin.js` (panel, card, settings), `store.js` (the word list, dismissed marks and shared settings) and `harper.js` (the download and the checker).
 
-`main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `npm test` runs the engine, spelling and store tests. The Forge app keeps a copy of `engine/`, `cm/`, `vendor/` and `cli.cjs`, refreshed by its `editor/sync-blue-pencil.sh`.
+`main.js` is generated: `sh build.sh` bundles `src/`, `engine/`, `vendor/compromise.js` and harper.js's JavaScript with esbuild (installed on first run). `npm test` runs the engine, spelling and store tests.
 
 ## Credits and license
 

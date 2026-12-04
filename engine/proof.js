@@ -1,6 +1,6 @@
 "use strict";
 // What a proofreading surface shows for one note: the marks in three categories (spelling, grammar, and the blue "editor" ones), each with
-// its explanation and suggestions. Pure data in and out, so the Obsidian plugin, the Forge app and the tests all agree on it.
+// its explanation and suggestions. Pure data in and out, so the plugin, other editors and the tests all agree on it.
 const { ITEMS, LABEL, HELP } = require("./registry");
 const { selectSignals, MIN_RATE } = require("./signals");
 const { analyzeDoc } = require("./analyze");

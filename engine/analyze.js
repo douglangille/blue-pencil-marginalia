@@ -1,6 +1,6 @@
 "use strict";
 // Whole-note analysis: no Obsidian, no DOM. Takes a compromise instance and text, returns hits with offsets,
-// per-sentence and per-paragraph spans, counts, and stats. The plugin, the CLI and the Forge app all run this.
+// per-sentence and per-paragraph spans, counts, and stats. The plugin and the CLI both run this.
 const { A, PHRASE_RULES, FILLER, FILLER_PHRASES, PUNCT, DIALOGUE, VAGUE, RADAR_STOP, FANCY_TAGS, NEUTRAL_TAG, LINKERS, CONTRACTION, NOM_RE, NOM_STOP, SPEC_TAGS } = require("./rules");
 
 const LONG_WORDS = 25;      // sentence marked "long": the GOV.UK plain-language ceiling

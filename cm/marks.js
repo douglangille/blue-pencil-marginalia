@@ -1,5 +1,5 @@
 // Blue Pencil in a CodeMirror 6 editor: paints the engine's marks (red wavy spelling, green dashed grammar, blue highlight for the rest) and reports taps.
-// Shared by the Obsidian plugin and the Forge app, so nothing here may import Obsidian. The engine (engine/proof.js) decides what the marks are.
+// Usable in any CodeMirror 6 editor, so nothing here may import Obsidian. The engine (engine/proof.js) decides what the marks are.
 // ESM on purpose: a CommonJS require() would make a bundler pull in a second copy of CodeMirror.
 import { Decoration, ViewPlugin, EditorView } from "@codemirror/view";
 import { StateEffect } from "@codemirror/state";

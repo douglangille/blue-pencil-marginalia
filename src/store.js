@@ -1,5 +1,5 @@
 // The writer's own data: the word list, the dismissed marks and the shared settings. With a Blue Pencil folder picked, each is a file in it,
-// so other tools (the Forge app, the CLI) read and write the same things. With none, it all stays in the plugin's data.
+// so other tools, such as the CLI, can read and write the same things. With none, it all stays in the plugin's data.
 //   dictionary.txt  one word per line
 //   ignored.txt     one dismissed mark per line ("rule|text" or a check's class; a newline inside is written \n)
 //   settings.json   { "dialect": "American", "minRate": 5 }, plus whatever else is in it, which is kept

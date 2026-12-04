@@ -1,5 +1,5 @@
 "use strict";
-// The headless report: the engine's analysis on one text, as data (json) and as markdown for a reader or the blue-pencil skill.
+// The headless report: the engine's analysis on one text, as data (json) and as markdown for a reader or another tool.
 const nlp = require("./nlp");
 const { analyzeDoc } = require("./analyze");
 const { LABEL, categoryOf } = require("./registry");
